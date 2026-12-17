@@ -6,9 +6,13 @@ para o manifesto vem de ``E2A_OFFICIAL_MANIFEST``. Em CI rápida/local, pula.
 
 import json
 import os
+import sys
 from pathlib import Path
 
 import pytest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
 
 from data_layer.cvrplib import read_cvrplib, read_cvrplib_best_known
 from data_layer.download import sha256_file
@@ -38,7 +42,7 @@ def _prov(item):
 def test_cvrplib_oficial_hash_e_leitura(name):
     vrp = data["cvrplib"]["assets"][f"{name}.vrp"]
     sol = data["cvrplib"]["assets"][f"{name}.sol"]
-    assert vrp["status"] == sol["status"] == "acquired_bootstrap"
+    assert vrp["status"] == sol["status"] == "verified_fixed_hash"
     path = root / vrp["path"]
     assert path.exists() and sha256_file(path) == vrp["sha256"]
     inst = read_cvrplib(path, _prov(vrp))

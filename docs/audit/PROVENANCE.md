@@ -36,3 +36,9 @@ Cada dataset deve declarar URL, versão, data de obtenção, SHA-256, licença, 
 - Contrato `ProblemInstance`/`Provenance` em `data_layer/` registra URL, versão, licença, SHA-256, natureza, transformações e data.
 - Rótulos "GPS real / Porto Taxi" removidos de `iot_layer/iot_bridge.py` e `config/settings.py` (apenas texto de apresentação; AST sem alteração funcional). O CSV e os JSONs históricos permanecem inalterados e mantêm os SHA-256 do S00. Efeito colateral esperado: execuções futuras gravam o novo rótulo no campo `data_source`/`dataset` dos resultados.
 - Fontes públicas previstas (CVRPLIB: sintética; LoggiBUD: MIT, derivada) estão em `data_layer/sources.py`; nenhum SHA-256 oficial foi medido (rede indisponível). Ver `docs/validation/S02_NOTES.md`.
+
+## Estado após E2-A — aquisição verificável da Trilha A
+
+O bootstrap GitHub Actions `50093404334` em 2026-12-17 mediu os SHA-256 de A-n32-k5, P-n16-k8 e X-n101-k25 (e arquivos `.sol`) obtidos do espelho público MIT `PyVRP/VRPLIB`, commit `309f18900f54a91ec3aeaf8b840c0db351aa8c5d`. Os valores, URLs raw imutáveis, licença do espelho, natureza e data estão em `data_layer/sources.py`; `docs/validation/E2A_ACQUISITION.md` lista a evidência. Runs posteriores usam `download_verified` e falham por hash divergente. Dados não são versionados.
+
+Os caminhos diretos antigos dos catálogos CVRPLIB retornaram 404 no bootstrap `50092845657`, portanto a proveniência não declara download direto do catálogo. O espelho não contém E-n22-k4; a ausência é explícita. A descoberta LoggiBUD alcançou o commit `cda04c23750e20d9eae781e53753e345fae9b6d2`, mas não achou JSON Rio até 30 MiB nem SPDX na API. Não há hash LoggiBUD inventado; Trilha B permanece pendente sem bloquear a Trilha A.
