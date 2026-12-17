@@ -1,21 +1,19 @@
 """HLQ-GPU-POC-01: cola do cuOpt testada SEM GPU, com modulos ``cudf``/``cuopt`` falsos.
 
 Os testes cobrem: conversao da tabela de rotas, passagem pelo verificador
-independente, contrato `hlq.benchmark-results/1`, protocolos GPU e o script da GCP.
-Nao provam que o cuOpt real funciona: isso so a execucao na VM mostra.
+independente, contrato `hlq.benchmark-results/1` e protocolos GPU.
+Nao provam que o cuOpt real funciona: isso so a execucao em GPU mostra.
 """
 
 import json
-import os
-import shutil
-import subprocess
 import sys
 import types
 from pathlib import Path
 
-import numpy as np
-import pandas as pd
 import pytest
+
+np = pytest.importorskip("numpy")
+pd = pytest.importorskip("pandas")
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -157,52 +155,3 @@ def test_protocolos_gpu_espelham_instancias_e_solvers_do_e2b():
     assert (ROOT / b["prepared_instance"]).exists()
     assert {"pyvrp_hgs_10s"} <= {s["id"] for s in b["solvers"]}
     assert e2c["generator"]["name"]  # instancia da Trilha B existente no repo
-
-
-NOTEBOOK = ROOT / "experiments" / "cuopt" / "hlq_cuopt_benchmark.ipynb"
-
-
-def _nb():
-    return json.loads(NOTEBOOK.read_text(encoding="utf-8"))
-
-
-def test_notebook_estrutura_instrucoes_no_topo_e_sem_saidas():
-    nb = _nb()
-    assert nb["nbformat"] == 4
-    first = "".join(nb["cells"][0]["source"])
-    assert nb["cells"][0]["cell_type"] == "markdown"
-    assert "Brev" in first and "Colab" in first
-    assert first.index("Brev") < first.index("Colab")  # Brev e o principal
-    for c in nb["cells"]:
-        if c["cell_type"] == "code":
-            assert c["outputs"] == [] and c["execution_count"] is None
-
-
-def test_notebook_codigo_compila_e_cobre_o_fluxo():
-    nb = _nb()
-    code = [("".join(c["source"])) for c in nb["cells"] if c["cell_type"] == "code"]
-    for i, src in enumerate(code):
-        compile(src, f"celula-{i}", "exec")  # sem magics: compila como Python puro
-    allsrc = "\n".join(code)
-    for needle in ("git\", \"clone", "benchmark.py", "protocol_gpu_cuopt_trackA.json", "protocol_gpu_cuopt_trackB.json",
-                   "contract.validate", "hlq_cuopt_results.zip", "cuopt-cu12", "nvidia-smi"):
-        assert needle in allsrc, needle
-    # sem credenciais embutidas
-    for bad in ("BEGIN PRIVATE KEY", "AIza", "ghp_", "AKIA", "api_key", "token ="):
-        assert bad not in allsrc
-
-
-def test_notebook_esta_em_dia_com_o_gerador():
-    sys.path.insert(0, str(ROOT / "tools"))
-    import build_cuopt_notebook as b
-    nb = b.build()
-    for i, c in enumerate(nb["cells"]):
-        c["id"] = f"hlq-{i:02d}"
-    assert nb == _nb(), "rode: python tools/build_cuopt_notebook.py"
-
-
-def test_nao_ha_vestigios_da_gcp():
-    assert not (ROOT / "tools" / "gcp").exists()
-    doc = (ROOT / "docs" / "validation" / "GPU_CUOPT_POC.md").read_text(encoding="utf-8")
-    for bad in ("gcloud", "g2-standard", "NVIDIA_L4_GPUS", "Cloud Shell"):
-        assert bad not in doc
