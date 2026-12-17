@@ -1,0 +1,11 @@
+{
+  "name": "fixture-cvrp-tiny",
+  "region": "rj-fixture",
+  "origin": {"lng": -43.2096, "lat": -22.9035},
+  "vehicle_capacity": 10,
+  "deliveries": [
+    {"id": "d0", "point": {"lng": -43.1964, "lat": -22.9068}, "size": 4},
+    {"id": "d1", "point": {"lng": -43.1729, "lat": -22.9519}, "size": 5},
+    {"id": "d2", "point": {"lng": -43.2400, "lat": -22.9120}, "size": 3}
+  ]
+}

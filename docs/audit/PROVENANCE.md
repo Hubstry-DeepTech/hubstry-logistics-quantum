@@ -30,3 +30,9 @@ Não há manifesto de dados, arquivo de licença de dataset, checksum de downloa
 ## Requisito para S02 em diante
 
 Cada dataset deve declarar URL, versão, data de obtenção, SHA-256, licença, finalidade permitida, natureza (`real`, `sintética`, `derivada` ou `proveniência não verificada`), transformações e responsável. Downloads devem ser scripts reexecutáveis; dados grandes ficam fora do Git. Para CVRPLIB, preservar instância e convenções originais. Para LoggiBUD, registrar a licença MIT. Amazon Last Mile, se considerado, deve ser marcado CC BY-NC e estritamente pesquisa, nunca produto.
+
+## Estado após o S02 (Etapa 1, PR A)
+
+- Contrato `ProblemInstance`/`Provenance` em `data_layer/` registra URL, versão, licença, SHA-256, natureza, transformações e data.
+- Rótulos "GPS real / Porto Taxi" removidos de `iot_layer/iot_bridge.py` e `config/settings.py` (apenas texto de apresentação; AST sem alteração funcional). O CSV e os JSONs históricos permanecem inalterados e mantêm os SHA-256 do S00. Efeito colateral esperado: execuções futuras gravam o novo rótulo no campo `data_source`/`dataset` dos resultados.
+- Fontes públicas previstas (CVRPLIB: sintética; LoggiBUD: MIT, derivada) estão em `data_layer/sources.py`; nenhum SHA-256 oficial foi medido (rede indisponível). Ver `docs/validation/S02_NOTES.md`.

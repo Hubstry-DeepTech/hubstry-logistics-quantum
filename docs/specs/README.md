@@ -10,9 +10,9 @@ S04 precede S03 para provar a correção do núcleo em instâncias pequenas e ma
 
 | Ordem | Sprint | Escopo | Estado |
 |---:|---|---|---|
-| 1 | S01 | Integridade documental e saneamento | Em revisão |
-| 2 | S02 | Dados e proveniência | HOLD |
-| 3 | S04 | Validação matemática QUBO | HOLD |
+| 1 | S01 | Integridade documental e saneamento | Concluído (merge #5) |
+| 2 | S02 | Dados e proveniência | Em revisão (Etapa 1, PR A) |
+| 3 | S04 | Validação matemática QUBO | Etapa 1, PR B (após merge do PR A) |
 | 4 | S03 | Matriz viária OSRM | HOLD |
 | 5 | S05 | Benchmark multissolver | HOLD |
 | 6 | S06 | Decomposição e escalabilidade | HOLD |

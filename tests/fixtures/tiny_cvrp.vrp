@@ -1,0 +1,22 @@
+NAME : TINY-n5-k2
+COMMENT : fixture escrita para testes (nao e instancia oficial do CVRPLIB)
+TYPE : CVRP
+DIMENSION : 5
+EDGE_WEIGHT_TYPE : EUC_2D
+CAPACITY : 10
+NODE_COORD_SECTION
+1 0 0
+2 3 4
+3 6 8
+4 0 5
+5 1 1
+DEMAND_SECTION
+1 0
+2 4
+3 5
+4 6
+5 3
+DEPOT_SECTION
+1
+-1
+EOF

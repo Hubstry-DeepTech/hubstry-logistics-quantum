@@ -9,7 +9,8 @@ Integrates:
   - Hubstry Security (post-quantum cryptography)
 
 Use case: Fleet route optimization with carbon footprint reduction.
-Data source: Porto Taxi Trajectory Dataset (real GPS coordinates).
+Data source: illustrative local sample CSV (unverified provenance; see
+data/README.md and docs/audit/PROVENANCE.md).
 """
 
 # ---------------------------------------------------------------------------
@@ -30,8 +31,8 @@ SPEED_KMH = 40                       # average urban delivery speed km/h
 SENSOR_INTERVAL_SEC = 300             # telemetry polling interval (5 min)
 
 # Data source configuration
-USE_REAL_DATA = True                  # True = Porto Taxi CSV, False = simulated
-DATA_FILE = "data/porto_taxi_sample.csv"  # real GPS dataset sample
+USE_REAL_DATA = True                  # True = local sample CSV, False = simulated
+DATA_FILE = "data/porto_taxi_sample.csv"  # illustrative sample, unverified provenance
 
 # Delivery zone bounding box (Porto metropolitan area)
 ZONE_LAT_MIN = 41.10

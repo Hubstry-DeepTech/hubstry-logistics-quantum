@@ -1,0 +1,13 @@
+TINY-VRPTW
+
+VEHICLE
+NUMBER     CAPACITY
+  2         20
+
+CUSTOMER
+CUST NO.  XCOORD.   YCOORD.    DEMAND   READY TIME  DUE DATE   SERVICE   TIME
+
+    0      10         10          0          0         100          0
+    1      20         10          5         10          50         10
+    2      10         25          8         20          80         10
+    3      30         30          6          0         100         10
