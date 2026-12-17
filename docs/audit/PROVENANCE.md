@@ -42,3 +42,9 @@ Cada dataset deve declarar URL, versão, data de obtenção, SHA-256, licença, 
 O bootstrap GitHub Actions `50093404334` em 2026-12-17 mediu os SHA-256 de A-n32-k5, P-n16-k8 e X-n101-k25 (e arquivos `.sol`) obtidos do espelho público MIT `PyVRP/VRPLIB`, commit `309f18900f54a91ec3aeaf8b840c0db351aa8c5d`. Os valores, URLs raw imutáveis, licença do espelho, natureza e data estão em `data_layer/sources.py`; `docs/validation/E2A_ACQUISITION.md` lista a evidência. Runs posteriores usam `download_verified` e falham por hash divergente. Dados não são versionados.
 
 Os caminhos diretos antigos dos catálogos CVRPLIB retornaram 404 no bootstrap `50092845657`, portanto a proveniência não declara download direto do catálogo. O espelho não contém E-n22-k4; a ausência é explícita. A descoberta LoggiBUD alcançou o commit `cda04c23750e20d9eae781e53753e345fae9b6d2`, mas não achou JSON Rio até 30 MiB nem SPDX na API. Não há hash LoggiBUD inventado; Trilha B permanece pendente sem bloquear a Trilha A.
+
+## Estado após E2-B — resultados e artefatos legados
+
+- Os dois `benchmark_results.json` foram movidos **sem alteração** para `docs/legacy/` (SHA-256 idênticos aos do S00: `455f4885…e362a` e `a1533853…3dda220`; ver `docs/legacy/README.md`). Não foram regenerados nem editados.
+- O resultado vigente é o contrato canônico `hlq.benchmark-results/1` (`results/benchmark_results.json`), gerado pelo workflow E2-B Benchmark. Cada instância carrega a URL imutável, o SHA-256, a licença e a natureza da fonte; a BKS vem do `.sol` do espelho e é rotulada `BKS` (não ótimo comprovado).
+- O caminho do MVP agora constrói a instância com `data_layer.adapters.instance_from_matrix`: natureza `proveniencia_nao_verificada`, hash do conteúdo efetivamente usado.

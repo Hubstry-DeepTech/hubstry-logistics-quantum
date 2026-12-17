@@ -15,8 +15,12 @@ Provides a single run() method for the complete MVP demonstration.
 import time
 from typing import Dict, Any
 
+from config.settings import VEHICLE_CAPACITY
+from core_layer.pipeline import solve_decomposed
+from core_layer.qubo_sa import neal_available
+from core_layer.quantum_optimizer import QuboVRPOptimizer  # LEGADO: so com legacy=True
+from data_layer.adapters import instance_from_matrix
 from iot_layer.iot_bridge import IoTBridge
-from core_layer.quantum_optimizer import QuboVRPOptimizer
 from core_layer.sustainability_calc import SustainabilityCalculator
 from security_layer.security_bridge import SecurityBridge
 
@@ -36,13 +40,55 @@ class FleetSimulator:
         self.iot = IoTBridge(seed=seed)
         self.security = SecurityBridge(seed=seed)
 
-    def run(self, num_reads: int = 100, use_dwave: bool = None) -> Dict[str, Any]:
+    def _optimize(self, distance_matrix, demands, num_reads, use_dwave, legacy):
+        """Otimizacao: pipeline decomposto validado (padrao) ou motor LEGADO."""
+        if legacy:
+            optimizer = QuboVRPOptimizer(
+                distance_matrix=distance_matrix, demands=demands, seed=self.seed,
+            )
+            res = optimizer.solve(num_reads=num_reads, use_dwave=use_dwave)
+            res["solver"] = "LEGACY " + str(res.get("solver", ""))
+            return res
+
+        inst = instance_from_matrix(
+            distance_matrix, demands, VEHICLE_CAPACITY,
+            instance_id="mvp-local-sample", source_label=self.iot.data_source,
+        )
+        use_neal = neal_available() if use_dwave is None else bool(use_dwave) and neal_available()
+        sampler = "neal" if use_neal else "internal"
+        sweeps = 1000 if use_neal else 300
+        res = solve_decomposed(
+            inst, cluster_method="seeded_growth", max_cluster_size=6, sequencer="qubo_sa",
+            sampler=sampler, num_reads=num_reads, num_sweeps=sweeps, seed=self.seed,
+        )
+        if not res.feasible:
+            raise RuntimeError(
+                "pipeline decomposto sem solucao viavel (nenhum reparo aplicado): "
+                + "; ".join(res.violations)
+            )
+        qs = [c for c in res.clusters if c.sequencer == "qubo_sa"]
+        return {
+            "routes": res.routes,
+            "total_distance": round(res.cost, 2),
+            "best_energy": round(sum(c.best_energy for c in qs if c.best_energy is not None), 4),
+            "n_vehicles_used": len(res.routes),
+            "execution_time_sec": round(res.time_s, 4),
+            "n_reads": num_reads,
+            "solver": f"Decomposed QUBO + classical SA ({sampler})",
+            "bqm_variables": max((c.n_variables for c in qs), default=0),
+            "feasible_verified": True,
+        }
+
+    def run(self, num_reads: int = 100, use_dwave: bool = None,
+            legacy: bool = False) -> Dict[str, Any]:
         """
         Execute the full pipeline and return all results.
 
         Args:
             num_reads: Number of SA samples for the QUBO solver.
-            use_dwave: Force D-Wave (True), force builtin (False), or auto (None).
+            use_dwave: True/None -> dwave-neal (classical SA) if installed,
+                       False -> built-in pure-Python SA.
+            legacy: use the LEGACY QUBO engine (unvalidated; reference only).
 
         Returns:
             Comprehensive results dictionary.
@@ -55,12 +101,7 @@ class FleetSimulator:
         demands = self.iot.get_demands()
 
         # ---- 2. Quantum: optimize routes ----
-        optimizer = QuboVRPOptimizer(
-            distance_matrix=distance_matrix,
-            demands=demands,
-            seed=self.seed,
-        )
-        solver_result = optimizer.solve(num_reads=num_reads, use_dwave=use_dwave)
+        solver_result = self._optimize(distance_matrix, demands, num_reads, use_dwave, legacy)
 
         # ---- 3. Sustainability: compute CO2 KPIs ----
         calc = SustainabilityCalculator(distance_matrix, demands)

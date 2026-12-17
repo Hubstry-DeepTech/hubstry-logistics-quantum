@@ -1,0 +1,127 @@
+{
+  "protocol_id": "e2b-trackA-v1",
+  "track": "A",
+  "description": "Benchmark multissolver na Trilha A (CVRPLIB, matriz original, gap contra BKS). Pre-registrado antes da execucao; nenhum parametro foi ajustado apos ver resultados.",
+  "feasibility": "verificador independente (core_layer/verifier.py); CVRP; frota ilimitada",
+  "metrics": [
+    "feasible (verificador)",
+    "cost",
+    "gap_vs_bks_pct (so viavel)",
+    "time_s",
+    "status/timeouts/inviaveis registrados"
+  ],
+  "instances": [
+    {
+      "vrp": "A-n32-k5.vrp",
+      "sol": "A-n32-k5.sol"
+    },
+    {
+      "vrp": "P-n16-k8.vrp",
+      "sol": "P-n16-k8.sol"
+    },
+    {
+      "vrp": "X-n101-k25.vrp",
+      "sol": "X-n101-k25.sol"
+    }
+  ],
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "solvers": [
+    {
+      "id": "greedy_nn",
+      "group": "baseline",
+      "kind": "greedy_nn",
+      "seeds": "single"
+    },
+    {
+      "id": "ortools_gls_10s",
+      "group": "baseline",
+      "kind": "ortools",
+      "time_limit_s": 10,
+      "seeds": "single"
+    },
+    {
+      "id": "pyvrp_hgs_10s",
+      "group": "baseline",
+      "kind": "pyvrp",
+      "time_limit_s": 10,
+      "seeds": "all"
+    },
+    {
+      "id": "cpsat_60s",
+      "group": "exact",
+      "kind": "cpsat",
+      "time_limit_s": 60,
+      "seeds": "single"
+    },
+    {
+      "id": "decomp_seeded_qubo_sa",
+      "group": "qubo_decomposed",
+      "cluster_method": "seeded_growth",
+      "kind": "decomposed",
+      "sampler": "neal",
+      "num_reads": 200,
+      "num_sweeps": 1000,
+      "max_cluster_size": 8,
+      "sequencer": "qubo_sa",
+      "seeds": "all"
+    },
+    {
+      "id": "abl_sweep_qubo_sa",
+      "group": "ablation",
+      "cluster_method": "sweep",
+      "kind": "decomposed",
+      "sampler": "neal",
+      "num_reads": 200,
+      "num_sweeps": 1000,
+      "max_cluster_size": 8,
+      "sequencer": "qubo_sa",
+      "seeds": "all"
+    },
+    {
+      "id": "abl_random_qubo_sa",
+      "group": "ablation",
+      "cluster_method": "random",
+      "kind": "decomposed",
+      "sampler": "neal",
+      "num_reads": 200,
+      "num_sweeps": 1000,
+      "max_cluster_size": 8,
+      "sequencer": "qubo_sa",
+      "seeds": "all"
+    },
+    {
+      "id": "abl_seeded_exact_seq",
+      "group": "ablation",
+      "kind": "decomposed",
+      "cluster_method": "seeded_growth",
+      "max_cluster_size": 8,
+      "sequencer": "exact",
+      "seeds": "single"
+    },
+    {
+      "id": "abl_seeded_nn_seq",
+      "group": "ablation",
+      "kind": "decomposed",
+      "cluster_method": "seeded_growth",
+      "max_cluster_size": 8,
+      "sequencer": "nn",
+      "seeds": "single"
+    },
+    {
+      "id": "abl_global_qubo_no_decomposition",
+      "group": "ablation",
+      "kind": "global_qubo",
+      "sampler": "neal",
+      "num_reads": 50,
+      "num_sweeps": 1000,
+      "max_variables": 5000,
+      "seeds": "all"
+    }
+  ]
+}

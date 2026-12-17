@@ -12,7 +12,8 @@ Integrates three GitHub repositories:
 Usage:
     python run_mvp.py                  # auto-detect solver
     python run_mvp.py --builtin        # force pure Python SA
-    python run_mvp.py --dwave          # force D-Wave neal (requires dwave-neal)
+    python run_mvp.py --dwave          # force dwave-neal (classical SA; requires dwave-neal)
+    python run_mvp.py --legacy         # LEGACY QUBO engine (unvalidated; reference only)
 
 Requirements:
     Python 3.11+ stdlib (zero dependencies for builtin solver)
@@ -49,6 +50,7 @@ def parse_args():
     return {
         "use_dwave": "--dwave" in args,
         "force_builtin": "--builtin" in args,
+        "legacy": "--legacy" in args,
     }
 
 
@@ -85,7 +87,7 @@ def main():
 
     # Create simulator and run full pipeline
     sim = FleetSimulator(seed=42)
-    results = sim.run(num_reads=100, use_dwave=use_dwave)
+    results = sim.run(num_reads=100, use_dwave=use_dwave, legacy=args["legacy"])
 
     # Print formatted report
     sim.print_report(results)

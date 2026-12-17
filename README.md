@@ -15,7 +15,7 @@
 Este repositório é um demonstrador local, não um sistema de gestão de frotas em produção.
 
 - O QUBO (Quadratic Unconstrained Binary Optimization, otimização binária quadrática sem restrições) pode ser amostrado pelo `dwave-neal`, que executa **simulated annealing clássico**. Nenhum solver quântico, híbrido ou QPU foi exercitado neste projeto.
-- A formulação legada (usada pelo MVP e pelo benchmark) tem erros documentados em [QUBO_REVIEW.md](docs/audit/QUBO_REVIEW.md) e não deve ser apresentada como CVRP/VRP validado. Uma formulação corrigida (`core_layer/qubo_cvrp.py`) foi validada por enumeração completa apenas em 4 instâncias minúsculas (≤ 22 variáveis), contra uma referência exata e um verificador independente; ver [S04_RESULTS.md](docs/validation/S04_RESULTS.md). Não há alegação de desempenho, escala ou integração ao MVP.
+- A formulação legada (`QuboVRPOptimizer`, mantida só como referência e acessível por `python run_mvp.py --legacy`) tem erros documentados em [QUBO_REVIEW.md](docs/audit/QUBO_REVIEW.md). A formulação corrigida (`core_layer/qubo_cvrp.py`) foi validada por enumeração completa em 4 instâncias minúsculas (≤ 22 variáveis; [S04_RESULTS.md](docs/validation/S04_RESULTS.md)) e agora é o caminho padrão do MVP e do benchmark, via decomposição capacitada + SA clássico + verificador independente. A comparação multissolver está em [E2B_RESULTS.md](docs/validation/E2B_RESULTS.md); o protocolo, em [E2B_PROTOCOL.md](docs/validation/E2B_PROTOCOL.md). Sem alegação de vantagem quântica.
 - A camada de criptografia pós-quântica é uma simulação arquitetural e não oferece segurança para dados reais. Ver [AUDIT.md](docs/audit/AUDIT.md).
 - Métricas ambientais do demonstrador são estimativas; emissões não foram medidas. Ver [RISKS.md](docs/audit/RISKS.md).
 - O TRL (Technology Readiness Level, nível de maturidade tecnológica) é avaliado separadamente por subsistema em [TRL_ASSESSMENT.md](docs/audit/TRL_ASSESSMENT.md). TRL 4 é uma meta futura condicionada a validação reproduzível, não um estado declarado do sistema.
@@ -27,13 +27,13 @@ Este repositório é um demonstrador local, não um sistema de gestão de frotas
 - `iot_layer/`: lê a amostra CSV ou gera pontos simulados e calcula distâncias Haversine.
 - `core_layer/`: contém SA Python, BQM opcional com `neal`, solver OR-Tools opcional e cálculo de indicadores.
 - `security_layer/`: demonstração didática baseada em SHA3/XOR/MAC; não é PQC de produção.
-- `dashboard/`: visualização Streamlit de artefato legado de apresentação. Ver [dashboard/README.md](dashboard/README.md).
+- `core_layer/pipeline.py`, `decomposition.py`, `qubo_sa.py`, `verifier.py`: decomposição capacitada, QUBO por cluster, SA clássico e verificador independente.
+- `hlq_bench/`, `benchmark.py`, `benchmarks/`: benchmark multissolver reprodutível (contrato `hlq.benchmark-results/1`).
+- `dashboard/`: painel Streamlit que lê somente o contrato canônico. Ver [dashboard/README.md](dashboard/README.md).
 
-## Dados e resultados históricos
+## Dados e resultados
 
-Os arquivos `benchmark_results.json` e `dashboard/data/benchmark_results.json` são artefatos **legados e não reproduzidos**. Foram gerados/apresentados com a amostra ilustrativa e distâncias em linha reta (Haversine); não são evidência científica validada, não demonstram redução operacional de emissões e não permitem conclusão de competitividade entre solvers.
-
-Os dois arquivos têm produtores, consumidores e esquemas diferentes. A documentação de proveniência registra essa distinção; a unificação está planejada para S05 e não é implementada nesta versão.
+Os resultados atuais vêm do contrato canônico `results/benchmark_results.json` (Trilha A, CVRPLIB, uma execução em runner do GitHub Actions; ver [E2B_RESULTS.md](docs/validation/E2B_RESULTS.md)). Os dois `benchmark_results.json` anteriores foram preservados sem alteração em [docs/legacy/](docs/legacy/README.md) como artefatos **legados e não reproduzidos**, sem valor de evidência.
 
 ## Execução local
 
@@ -46,7 +46,7 @@ python -m pip install -r requirements-dwave.txt
 python run_mvp.py --dwave
 ```
 
-A execução local não valida a formulação matemática, não mede emissões e não comprova desempenho relativo.
+A execução local do MVP não mede emissões e não comprova desempenho relativo. O benchmark multissolver roda no GitHub Actions: `python benchmark.py --protocol benchmarks/protocol_e2b.json --out results.json`.
 
 ## Suporte Python
 
