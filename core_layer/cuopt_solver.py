@@ -1,8 +1,8 @@
 """
 NVIDIA cuOpt (GPU) como solver do benchmark (HLQ-GPU-POC-01).
 
-Usa a API Python de roteamento (``cuopt.routing``) do container oficial
-``nvidia/cuopt``. Importacoes sao tardias: este modulo carrega em maquinas sem
+Usa a API Python de roteamento (``cuopt.routing``) da instalacao
+``cuopt-cu12`` (pip) ou do container oficial ``nvidia/cuopt``. Importacoes sao tardias: este modulo carrega em maquinas sem
 GPU; so ``solve`` exige ``cudf`` e ``cuopt``.
 
 Regras do projeto mantidas:

@@ -106,10 +106,10 @@ def environment() -> Dict[str, Any]:
     gpu = _gpu_info()
     if gpu:
         env["gpu"] = gpu
-    if os.environ.get("HLQ_CONTAINER_IMAGE"):
-        env["container_image"] = os.environ["HLQ_CONTAINER_IMAGE"]
-    if os.environ.get("HLQ_CLOUD_MACHINE"):
-        env["cloud_machine"] = os.environ["HLQ_CLOUD_MACHINE"]
+    if os.environ.get("HLQ_SOFTWARE_STACK"):
+        env["software_stack"] = os.environ["HLQ_SOFTWARE_STACK"]
+    if os.environ.get("HLQ_COMPUTE_PLATFORM"):
+        env["compute_platform"] = os.environ["HLQ_COMPUTE_PLATFORM"]
     return env
 
 

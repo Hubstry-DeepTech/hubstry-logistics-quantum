@@ -159,25 +159,50 @@ def test_protocolos_gpu_espelham_instancias_e_solvers_do_e2b():
     assert e2c["generator"]["name"]  # instancia da Trilha B existente no repo
 
 
-SCRIPT = ROOT / "tools" / "gcp" / "cuopt_poc.sh"
+NOTEBOOK = ROOT / "experiments" / "cuopt" / "hlq_cuopt_benchmark.ipynb"
 
 
-def test_script_gcp_sintaxe_teto_de_custo_e_autoexclusao():
-    text = SCRIPT.read_text()
-    assert subprocess.run(["bash", "-n", str(SCRIPT)], capture_output=True).returncode == 0
-    for needle in ("g2-standard-4", "--provisioning-model SPOT", "--max-run-duration", "--instance-termination-action DELETE",
-                   "instances delete", "gcloud storage", "MAX_USD"):
-        assert needle in text, needle
+def _nb():
+    return json.loads(NOTEBOOK.read_text(encoding="utf-8"))
+
+
+def test_notebook_estrutura_instrucoes_no_topo_e_sem_saidas():
+    nb = _nb()
+    assert nb["nbformat"] == 4
+    first = "".join(nb["cells"][0]["source"])
+    assert nb["cells"][0]["cell_type"] == "markdown"
+    assert "Brev" in first and "Colab" in first
+    assert first.index("Brev") < first.index("Colab")  # Brev e o principal
+    for c in nb["cells"]:
+        if c["cell_type"] == "code":
+            assert c["outputs"] == [] and c["execution_count"] is None
+
+
+def test_notebook_codigo_compila_e_cobre_o_fluxo():
+    nb = _nb()
+    code = [("".join(c["source"])) for c in nb["cells"] if c["cell_type"] == "code"]
+    for i, src in enumerate(code):
+        compile(src, f"celula-{i}", "exec")  # sem magics: compila como Python puro
+    allsrc = "\n".join(code)
+    for needle in ("git\", \"clone", "benchmark.py", "protocol_gpu_cuopt_trackA.json", "protocol_gpu_cuopt_trackB.json",
+                   "contract.validate", "hlq_cuopt_results.zip", "cuopt-cu12", "nvidia-smi"):
+        assert needle in allsrc, needle
     # sem credenciais embutidas
-    for bad in ("BEGIN PRIVATE KEY", "AIza", "ghp_", "AKIA"):
-        assert bad not in text
-    if shutil.which("shellcheck"):
-        assert subprocess.run(["shellcheck", "-S", "error", str(SCRIPT)], capture_output=True).returncode == 0
+    for bad in ("BEGIN PRIVATE KEY", "AIza", "ghp_", "AKIA", "api_key", "token ="):
+        assert bad not in allsrc
 
 
-def test_script_gcp_dry_run_nao_cria_nada(tmp_path):
-    env = dict(os.environ, DRY_RUN="1", PROJECT_ID="proj-teste", BUCKET="bkt-teste", PATH=os.environ["PATH"])
-    r = subprocess.run(["bash", str(SCRIPT)], capture_output=True, text=True, env=env)
-    assert r.returncode == 0, r.stderr
-    assert "DRY_RUN" in r.stdout and "g2-standard-4" in r.stdout
-    assert "US$" in r.stdout
+def test_notebook_esta_em_dia_com_o_gerador():
+    sys.path.insert(0, str(ROOT / "tools"))
+    import build_cuopt_notebook as b
+    nb = b.build()
+    for i, c in enumerate(nb["cells"]):
+        c["id"] = f"hlq-{i:02d}"
+    assert nb == _nb(), "rode: python tools/build_cuopt_notebook.py"
+
+
+def test_nao_ha_vestigios_da_gcp():
+    assert not (ROOT / "tools" / "gcp").exists()
+    doc = (ROOT / "docs" / "validation" / "GPU_CUOPT_POC.md").read_text(encoding="utf-8")
+    for bad in ("gcloud", "g2-standard", "NVIDIA_L4_GPUS", "Cloud Shell"):
+        assert bad not in doc

@@ -1,7 +1,7 @@
 {
   "protocol_id": "gpu-cuopt-trackB-v1",
   "track": "B",
-  "description": "HLQ-GPU-POC-01: cuOpt na instancia da Trilha B (derivada de OSM, demandas SINTETICAS, matriz OSRM ja preparada e versionada; NAO e LoggiBUD). PyVRP 10 s roda na mesma VM como referencia de hardware. Sem BKS: referencia = melhor solucao experimental deste protocolo.",
+  "description": "HLQ-GPU-POC-01: cuOpt na instancia da Trilha B (derivada de OSM, demandas SINTETICAS, matriz OSRM ja preparada e versionada; NAO e LoggiBUD). PyVRP 10 s roda na mesma instancia como referencia de hardware. Sem BKS: referencia = melhor solucao experimental deste protocolo.",
   "feasibility": "verificador independente (core_layer/verifier.py); CVRP; frota ilimitada",
   "metrics": [
     "feasible (verificador)",
@@ -49,13 +49,13 @@
     }
   ],
   "limitations": [
-    "PROVA DE CONCEITO de GPU (HLQ-GPU-POC-01): uma execucao do protocolo em VM Spot g2-standard-4 (1x NVIDIA L4) na GCP, container oficial nvidia/cuopt; tempos NAO sao comparaveis com os runners do GitHub Actions (hardware diferente).",
+    "PROVA DE CONCEITO de GPU (HLQ-GPU-POC-01): uma execucao do protocolo em instancia de GPU do NVIDIA Brev ou do Google Colab (GPU, driver e plataforma registrados em run.environment); tempos NAO sao comparaveis com os runners do GitHub Actions nem entre plataformas.",
     "cuOpt (API Python de roteamento) nao expoe semente: as 'sementes' do protocolo sao repeticoes rotuladas, sem garantia de determinismo; limite de tempo e do solver (a 1a chamada de CUDA e feita em aquecimento fora do tempo medido).",
     "O custo reportado e recalculado pelo verificador independente sobre a matriz inteira da instancia; o objetivo em float32 do cuOpt fica apenas em meta.",
     "Frota ilimitada (convencao CVRPLIB); o cuOpt recebe o teto tecnico fleet_cap, nao pontuado pelo verificador.",
     "Nenhum solver quantico foi executado e nada aqui indica vantagem quantica; cuOpt e um solver CLASSICO acelerado por GPU.",
     "Resultados desta PoC nao alteram o TRL proposto no VALIDATION_REPORT; a decisao e do proprietario.",
-    "Trilha B: instancia DERIVADA do OpenStreetMap (ODbL) com demandas SINTETICAS; NAO e LoggiBUD. A matriz OSRM foi gerada no Actions (run 50121528631) e esta versionada; o OSRM nao roda na VM de GPU.",
+    "Trilha B: instancia DERIVADA do OpenStreetMap (ODbL) com demandas SINTETICAS; NAO e LoggiBUD. A matriz OSRM foi gerada no Actions (run 50121528631) e esta versionada; o OSRM nao roda no notebook de GPU.",
     "Sem BKS: a referencia e a melhor solucao viavel entre PyVRP e cuOpt deste protocolo (nao e otimo). Valor de referencia do E2-C em CPU: 227108 m (PyVRP).",
     "Emissoes: ESTIMATIVAS (CO2 fossil no veiculo, consumo = hipotese de cenario); distancia menor nao e reducao medida de emissao.",
     "Trilha A e Trilha B nao se misturam."

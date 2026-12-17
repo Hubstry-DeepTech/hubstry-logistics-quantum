@@ -54,7 +54,7 @@
     }
   ],
   "limitations": [
-    "PROVA DE CONCEITO de GPU (HLQ-GPU-POC-01): uma execucao do protocolo em VM Spot g2-standard-4 (1x NVIDIA L4) na GCP, container oficial nvidia/cuopt; tempos NAO sao comparaveis com os runners do GitHub Actions (hardware diferente).",
+    "PROVA DE CONCEITO de GPU (HLQ-GPU-POC-01): uma execucao do protocolo em instancia de GPU do NVIDIA Brev ou do Google Colab (GPU, driver e plataforma registrados em run.environment); tempos NAO sao comparaveis com os runners do GitHub Actions nem entre plataformas.",
     "cuOpt (API Python de roteamento) nao expoe semente: as 'sementes' do protocolo sao repeticoes rotuladas, sem garantia de determinismo; limite de tempo e do solver (a 1a chamada de CUDA e feita em aquecimento fora do tempo medido).",
     "O custo reportado e recalculado pelo verificador independente sobre a matriz inteira da instancia; o objetivo em float32 do cuOpt fica apenas em meta.",
     "Frota ilimitada (convencao CVRPLIB); o cuOpt recebe o teto tecnico fleet_cap, nao pontuado pelo verificador.",
