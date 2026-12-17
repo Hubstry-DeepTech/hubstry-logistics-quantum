@@ -79,3 +79,7 @@ O BQM atual cria `K(N−1)` variáveis. Antes de agregação, tem `K·C(N−1,2)
 ## Consequência científica
 
 Não é válido chamar os valores atuais de solução de CVRP ou compará-los como solver equivalente ao OR-Tools. S04 deve começar com verificador independente, modelo canônico e enumeração completa em instâncias pequenas; deve demonstrar que todos os mínimos globais do QUBO são ótimos viáveis do modelo exato e que toda configuração inviável tem energia estritamente superior à melhor viável. Empate no mínimo global entre configuração viável e inviável é falha. Não são permitidos reparos silenciosos de amostras inviáveis.
+
+## Atualização posterior (Etapa 1, S04)
+
+Este documento registra o estado encontrado no S00 e não foi reescrito. Os achados acima sobre a formulação legada foram confirmados por enumeração (contraexemplo em [S04_RESULTS.md](../validation/S04_RESULTS.md)). A formulação corrigida, com folga de capacidade e cobertura exata, está em `core_layer/qubo_cvrp.py` e foi validada somente em instâncias minúsculas; a derivação está em [S04_FORMULATION.md](../validation/S04_FORMULATION.md). A atualização de estado do simulated annealing legado foi corrigida.

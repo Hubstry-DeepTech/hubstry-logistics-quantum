@@ -15,7 +15,7 @@
 Este repositório é um demonstrador local, não um sistema de gestão de frotas em produção.
 
 - O QUBO (Quadratic Unconstrained Binary Optimization, otimização binária quadrática sem restrições) pode ser amostrado pelo `dwave-neal`, que executa **simulated annealing clássico**. Nenhum solver quântico, híbrido ou QPU foi exercitado neste projeto.
-- A formulação atual tem erros e limitações documentados em [QUBO_REVIEW.md](docs/audit/QUBO_REVIEW.md). Ela não deve ser apresentada como CVRP/VRP validado.
+- A formulação legada (usada pelo MVP e pelo benchmark) tem erros documentados em [QUBO_REVIEW.md](docs/audit/QUBO_REVIEW.md) e não deve ser apresentada como CVRP/VRP validado. Uma formulação corrigida (`core_layer/qubo_cvrp.py`) foi validada por enumeração completa apenas em 4 instâncias minúsculas (≤ 22 variáveis), contra uma referência exata e um verificador independente; ver [S04_RESULTS.md](docs/validation/S04_RESULTS.md). Não há alegação de desempenho, escala ou integração ao MVP.
 - A camada de criptografia pós-quântica é uma simulação arquitetural e não oferece segurança para dados reais. Ver [AUDIT.md](docs/audit/AUDIT.md).
 - Métricas ambientais do demonstrador são estimativas; emissões não foram medidas. Ver [RISKS.md](docs/audit/RISKS.md).
 - O TRL (Technology Readiness Level, nível de maturidade tecnológica) é avaliado separadamente por subsistema em [TRL_ASSESSMENT.md](docs/audit/TRL_ASSESSMENT.md). TRL 4 é uma meta futura condicionada a validação reproduzível, não um estado declarado do sistema.

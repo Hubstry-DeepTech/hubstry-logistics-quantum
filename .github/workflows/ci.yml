@@ -24,6 +24,10 @@ jobs:
       - name: Install pytest and research dependencies
         run: python -m pip install --upgrade pip pytest -r requirements-research.txt
 
+      - name: Install OR-Tools and dimod (CP-SAT cross-check and legacy counterexample; Python 3.11 only)
+        if: matrix.python-version == '3.11'
+        run: python -m pip install ortools dimod
+
       - name: Run smoke tests
         run: pytest -q
 
