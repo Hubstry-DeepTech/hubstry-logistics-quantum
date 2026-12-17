@@ -8,6 +8,9 @@ on:
       - 'tools/e2c_discover.py'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   discover:
     runs-on: ubuntu-latest

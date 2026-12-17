@@ -5,8 +5,15 @@ name: E2 Validation (single command)
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   trackA:
+    permissions:
+      contents: read
     uses: ./.github/workflows/e2b-benchmark.yml
   trackB:
+    permissions:
+      contents: read
     uses: ./.github/workflows/e2c-trackb.yml

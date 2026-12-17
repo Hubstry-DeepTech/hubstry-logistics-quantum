@@ -11,6 +11,9 @@ on:
       - 'requirements-research.txt'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   acquire-and-validate:
     runs-on: ubuntu-latest

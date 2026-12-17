@@ -12,6 +12,7 @@ import os
 import re
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -22,7 +23,8 @@ GEOFABRIK = "https://download.geofabrik.de/south-america/brazil/sudeste-latest.o
 def req(url, method="GET", timeout=60):
     headers = {"User-Agent": "hubstry-e2c-discover", "Accept": "application/vnd.github+json"}
     tok = os.environ.get("GITHUB_TOKEN")
-    if tok and "api.github.com" in url:
+    parsed = urllib.parse.urlparse(url)
+    if tok and parsed.scheme == "https" and parsed.hostname == "api.github.com":
         headers["Authorization"] = f"Bearer {tok}"
     r = urllib.request.Request(url, headers=headers, method=method)
     return urllib.request.urlopen(r, timeout=timeout)
