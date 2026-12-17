@@ -1,0 +1,22 @@
+# S00 — Proveniência, natureza e licenças
+
+## Regra de separação
+
+A licença do repositório (`CC BY-NC-SA 4.0`) não prova nem substitui licença para dados, APIs, modelos ou bibliotecas. Cada ativo deve ter origem, versão, hash, transformação e licença próprios.
+
+| Ativo | Natureza | Origem/evidência local | Licença/status | Transformações / hash |
+|---|---|---|---|---|
+| `data/porto_taxi_sample.csv` | **amostra ilustrativa de proveniência não verificada**; contém coordenadas, zonas e parcelas. Não há evidência para classificá-la como dado Porto Taxi real, sintético ou derivado. | introduzido em `5378137`; não há URL de download, script, ID de táxi, timestamp ou metadado de extração | **não verificada**; não deve ser declarado “Porto Taxi real” nem redistribuído como tal | seleção de seis linhas com seed 42 no `IoTBridge`; SHA-256 `ab74496668dc9e9c826e687c47d90acbc00caea17bd9cc173cf441ee14bff36c` |
+| Matriz de distância atual | derivada | calculada em execução a partir do CSV por Haversine | segue a situação do dado-fonte e do código; não é matriz viária | sem arquivo persistido/reprodução de instância |
+| `benchmark_results.json` | derivada/publicada, sem execução revalidada | gravado por `benchmark.py` | sem licença/dados de execução separados | SHA-256 `455f48851f0fc3d327dc5a2f9859929e8e23d3f537c612aceb7d85f98e7e362a` |
+| `dashboard/data/benchmark_results.json` | derivada/hardcoded e incompatível no esquema com o JSON raiz | leitura direta do dashboard | sem procedência/execução | SHA-256 `a1533853c2e3046e5c90364e26ea2f7a8abdf97572649597ed743f69c3dda220` |
+| Screenshots do dashboard | derivada, não revalidada | `docs/screenshots/` | não inventariada | sem comando, ambiente ou hash de origem documentados |
+| Bibliotecas Python | software de terceiros | arquivos `requirements*.txt` | licença deve ser conferida por pacote/versão; não há SBOM/lock | versões mínimas, sem hashes |
+
+## Ausências relevantes
+
+Não há manifesto de dados, arquivo de licença de dataset, checksum de download, URL/versionamento fixo, script de obtenção, registro de transformação, política de retenção ou declaração de direitos de redistribuição.
+
+## Requisito para S02 em diante
+
+Cada dataset deve declarar URL, versão, data de obtenção, SHA-256, licença, finalidade permitida, natureza (`real`, `sintética`, `derivada` ou `proveniência não verificada`), transformações e responsável. Downloads devem ser scripts reexecutáveis; dados grandes ficam fora do Git. Para CVRPLIB, preservar instância e convenções originais. Para LoggiBUD, registrar a licença MIT. Amazon Last Mile, se considerado, deve ser marcado CC BY-NC e estritamente pesquisa, nunca produto.
