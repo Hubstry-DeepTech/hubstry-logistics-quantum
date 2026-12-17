@@ -1,0 +1,102 @@
+{
+  "protocol_id": "e2b-sensitivity-v1",
+  "track": "A",
+  "description": "EXPLORATORIO e POS-HOC: escrito depois de observar que, no protocolo e2b-trackA-v1, o QUBO decomposto com clusters de ate 8 clientes nao produziu amostra viavel em A-n32-k5 e X-n101-k25. Pergunta: com clusters menores e mais varreduras o QUBO+SA fica viavel e a que custo? Nao substitui nem reinterpreta o protocolo v1.",
+  "feasibility": "verificador independente (core_layer/verifier.py); CVRP; frota ilimitada",
+  "metrics": [
+    "feasible (verificador)",
+    "cost",
+    "gap_vs_bks_pct (so viavel)",
+    "time_s",
+    "status/timeouts/inviaveis registrados"
+  ],
+  "instances": [
+    {
+      "vrp": "A-n32-k5.vrp",
+      "sol": "A-n32-k5.sol"
+    },
+    {
+      "vrp": "P-n16-k8.vrp",
+      "sol": "P-n16-k8.sol"
+    },
+    {
+      "vrp": "X-n101-k25.vrp",
+      "sol": "X-n101-k25.sol"
+    }
+  ],
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "solvers": [
+    {
+      "id": "sens_exact_s4",
+      "group": "sensitivity",
+      "kind": "decomposed",
+      "cluster_method": "seeded_growth",
+      "max_cluster_size": 4,
+      "sequencer": "exact",
+      "seeds": "single"
+    },
+    {
+      "id": "sens_qubo_s4_sw1000",
+      "group": "sensitivity",
+      "kind": "decomposed",
+      "cluster_method": "seeded_growth",
+      "max_cluster_size": 4,
+      "sequencer": "qubo_sa",
+      "sampler": "neal",
+      "num_reads": 200,
+      "num_sweeps": 1000,
+      "seeds": "all"
+    },
+    {
+      "id": "sens_qubo_s4_sw10000",
+      "group": "sensitivity",
+      "kind": "decomposed",
+      "cluster_method": "seeded_growth",
+      "max_cluster_size": 4,
+      "sequencer": "qubo_sa",
+      "sampler": "neal",
+      "num_reads": 200,
+      "num_sweeps": 10000,
+      "seeds": "all"
+    },
+    {
+      "id": "sens_exact_s6",
+      "group": "sensitivity",
+      "kind": "decomposed",
+      "cluster_method": "seeded_growth",
+      "max_cluster_size": 6,
+      "sequencer": "exact",
+      "seeds": "single"
+    },
+    {
+      "id": "sens_qubo_s6_sw1000",
+      "group": "sensitivity",
+      "kind": "decomposed",
+      "cluster_method": "seeded_growth",
+      "max_cluster_size": 6,
+      "sequencer": "qubo_sa",
+      "sampler": "neal",
+      "num_reads": 200,
+      "num_sweeps": 1000,
+      "seeds": "all"
+    },
+    {
+      "id": "sens_qubo_s6_sw10000",
+      "group": "sensitivity",
+      "kind": "decomposed",
+      "cluster_method": "seeded_growth",
+      "max_cluster_size": 6,
+      "sequencer": "qubo_sa",
+      "sampler": "neal",
+      "num_reads": 200,
+      "num_sweeps": 10000,
+      "seeds": "all"
+    }
+  ]
+}

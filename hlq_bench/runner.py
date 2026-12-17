@@ -31,7 +31,7 @@ sys.path.insert(0, str(ROOT))
 
 from core_layer import baselines
 from core_layer.pipeline import solve_decomposed
-from core_layer.qubo_cvrp import build_cvrp_qubo, decode_strict
+from core_layer.qubo_cvrp import build_cvrp_qubo, decode_strict, max_positions, variable_count
 from core_layer.qubo_sa import sample_qubo
 from core_layer.verifier import verify_solution
 from data_layer.cvrplib import read_cvrplib, read_cvrplib_best_known
@@ -56,7 +56,7 @@ LIMITATIONS = [
 
 # --------------------------------------------------------------------------
 def _git_commit() -> str:
-    env = os.environ.get("GITHUB_SHA")
+    env = os.environ.get("HLQ_GIT_COMMIT") or os.environ.get("GITHUB_SHA")
     if env:
         return env
     try:
@@ -158,6 +158,14 @@ def _global_qubo(inst: ProblemInstance, k: int, spec: Dict[str, Any], seed: int)
 
     # K = numero de rotas da BKS; sem BKS na sub-instancia para poder declarar K.
     sub = dataclasses.replace(inst, num_vehicles=k, best_known=None)
+    # Contagem de variaveis pela formula (S04) ANTES de montar o QUBO: evita
+    # construir modelos enormes que seriam pulados de qualquer forma.
+    p_pos = max_positions([int(sub.demands[c]) for c in sub.customers], int(sub.capacity))
+    n_est = variable_count(len(sub.customers), k, p_pos, int(sub.capacity))
+    if n_est > spec.get("max_variables", 5000):
+        return {"routes": [], "time_s": time.perf_counter() - t0, "status": "skipped",
+                "meta": {"reason": f"N={n_est} > max_variables={spec.get('max_variables', 5000)}",
+                         "n_variables": n_est, "vehicles_k": k, "positions": p_pos}}
     q = build_cvrp_qubo(sub)
     if q.n_variables > spec.get("max_variables", 5000):
         return {"routes": [], "time_s": time.perf_counter() - t0, "status": "skipped",

@@ -21,6 +21,7 @@ GROUP_LABELS = {
     "exact": "Exato / CP-SAT (limite de tempo)",
     "qubo_decomposed": "QUBO decomposto + SA classico",
     "ablation": "Ablacao",
+    "sensitivity": "Sensibilidade (exploratorio, pos-hoc)",
 }
 
 

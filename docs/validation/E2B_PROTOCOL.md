@@ -32,3 +32,9 @@ Cluster-first/route-second com um veículo por cluster. `seeded_growth` semeia n
 
 ## Ambiente e reprodução
 Roda somente no GitHub Actions (workflow **E2-B Benchmark**, timeout 55 min). Comando único: `python benchmark.py --protocol benchmarks/protocol_e2b.json --out results.json`. Hardware, versões dos pacotes, commit e run id ficam no próprio resultado (contrato `hlq.benchmark-results/1`).
+
+## Protocolo exploratório de sensibilidade (pós-hoc)
+[`benchmarks/protocol_e2b_sensitivity.json`](../../benchmarks/protocol_e2b_sensitivity.json) (id `e2b-sensitivity-v1`) foi escrito **depois** de ver o primeiro resultado do protocolo v1 (o QUBO decomposto com clusters de até 8 clientes não produziu amostra viável em A-n32-k5 e X-n101-k25). Ele varia o tamanho máximo do cluster (4, 6) e o número de varreduras do SA (1000, 10000) e compara com a sequência exata nos mesmos clusters. É exploratório: **não substitui nem reinterpreta o v1**, e os dois são publicados.
+
+## Registro de alteração do executor após o primeiro run
+Depois do primeiro run do v1, o executor passou a calcular o número de variáveis do QUBO global pela fórmula do S04 *antes* de montá-lo (antes, ele construía o modelo de 50.102 variáveis da X-n101-k25 e só então o pulava, gastando ~1 min por semente). Isso não altera nenhum resultado; o protocolo v1 permanece idêntico.

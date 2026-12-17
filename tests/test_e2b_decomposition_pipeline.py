@@ -209,6 +209,9 @@ def test_protocolo_e2b_e_consistente_com_o_registro_de_dados():
         assert spec["vrp"] in OFFICIAL_CVRPLIB_BY_KEY and spec["sol"] in OFFICIAL_CVRPLIB_BY_KEY
     ids = [s["id"] for s in proto["solvers"]]
     assert len(ids) == len(set(ids))
+    sens = json.load(open(os.path.join(ROOT, "benchmarks", "protocol_e2b_sensitivity.json")))
+    assert sens["track"] == "A" and "POS-HOC" in sens["description"]
+    assert all(s["group"] == "sensitivity" for s in sens["solvers"])
     assert {s["group"] for s in proto["solvers"]} >= {"baseline", "exact", "qubo_decomposed", "ablation"}
 
 
