@@ -54,6 +54,10 @@ A execução local não valida a formulação matemática, não mede emissões e
 - **Versões efetivamente testadas pela CI no PR #5:** Python 3.11 e 3.15, ambas aprovadas na execução `50060890526`. Compatibilidade futura só deve ser declarada após novos jobs aprovados.
 - **Dockerfile:** `python:3.11-slim`.
 
+## Camada de dados e pesquisa (Etapa 1)
+
+`data_layer/` define instâncias imutáveis com proveniência, leitores CVRPLIB/Solomon e LoggiBUD e download verificado por SHA-256 (ver [data_layer/README.md](data_layer/README.md)). As dependências de pesquisa são opcionais: `python -m pip install -r requirements-research.txt`. O caminho padrão (`python run_mvp.py`) continua em stdlib.
+
 ## Documentação de auditoria
 
 - [Arquitetura, alegações e hipóteses](docs/audit/AUDIT.md)

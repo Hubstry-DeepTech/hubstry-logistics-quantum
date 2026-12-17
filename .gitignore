@@ -36,3 +36,6 @@ desktop.ini
 
 # Artefatos gerados em execucao / Runtime-generated artifacts
 mvp_results.json
+
+# Cache de dados publicos baixados (nunca versionar) / downloaded data cache
+data/cache/

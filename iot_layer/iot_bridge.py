@@ -5,11 +5,12 @@ IoT Bridge — Fleet telemetry data from delivery vehicles.
 
 Integrates with: IoT Protocol Hubstry architecture.
 Supports two data modes:
-  - Real GPS data from Porto Taxi Trajectory Dataset (CSV)
+  - Illustrative sample loaded from a local CSV (unverified provenance)
   - Simulated data with random GPS coordinates (fallback)
 
-The real dataset provides validated GPS coordinates from 442 taxis
-operating in the Porto metropolitan area, Portugal.
+The CSV (data/porto_taxi_sample.csv) is an illustrative sample whose
+provenance is not verified. It does not establish real taxi trajectories.
+See data/README.md and docs/audit/PROVENANCE.md.
 """
 
 import csv
@@ -92,9 +93,10 @@ class TelemetryReading:
 
 class IoTBridge:
     """
-    Fleet telemetry bridge supporting real and simulated data modes.
+    Fleet telemetry bridge supporting sample-CSV and simulated data modes.
 
-    Real mode: loads GPS coordinates from Porto Taxi Trajectory Dataset CSV.
+    CSV mode: loads coordinates from the illustrative local sample CSV
+    (unverified provenance).
     Simulated mode: generates random coordinates within the delivery zone.
     """
 
@@ -125,7 +127,8 @@ class IoTBridge:
 
     def _load_csv(self) -> bool:
         """
-        Load real delivery points from Porto Taxi sample CSV.
+        Load delivery points from the illustrative sample CSV
+        (unverified provenance).
 
         Returns:
             True if loaded successfully, False otherwise.
@@ -156,8 +159,9 @@ class IoTBridge:
             self._csv_points = [self._csv_points[i] for i in selected]
             self._csv_demands = [self._csv_demands[i] for i in selected]
 
-            self._data_source = "Porto Taxi Trajectory Dataset (real GPS)"
-            print(f"  [IoT] Loaded {len(self._csv_points)} real delivery "
+            self._data_source = ("Illustrative sample CSV "
+                                 "(unverified provenance)")
+            print(f"  [IoT] Loaded {len(self._csv_points)} delivery "
                   f"points from: {self._data_source}")
             return True
 

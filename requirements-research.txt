@@ -1,0 +1,8 @@
+# Hubstry Quantum Logistics — pesquisa (Etapa 1: S02 + S04)
+# Opcional; NAO e necessario para `python run_mvp.py` (caminho stdlib).
+# Instalar com: python -m pip install -r requirements-research.txt
+#
+# vrplib  : leitor de instancias CVRPLIB / Solomon (licenca MIT)
+# numpy   : exigido pelo vrplib
+vrplib>=2.0
+numpy>=1.21
