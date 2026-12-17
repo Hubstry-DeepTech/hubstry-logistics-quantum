@@ -4,9 +4,13 @@ Leitor LoggiBUD (Trilha B) - somente biblioteca padrao.
 LoggiBUD (Loggi Benchmark for Urban Deliveries, licenca MIT) descreve cada
 instancia CVRP em JSON:
 
-    {"name": ..., "region": ..., "origin": {"lng": .., "lat": ..},
+    {"name": "rj-0-cvrp-0", "origin": {"lng": .., "lat": ..},
      "vehicle_capacity": <int>,
      "deliveries": [{"id": ..., "point": {"lng": .., "lat": ..}, "size": <int>}]}
+
+(esquema do docs/quickstart.md da copia thnery/loggibud; NAO ha campo "region":
+quando ausente, a regiao e derivada do prefixo do nome, ex.: "rj" em "rj-0-cvrp-0";
+um campo "region" explicito, se existir, tem prioridade)
 
 Conversao para ProblemInstance:
   * no 0 = origem (deposito); nos 1..n = entregas, na ordem do arquivo;
@@ -17,11 +21,10 @@ Conversao para ProblemInstance:
   * nenhuma BKS existe para a Trilha B: a referencia e a melhor solucao
     experimental e os baselines (S05).
 
-Limitacao registrada: o esquema acima segue a documentacao publica do
-LoggiBUD. Neste ambiente o download dos dados reais nao foi possivel (sem
-acesso de rede ao repositorio oficial); o leitor e testado com uma fixture
-minima escrita para o teste (ver tests/fixtures/). A validacao contra um
-arquivo oficial real fica pendente e e registrada em docs/validation/.
+Limitacao registrada (E2-C): o repositorio oficial loggi/loggibud nao existe para
+a API do GitHub e o link do dataset da copia encontrada retorna 404; nenhum
+arquivo real do LoggiBUD foi obtido. O leitor foi corrigido (region opcional) e
+e testado somente com fixtures escritas conforme o esquema documentado.
 """
 
 from __future__ import annotations
@@ -72,7 +75,7 @@ def read_loggibud_cvrp(path: str | Path, provenance: Provenance) -> ProblemInsta
         data = json.load(fh)
 
     name = str(_need(data, "name", "instance"))
-    region = str(_need(data, "region", "instance"))
+    region = str(data["region"]) if "region" in data else name.split("-")[0]
     capacity = _need(data, "vehicle_capacity", "instance")
     origin = _point(_need(data, "origin", "instance"), "origin")
     deliveries = _need(data, "deliveries", "instance")

@@ -12,6 +12,7 @@ on:
       - 'data_layer/**'
       - 'requirements-benchmark.txt'
   workflow_dispatch:
+  workflow_call:
 
 jobs:
   benchmark:

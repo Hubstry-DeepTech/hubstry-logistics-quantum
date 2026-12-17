@@ -1,0 +1,96 @@
+name: E2-C Track B (OSRM)
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/e2c-trackb.yml'
+      - 'benchmarks/protocol_e2c_trackb.json'
+      - 'hlq_bench/**'
+      - 'core_layer/**'
+      - 'data_layer/**'
+      - 'tools/e2c_prepare_trackb.py'
+      - 'config/emission_factors.json'
+  workflow_dispatch:
+  workflow_call:
+
+jobs:
+  trackb:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    permissions:
+      contents: read
+    env:
+      PBF_URL: https://download.geofabrik.de/south-america/brazil/sudeste/sudeste-261216.osm.pbf
+      OSRM_IMAGE: osrm/osrm-backend:v5.27.1
+      EXTRACT_BBOX: '-43.30,-23.02,-43.10,-22.85'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip pytest -r requirements-benchmark.txt
+          sudo apt-get update -q && sudo apt-get install -y -q osmium-tool
+
+      - name: Download OSM extract (Geofabrik, ODbL) and record SHA-256
+        run: |
+          mkdir -p artifacts work
+          curl -fsSL -o work/sudeste.osm.pbf "$PBF_URL"
+          curl -fsSL -o work/sudeste.osm.pbf.md5 "$PBF_URL.md5"
+          (cd work && echo "$(cut -d' ' -f1 sudeste.osm.pbf.md5)  sudeste.osm.pbf" | md5sum -c -)
+          PBF_SHA=$(sha256sum work/sudeste.osm.pbf | cut -d' ' -f1)
+          EXPECTED=$(python -c "from data_layer.sources import OSM_RIO_SOURCE as s; print(s.expected_sha256 or '')")
+          echo "pbf_sha256=$PBF_SHA expected=${EXPECTED:-bootstrap}"
+          if [ -n "$EXPECTED" ] && [ "$EXPECTED" != "$PBF_SHA" ]; then echo "SHA-256 mismatch"; exit 1; fi
+          echo "PBF_SHA=$PBF_SHA" >> "$GITHUB_ENV"
+
+      - name: Clip bounded Rio region
+        run: |
+          osmium extract -b "$EXTRACT_BBOX" --overwrite -o work/rio.osm.pbf work/sudeste.osm.pbf
+          export EX_SHA=$(sha256sum work/rio.osm.pbf | cut -d' ' -f1)
+          ls -l work/rio.osm.pbf
+          python tools/e2c_osm_record.py --out artifacts/osm.json
+          cat artifacts/osm.json
+
+      - name: Build and start local OSRM (MLD, car profile)
+        run: |
+          D="$PWD/work"
+          docker run --rm -v "$D:/data" "$OSRM_IMAGE" osrm-extract -p /opt/car.lua /data/rio.osm.pbf
+          docker run --rm -v "$D:/data" "$OSRM_IMAGE" osrm-partition /data/rio.osrm
+          docker run --rm -v "$D:/data" "$OSRM_IMAGE" osrm-customize /data/rio.osrm
+          docker run -d --name osrm -p 127.0.0.1:5000:5000 -v "$D:/data" "$OSRM_IMAGE" \
+            osrm-routed --algorithm mld --max-table-size 200 /data/rio.osrm
+          for i in $(seq 1 30); do
+            curl -fs "http://127.0.0.1:5000/nearest/v1/driving/-43.1743,-22.9028" >/dev/null && break
+            sleep 2
+          done
+          curl -fs "http://127.0.0.1:5000/nearest/v1/driving/-43.1743,-22.9028"
+
+      - name: Prepare Track B instance (local OSRM only)
+        run: python tools/e2c_prepare_trackb.py --protocol benchmarks/protocol_e2c_trackb.json --osm-json artifacts/osm.json | tee artifacts/prepare.json
+
+      - name: Run pre-registered Track B protocol
+        env:
+          HLQ_GIT_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: >
+          python benchmark.py --protocol benchmarks/protocol_e2c_trackb.json
+          --out artifacts/trackb_full.json --best-out artifacts/trackb_results.json
+
+      - name: Summarize
+        if: always()
+        run: |
+          if [ -f artifacts/trackb_full.json ]; then python tools/e2b_summary.py artifacts/trackb_full.json | tee -a "$GITHUB_STEP_SUMMARY"; fi
+          cp data/cache/trackb/osrm_rio_prepared.json artifacts/ 2>/dev/null || true
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2c-trackb-results
+          path: artifacts/
+          if-no-files-found: warn
+          retention-days: 30

@@ -21,7 +21,7 @@ from core_layer.qubo_sa import neal_available
 from core_layer.quantum_optimizer import QuboVRPOptimizer  # LEGADO: so com legacy=True
 from data_layer.adapters import instance_from_matrix
 from iot_layer.iot_bridge import IoTBridge
-from core_layer.sustainability_calc import SustainabilityCalculator
+from core_layer import emissions
 from security_layer.security_bridge import SecurityBridge
 
 
@@ -103,9 +103,8 @@ class FleetSimulator:
         # ---- 2. Quantum: optimize routes ----
         solver_result = self._optimize(distance_matrix, demands, num_reads, use_dwave, legacy)
 
-        # ---- 3. Sustainability: compute CO2 KPIs ----
-        calc = SustainabilityCalculator(distance_matrix, demands)
-        kpis = calc.compute_kpis(solver_result["routes"])
+        # ---- 3. Emissions: ESTIMATED fossil CO2 (assumptions declared; not measured) ----
+        kpis = emissions.estimate(solver_result["total_distance"], profile="van_diesel")
 
         # ---- 4. Security: encrypt route plan & sign report ----
         encrypted_routes = self.security.encrypt_route_plan(
@@ -120,7 +119,7 @@ class FleetSimulator:
             "pipeline": {
                 "total_time_sec": round(t_end - t_start, 4),
                 "steps": ["iot_telemetry", "qubo_optimize",
-                          "sustainability_calc", "security_sign"],
+                          "emissions_estimate", "security_sign"],
             },
             "iot": {
                 "delivery_points": len(points),
@@ -129,7 +128,7 @@ class FleetSimulator:
                 "data_source": self.iot.data_source,
             },
             "optimizer": solver_result,
-            "sustainability": kpis,
+            "emissions": kpis,
             "security": self.security.status(),
             "encrypted_routes": encrypted_routes,
             "signed_report": signed_report,
@@ -165,15 +164,18 @@ class FleetSimulator:
             stops = " → ".join(f"N{n}" for n in route)
             print(f"    Route {i + 1}: Depot → {stops} → Depot")
 
-        sus = results["sustainability"]
-        print(f"\n  Sustainability Metrics:")
-        print(f"    Optimized CO2:    {sus['optimized_co2_kg']} kg")
-        print(f"    Baseline CO2:     {sus['baseline_co2_kg']} kg")
-        print(f"    CO2 saved:        {sus['co2_saved_kg']} kg")
-        print(f"    Reduction:        {sus['reduction_pct']}%")
-        print(f"    Fuel consumed:     {sus['fuel_consumed_liters']} L")
-        print(f"    EU 2030 progress: {sus['eu_2030_progress_pct']}% "
-              f"(target: {sus['eu_2030_target_pct']}%)")
+        em = results["emissions"]
+        co2, fuel = em["co2_fossil_kg_estimated"], em["fuel_l_estimated"]
+        print(f"\n  Emissions ({em['kind']}):")
+        print(f"    Distance:         {em['distance_km']:.2f} km (Haversine, linha reta)")
+        print(f"    Profile:          {em['profile']} / {em['fuel']} "
+              f"(consumo = hipotese de cenario)")
+        print(f"    Fuel estimated:   {fuel['central']:.2f} L "
+              f"[{fuel['low']:.2f} - {fuel['high']:.2f}]")
+        print(f"    CO2 fossil est.:  {co2['central']:.2f} kg "
+              f"[{co2['low']:.2f} - {co2['high']:.2f}]")
+        print("    Escopo: CO2 fossil no veiculo; CH4/N2O nao incluidos; sem linha de base,")
+        print("    sem reducao calculada. Fatores/fontes: config/emission_factors.json")
 
         sec = results["security"]
         print(f"\n  Security Layer:")

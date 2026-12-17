@@ -39,7 +39,8 @@ from data_layer.download import download_verified, sha256_file
 from data_layer.instance import IncomparableBKSError, ProblemInstance, Provenance
 from data_layer.sources import OFFICIAL_CVRPLIB_BY_KEY
 
-from . import contract
+from core_layer import emissions
+from . import contract, trackb
 
 CACHE = ROOT / "data" / "cache" / "official-e2a" / "cvrplib"
 PACKAGES = ("numpy", "vrplib", "ortools", "pyvrp", "dimod", "dwave-neal")
@@ -256,9 +257,47 @@ def _row(inst: ProblemInstance, spec: Dict[str, Any], seed: int, out: Dict[str, 
         "feasible": feasible, "violations": violations, "cost": cost,
         "n_routes": len(routes) if feasible else None, "gap_vs_bks_pct": gap, "meta": meta,
     }
+    if feasible:
+        row["gap_vs_reference_pct"] = None
     if keep_routes and feasible:
         row["routes"] = routes
     return row
+
+
+LIMITATIONS_B = [
+    "Trilha B: instancia DERIVADA do OpenStreetMap (ODbL) com demandas SINTETICAS; NAO e LoggiBUD (dados do LoggiBUD inacessiveis; ver PROVENANCE).",
+    "Matriz de distancia viaria do OSRM local (Docker, so no GitHub Actions); sem BKS: a referencia e a melhor solucao experimental entre os solvers deste protocolo (nao e otimo).",
+    "Uma execucao em runner compartilhado; tempos variam. Uma instancia, cinco sementes; sem intervalo de confianca.",
+    "QUBO e modalidade EXPERIMENTAL com SA classico (dwave-neal); nenhum solver quantico foi executado; a configuracao vem do E2-B, sem nova campanha de ajuste.",
+    "Emissoes: ESTIMATIVAS (CO2 fossil no veiculo, consumo = hipotese de cenario, CH4/N2O fora); distancia menor nao e reducao medida de emissao; sem linha de base.",
+    "Trilha A (CVRPLIB/BKS) e Trilha B nao se misturam.",
+]
+
+
+def finalize_track_b(protocol: Dict[str, Any], records: List[Dict[str, Any]], runs: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """Referencia = melhor solucao experimental; gaps contra ela; emissoes estimadas."""
+    factors = emissions.load_factors()
+    profile = protocol.get("emissions_profile", "van_diesel")
+    for rec in records:
+        feas = [r for r in runs if r["instance_id"] == rec["instance_id"] and r["feasible"]]
+        if not feas:
+            continue
+        best = min(feas, key=lambda r: (r["cost"], r["solver_id"], r["seed"]))
+        rec["reference"] = {"kind": "best_experimental", "cost": best["cost"],
+                            "solver_id": best["solver_id"], "seed": best["seed"],
+                            "note": "melhor custo viavel entre todos os solvers/sementes deste protocolo; nao e otimo"}
+        for r in feas:
+            r["gap_vs_reference_pct"] = 100.0 * (r["cost"] - best["cost"]) / best["cost"]
+            est = emissions.estimate(r["cost"] / 1000.0, profile, factors=factors)
+            r["meta"]["emissions_estimate"] = {
+                "kind": est["kind"], "profile": profile, "distance_km": est["distance_km"],
+                "fuel_l_estimated": est["fuel_l_estimated"],
+                "co2_fossil_kg_estimated": est["co2_fossil_kg_estimated"],
+            }
+    ref_est = emissions.estimate(1.0, profile, factors=factors)
+    return {"kind": ref_est["kind"], "factors_version": factors["version"], "profile": profile,
+            "kg_co2_per_l": ref_est["kg_co2_per_l"], "assumptions": ref_est["assumptions"],
+            "limitations": ref_est["limitations"], "factors_file": "config/emission_factors.json"}
 
 
 def prune_routes(runs: List[Dict[str, Any]]) -> None:
@@ -276,7 +315,9 @@ def prune_routes(runs: List[Dict[str, Any]]) -> None:
 def run_protocol(protocol: Dict[str, Any], protocol_path: Path, out_path: Path, keep: str = "all",
                  loader=None) -> Dict[str, Any]:
     t0 = time.perf_counter()
-    insts, inst_records, bks_routes = (loader or load_instances)(protocol)
+    if loader is None:
+        loader = trackb.load_prepared if protocol.get("track") == "B" else load_instances
+    insts, inst_records, bks_routes = loader(protocol)
     runs: List[Dict[str, Any]] = []
     seeds_all = protocol["seeds"]
     only = os.environ.get("HLQ_BENCH_ONLY_SOLVERS")
@@ -300,6 +341,9 @@ def run_protocol(protocol: Dict[str, Any], protocol_path: Path, out_path: Path, 
                 print(f"[{inst.instance_id}] {spec['id']:<34} seed={seed} {row['status']:<19} "
                       f"feasible={row['feasible']} cost={row['cost']} gap={row['gap_vs_bks_pct']} t={row['time_s']}s",
                       flush=True)
+    emission_model = None
+    if protocol.get("track") == "B":
+        emission_model = finalize_track_b(protocol, inst_records, runs)
     if keep == "best":
         prune_routes(runs)
 
@@ -321,8 +365,10 @@ def run_protocol(protocol: Dict[str, Any], protocol_path: Path, out_path: Path, 
         "instances": inst_records,
         "runs": runs,
         "aggregates": contract.aggregate(runs),
-        "limitations": LIMITATIONS,
+        "limitations": LIMITATIONS if protocol.get("track") != "B" else LIMITATIONS_B,
     }
+    if emission_model is not None:
+        doc["emission_model"] = emission_model
     errors = contract.validate(doc)
     if errors:
         raise RuntimeError("documento fora do contrato: " + "; ".join(errors[:5]))

@@ -24,6 +24,12 @@ Estrutura (schema ``hlq.benchmark-results/1``)::
       "limitations": [str, ...]
     }
 
+Trilha B (matriz OSRM, sem BKS): ``instances[i].best_known`` e ``null`` e
+``instances[i].reference`` traz a MELHOR SOLUCAO EXPERIMENTAL entre os solvers do
+proprio protocolo ({kind: "best_experimental", cost, solver_id, seed}); as runs
+ganham ``gap_vs_reference_pct`` e ``gap_vs_bks_pct`` permanece ``null``. Um
+documento tem uma unica trilha (A ou B); as trilhas nunca se misturam.
+
 ``status``: ok | optimal | timeout_feasible | timeout_no_solution | error |
 skipped | infeasible. ``feasible`` e SEMPRE o veredito do verificador
 independente. ``gap_vs_bks_pct`` so existe para solucao viavel na Trilha A,
@@ -65,7 +71,10 @@ def aggregate(runs: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         costs = [r["cost"] for r in feas]
         gaps = [r["gap_vs_bks_pct"] for r in feas if r.get("gap_vs_bks_pct") is not None]
         times = [r["time_s"] for r in rs if r.get("time_s") is not None]
+        ref_gaps = [r["gap_vs_reference_pct"] for r in feas if r.get("gap_vs_reference_pct") is not None]
         out.append({
+            "best_gap_ref_pct": min(ref_gaps) if ref_gaps else None,
+            "mean_gap_ref_pct": statistics.fmean(ref_gaps) if ref_gaps else None,
             "instance_id": inst, "solver_id": solver, "group": group,
             "n_runs": len(rs),
             "n_feasible": len(feas),
@@ -99,6 +108,9 @@ def validate(doc: Dict[str, Any]) -> List[str]:
         if key not in doc["run"]:
             err.append(f"run.{key} ausente")
     ids = set()
+    tracks = {inst.get("track") for inst in doc["instances"]}
+    if len(tracks) > 1:
+        err.append("Trilhas A e B nao se misturam no mesmo documento")
     for i, inst in enumerate(doc["instances"]):
         for key in ("instance_id", "track", "n_customers", "capacity", "matrix_origin",
                     "rounding", "source", "best_known"):
@@ -111,8 +123,19 @@ def validate(doc: Dict[str, Any]) -> List[str]:
         bk = inst.get("best_known")
         if bk is not None and bk.get("kind") not in ("BKS", "otimo_comprovado"):
             err.append(f"instances[{i}].best_known.kind invalido")
-        if inst.get("track") != "A":
-            err.append(f"instances[{i}]: Trilha A e B nao se misturam; esperado track A neste protocolo")
+        track = inst.get("track")
+        if track not in ("A", "B"):
+            err.append(f"instances[{i}].track deve ser A ou B")
+        if track == "A" and (bk is None or inst.get("matrix_origin") != "original"):
+            err.append(f"instances[{i}]: Trilha A exige BKS e matriz original")
+        if track == "B":
+            if bk is not None:
+                err.append(f"instances[{i}]: Trilha B nao tem BKS (matriz substituida)")
+            ref = inst.get("reference")
+            if not ref or ref.get("kind") != "best_experimental":
+                err.append(f"instances[{i}]: Trilha B exige reference.kind == best_experimental")
+            if inst.get("matrix_origin") == "original":
+                err.append(f"instances[{i}]: Trilha B nao usa matriz original")
     for i, r in enumerate(doc["runs"]):
         miss = RUN_KEYS - set(r)
         if miss:
@@ -124,7 +147,8 @@ def validate(doc: Dict[str, Any]) -> List[str]:
             err.append(f"runs[{i}] instancia desconhecida")
         if r["feasible"] and r["cost"] is None:
             err.append(f"runs[{i}] viavel sem custo")
-        if not r["feasible"] and (r["cost"] is not None or r["gap_vs_bks_pct"] is not None):
+        if not r["feasible"] and (r["cost"] is not None or r["gap_vs_bks_pct"] is not None
+                                  or r.get("gap_vs_reference_pct") is not None):
             err.append(f"runs[{i}] inviavel nao pode ter custo/gap")
     for i, a in enumerate(doc["aggregates"]):
         miss = AGG_KEYS - set(a)

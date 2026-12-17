@@ -1,0 +1,12 @@
+name: E2 Validation (single command)
+
+# Reproducao unica: Trilha A (CVRPLIB, dados oficiais verificados por SHA-256)
+# e Trilha B (OSM + OSRM local). Rode via "Run workflow".
+on:
+  workflow_dispatch:
+
+jobs:
+  trackA:
+    uses: ./.github/workflows/e2b-benchmark.yml
+  trackB:
+    uses: ./.github/workflows/e2c-trackb.yml

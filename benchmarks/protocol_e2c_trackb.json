@@ -1,0 +1,101 @@
+{
+  "protocol_id": "e2c-trackB-v1",
+  "track": "B",
+  "description": "Trilha B (matriz viaria OSRM, sem BKS) sobre instancia DERIVADA do OpenStreetMap com demandas SINTETICAS; NAO e LoggiBUD (dados inacessiveis). Referencia: melhor solucao experimental entre os solvers deste protocolo. Pre-registrado; a configuracao do QUBO (modo sem termo de capacidade, clusters de 4) vem das evidencias do E2-B e NAO foi ajustada aqui.",
+  "feasibility": "verificador independente (core_layer/verifier.py); CVRP; frota ilimitada",
+  "metrics": [
+    "feasible (verificador)",
+    "cost (metros, OSRM)",
+    "gap_vs_reference_pct (so viavel)",
+    "time_s",
+    "emissoes ESTIMADAS (nao medidas)"
+  ],
+  "prepared_instance": "data/cache/trackb/osrm_rio_prepared.json",
+  "emissions_profile": "van_diesel",
+  "generator": {
+    "name": "osm-rj-centro-zona-sul-n40",
+    "region_label": "rj",
+    "seed": 20261217,
+    "n_deliveries": 40,
+    "size_min": 1,
+    "size_max": 10,
+    "capacity": 28,
+    "capacity_note": "capacidade escolhida (sem olhar resultados) para ~5 entregas por rota, como nas instancias CVRPLIB usadas no E2-B",
+    "sample_bbox": [
+      -43.26,
+      -22.98,
+      -43.15,
+      -22.89
+    ],
+    "extract_bbox": [
+      -43.3,
+      -23.02,
+      -43.1,
+      -22.85
+    ],
+    "depot_hint": [
+      -43.1743,
+      -22.9028
+    ],
+    "osrm_image": "osrm/osrm-backend:v5.27.1",
+    "osrm_algorithm": "mld"
+  },
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "solvers": [
+    {
+      "id": "greedy_nn",
+      "group": "baseline",
+      "kind": "greedy_nn",
+      "seeds": "single"
+    },
+    {
+      "id": "ortools_gls_10s",
+      "group": "baseline",
+      "kind": "ortools",
+      "time_limit_s": 10,
+      "seeds": "single"
+    },
+    {
+      "id": "pyvrp_hgs_10s",
+      "group": "baseline",
+      "kind": "pyvrp",
+      "time_limit_s": 10,
+      "seeds": "all"
+    },
+    {
+      "id": "cpsat_30s",
+      "group": "exact",
+      "kind": "cpsat",
+      "time_limit_s": 30,
+      "seeds": "single"
+    },
+    {
+      "id": "qubo_exp_nocap_s4",
+      "group": "qubo_experimental",
+      "kind": "decomposed",
+      "cluster_method": "seeded_growth",
+      "max_cluster_size": 4,
+      "sequencer": "qubo_sa",
+      "sampler": "neal",
+      "num_reads": 200,
+      "num_sweeps": 1000,
+      "capacity_in_qubo": false,
+      "seeds": "all"
+    },
+    {
+      "id": "exact_seq_s4",
+      "group": "qubo_experimental",
+      "kind": "decomposed",
+      "cluster_method": "seeded_growth",
+      "max_cluster_size": 4,
+      "sequencer": "exact",
+      "seeds": "single"
+    }
+  ]
+}
