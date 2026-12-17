@@ -1,0 +1,534 @@
+{
+  "command": "python tools/s04_validate.py",
+  "environment": {
+    "python": "3.11.15",
+    "platform": "Linux-6.1.192-240.417.amzn2023.x86_64-x86_64-with-glibc2.34",
+    "numpy": "2.4.6",
+    "ortools": "9.15.6755",
+    "dimod": "0.12.24"
+  },
+  "fixtures": {
+    "F1-n3-K1-asym": {
+      "n_customers": 3,
+      "demands": [
+        0,
+        2,
+        3,
+        2
+      ],
+      "capacity": 7,
+      "num_vehicles": 1,
+      "matrix": [
+        [
+          0,
+          4,
+          6,
+          3
+        ],
+        [
+          5,
+          0,
+          2,
+          7
+        ],
+        [
+          4,
+          3,
+          0,
+          4
+        ],
+        [
+          2,
+          6,
+          5,
+          0
+        ]
+      ]
+    },
+    "F2-n2-K2-cap-binds": {
+      "n_customers": 2,
+      "demands": [
+        0,
+        4,
+        3
+      ],
+      "capacity": 5,
+      "num_vehicles": 2,
+      "matrix": [
+        [
+          0,
+          3,
+          5
+        ],
+        [
+          4,
+          0,
+          2
+        ],
+        [
+          6,
+          3,
+          0
+        ]
+      ]
+    },
+    "F2b-n2-K2-share": {
+      "n_customers": 2,
+      "demands": [
+        0,
+        4,
+        3
+      ],
+      "capacity": 7,
+      "num_vehicles": 2,
+      "matrix": [
+        [
+          0,
+          3,
+          5
+        ],
+        [
+          4,
+          0,
+          2
+        ],
+        [
+          6,
+          3,
+          0
+        ]
+      ]
+    },
+    "F3-n3-K2-sym-N22": {
+      "n_customers": 3,
+      "demands": [
+        0,
+        3,
+        2,
+        3
+      ],
+      "capacity": 5,
+      "num_vehicles": 2,
+      "matrix": [
+        [
+          0,
+          3,
+          4,
+          5
+        ],
+        [
+          3,
+          0,
+          2,
+          6
+        ],
+        [
+          4,
+          2,
+          0,
+          3
+        ],
+        [
+          5,
+          6,
+          3,
+          0
+        ]
+      ]
+    }
+  },
+  "corrected_formulation": [
+    {
+      "instance_id": "F1-n3-K1-asym",
+      "n_variables": 15,
+      "n_quadratic_terms": 83,
+      "penalty": 29.0,
+      "n_configurations": 32768,
+      "exact_optimal_cost": 12,
+      "exact_n_feasible": 6,
+      "exact_n_optimal": 1,
+      "qubo_min_energy": 12.0,
+      "n_global_minima_configs": 1,
+      "n_global_minima_solutions": 1,
+      "n_configs_consistent": 6,
+      "n_feasible_solutions_found_in_qubo": 6,
+      "min_energy_viable": 12.0,
+      "min_energy_inviable": 39.0,
+      "separation_margin": 27.0,
+      "min_viable_verdict": "aceita",
+      "min_inviable_verdict": "verificador rejeitou: OMISSION",
+      "e1_feasible_set_equal": true,
+      "e1_energy_equals_cost": true,
+      "e2_minima_equal_optima": true,
+      "e3_strict_separation": true,
+      "counterexamples": [],
+      "tag": "corrected",
+      "build_options": {},
+      "n_positions": 3,
+      "n_vehicles": 1,
+      "capacity": 7,
+      "slack_bits": 3,
+      "passed": true,
+      "validation_seconds": 0.014
+    },
+    {
+      "instance_id": "F2-n2-K2-cap-binds",
+      "n_variables": 12,
+      "n_quadratic_terms": 26,
+      "penalty": 25.0,
+      "n_configurations": 4096,
+      "exact_optimal_cost": 18,
+      "exact_n_feasible": 1,
+      "exact_n_optimal": 1,
+      "qubo_min_energy": 18.0,
+      "n_global_minima_configs": 4,
+      "n_global_minima_solutions": 1,
+      "n_configs_consistent": 4,
+      "n_feasible_solutions_found_in_qubo": 1,
+      "min_energy_viable": 18.0,
+      "min_energy_inviable": 32.0,
+      "separation_margin": 14.0,
+      "min_viable_verdict": "aceita",
+      "min_inviable_verdict": "verificador rejeitou: OMISSION",
+      "e1_feasible_set_equal": true,
+      "e1_energy_equals_cost": true,
+      "e2_minima_equal_optima": true,
+      "e3_strict_separation": true,
+      "counterexamples": [],
+      "tag": "corrected",
+      "build_options": {},
+      "n_positions": 1,
+      "n_vehicles": 2,
+      "capacity": 5,
+      "slack_bits": 3,
+      "passed": true,
+      "validation_seconds": 0.002
+    },
+    {
+      "instance_id": "F2b-n2-K2-share",
+      "n_variables": 18,
+      "n_quadratic_terms": 64,
+      "penalty": 25.0,
+      "n_configurations": 262144,
+      "exact_optimal_cost": 11,
+      "exact_n_feasible": 3,
+      "exact_n_optimal": 1,
+      "qubo_min_energy": 11.0,
+      "n_global_minima_configs": 2,
+      "n_global_minima_solutions": 1,
+      "n_configs_consistent": 6,
+      "n_feasible_solutions_found_in_qubo": 3,
+      "min_energy_viable": 11.0,
+      "min_energy_inviable": 32.0,
+      "separation_margin": 21.0,
+      "min_viable_verdict": "aceita",
+      "min_inviable_verdict": "verificador rejeitou: OMISSION",
+      "e1_feasible_set_equal": true,
+      "e1_energy_equals_cost": true,
+      "e2_minima_equal_optima": true,
+      "e3_strict_separation": true,
+      "counterexamples": [],
+      "tag": "corrected",
+      "build_options": {},
+      "n_positions": 2,
+      "n_vehicles": 2,
+      "capacity": 7,
+      "slack_bits": 3,
+      "passed": true,
+      "validation_seconds": 0.086
+    },
+    {
+      "instance_id": "F3-n3-K2-sym-N22",
+      "n_variables": 22,
+      "n_quadratic_terms": 104,
+      "penalty": 31.0,
+      "n_configurations": 4194304,
+      "exact_optimal_cost": 18,
+      "exact_n_feasible": 4,
+      "exact_n_optimal": 2,
+      "qubo_min_energy": 18.0,
+      "n_global_minima_configs": 8,
+      "n_global_minima_solutions": 2,
+      "n_configs_consistent": 16,
+      "n_feasible_solutions_found_in_qubo": 4,
+      "min_energy_viable": 18.0,
+      "min_energy_inviable": 40.0,
+      "separation_margin": 22.0,
+      "min_viable_verdict": "aceita",
+      "min_inviable_verdict": "verificador rejeitou: OMISSION",
+      "e1_feasible_set_equal": true,
+      "e1_energy_equals_cost": true,
+      "e2_minima_equal_optima": true,
+      "e3_strict_separation": true,
+      "counterexamples": [],
+      "tag": "corrected",
+      "build_options": {},
+      "n_positions": 2,
+      "n_vehicles": 2,
+      "capacity": 5,
+      "slack_bits": 3,
+      "passed": true,
+      "validation_seconds": 1.213
+    }
+  ],
+  "negative_controls": [
+    {
+      "instance_id": "F1-n3-K1-asym",
+      "n_variables": 15,
+      "n_quadratic_terms": 83,
+      "penalty": 1.0,
+      "n_configurations": 32768,
+      "exact_optimal_cost": 12,
+      "exact_n_feasible": 6,
+      "exact_n_optimal": 1,
+      "qubo_min_energy": 3.0,
+      "n_global_minima_configs": 1,
+      "n_global_minima_solutions": 0,
+      "n_configs_consistent": 6,
+      "n_feasible_solutions_found_in_qubo": 6,
+      "min_energy_viable": 12.0,
+      "min_energy_inviable": 3.0,
+      "separation_margin": -9.0,
+      "min_viable_verdict": "aceita",
+      "min_inviable_verdict": "verificador rejeitou: OMISSION",
+      "e1_feasible_set_equal": true,
+      "e1_energy_equals_cost": true,
+      "e2_minima_equal_optima": false,
+      "e3_strict_separation": false,
+      "counterexamples": [
+        "E2: minimo global (config 28672) inviavel: verificador rejeitou: OMISSION",
+        "E2: energia minima 3.0 != custo otimo exato 12",
+        "E2: conjunto de solucoes nos minimos do QUBO difere dos otimos exatos (QUBO=[], exato=[[(1, 2, 3)]])",
+        "E3: min E inviavel (3.0) <= min E viavel (12.0); inviavel de menor energia: verificador rejeitou: OMISSION"
+      ],
+      "tag": "weak_penalty(penalty=1)",
+      "build_options": {
+        "penalty": 1
+      },
+      "n_positions": 3,
+      "n_vehicles": 1,
+      "capacity": 7,
+      "slack_bits": 3,
+      "passed": false,
+      "validation_seconds": 0.012
+    },
+    {
+      "instance_id": "F3-n3-K2-sym-N22",
+      "n_variables": 22,
+      "n_quadratic_terms": 104,
+      "penalty": 1.0,
+      "n_configurations": 4194304,
+      "exact_optimal_cost": 18,
+      "exact_n_feasible": 4,
+      "exact_n_optimal": 2,
+      "qubo_min_energy": 3.0,
+      "n_global_minima_configs": 1,
+      "n_global_minima_solutions": 0,
+      "n_configs_consistent": 16,
+      "n_feasible_solutions_found_in_qubo": 4,
+      "min_energy_viable": 15.0,
+      "min_energy_inviable": 3.0,
+      "separation_margin": -12.0,
+      "min_viable_verdict": "aceita",
+      "min_inviable_verdict": "verificador rejeitou: OMISSION",
+      "e1_feasible_set_equal": true,
+      "e1_energy_equals_cost": true,
+      "e2_minima_equal_optima": false,
+      "e3_strict_separation": false,
+      "counterexamples": [
+        "E2: minimo global (config 4128768) inviavel: verificador rejeitou: OMISSION",
+        "E2: energia minima 3.0 != custo otimo exato 18",
+        "E2: conjunto de solucoes nos minimos do QUBO difere dos otimos exatos (QUBO=[], exato=[[(1,), (2, 3)], [(1,), (3, 2)]])",
+        "E3: min E inviavel (3.0) <= min E viavel (15.0); inviavel de menor energia: verificador rejeitou: OMISSION"
+      ],
+      "tag": "weak_penalty(penalty=1)",
+      "build_options": {
+        "penalty": 1
+      },
+      "n_positions": 2,
+      "n_vehicles": 2,
+      "capacity": 5,
+      "slack_bits": 3,
+      "passed": false,
+      "validation_seconds": 1.247
+    },
+    {
+      "instance_id": "F1-n3-K1-asym",
+      "n_variables": 12,
+      "n_quadratic_terms": 53,
+      "penalty": 29.0,
+      "n_configurations": 4096,
+      "exact_optimal_cost": 12,
+      "exact_n_feasible": 6,
+      "exact_n_optimal": 1,
+      "qubo_min_energy": 12.0,
+      "n_global_minima_configs": 1,
+      "n_global_minima_solutions": 1,
+      "n_configs_consistent": 6,
+      "n_feasible_solutions_found_in_qubo": 6,
+      "min_energy_viable": 12.0,
+      "min_energy_inviable": 47.0,
+      "separation_margin": 35.0,
+      "min_viable_verdict": "aceita",
+      "min_inviable_verdict": "decodificador rejeitou: slot (v=0,p=1) com 2 clientes: [1, 3]",
+      "e1_feasible_set_equal": true,
+      "e1_energy_equals_cost": true,
+      "e2_minima_equal_optima": true,
+      "e3_strict_separation": true,
+      "counterexamples": [],
+      "tag": "equality_no_slack",
+      "build_options": {
+        "capacity_mode": "equality_no_slack"
+      },
+      "n_positions": 3,
+      "n_vehicles": 1,
+      "capacity": 7,
+      "slack_bits": 3,
+      "passed": true,
+      "validation_seconds": 0.001
+    },
+    {
+      "instance_id": "F2b-n2-K2-share",
+      "n_variables": 12,
+      "n_quadratic_terms": 34,
+      "penalty": 25.0,
+      "n_configurations": 4096,
+      "exact_optimal_cost": 11,
+      "exact_n_feasible": 3,
+      "exact_n_optimal": 1,
+      "qubo_min_energy": 72.0,
+      "n_global_minima_configs": 1,
+      "n_global_minima_solutions": 0,
+      "n_configs_consistent": 0,
+      "n_feasible_solutions_found_in_qubo": 0,
+      "min_energy_viable": 643.0,
+      "min_energy_inviable": 72.0,
+      "separation_margin": -571.0,
+      "min_viable_verdict": "aceita",
+      "min_inviable_verdict": "verificador rejeitou: DUPLICATION",
+      "e1_feasible_set_equal": false,
+      "e1_energy_equals_cost": true,
+      "e2_minima_equal_optima": false,
+      "e3_strict_separation": false,
+      "counterexamples": [
+        "E1: solucao viavel [(1, 2)] nao representada no QUBO",
+        "E1: solucao viavel [(2, 1)] nao representada no QUBO",
+        "E1: solucao viavel [(1,), (2,)] nao representada no QUBO",
+        "E2: minimo global (config 3993) inviavel: verificador rejeitou: DUPLICATION",
+        "E2: energia minima 72.0 != custo otimo exato 11",
+        "E2: conjunto de solucoes nos minimos do QUBO difere dos otimos exatos (QUBO=[], exato=[[(1, 2)]])",
+        "E3: min E inviavel (72.0) <= min E viavel (643.0); inviavel de menor energia: verificador rejeitou: DUPLICATION"
+      ],
+      "tag": "equality_no_slack",
+      "build_options": {
+        "capacity_mode": "equality_no_slack"
+      },
+      "n_positions": 2,
+      "n_vehicles": 2,
+      "capacity": 7,
+      "slack_bits": 3,
+      "passed": false,
+      "validation_seconds": 0.017
+    },
+    {
+      "instance_id": "F3-n3-K2-sym-N22",
+      "n_variables": 16,
+      "n_quadratic_terms": 62,
+      "penalty": 31.0,
+      "n_configurations": 65536,
+      "exact_optimal_cost": 18,
+      "exact_n_feasible": 4,
+      "exact_n_optimal": 2,
+      "qubo_min_energy": 52.0,
+      "n_global_minima_configs": 8,
+      "n_global_minima_solutions": 0,
+      "n_configs_consistent": 0,
+      "n_feasible_solutions_found_in_qubo": 0,
+      "min_energy_viable": 142.0,
+      "min_energy_inviable": 52.0,
+      "separation_margin": -90.0,
+      "min_viable_verdict": "aceita",
+      "min_inviable_verdict": "verificador rejeitou: DUPLICATION",
+      "e1_feasible_set_equal": false,
+      "e1_energy_equals_cost": true,
+      "e2_minima_equal_optima": false,
+      "e3_strict_separation": false,
+      "counterexamples": [
+        "E1: solucao viavel [(1,), (3, 2)] nao representada no QUBO",
+        "E1: solucao viavel [(1,), (2, 3)] nao representada no QUBO",
+        "E1: solucao viavel [(1, 2), (3,)] nao representada no QUBO",
+        "E1: solucao viavel [(2, 1), (3,)] nao representada no QUBO",
+        "E2: minimo global (config 62100) inviavel: verificador rejeitou: DUPLICATION",
+        "E2: minimo global (config 62114) inviavel: verificador rejeitou: DUPLICATION",
+        "E2: minimo global (config 62548) inviavel: verificador rejeitou: DUPLICATION",
+        "E2: minimo global (config 62562) inviavel: verificador rejeitou: DUPLICATION",
+        "E2: minimo global (config 62730) inviavel: verificador rejeitou: DUPLICATION",
+        "E2: minimo global (config 62737) inviavel: verificador rejeitou: DUPLICATION",
+        "E2: minimo global (config 63626) inviavel: verificador rejeitou: DUPLICATION",
+        "E2: minimo global (config 63633) inviavel: verificador rejeitou: DUPLICATION",
+        "E2: energia minima 52.0 != custo otimo exato 18",
+        "E2: conjunto de solucoes nos minimos do QUBO difere dos otimos exatos (QUBO=[], exato=[[(1,), (2, 3)], [(1,), (3, 2)]])",
+        "E3: min E inviavel (52.0) <= min E viavel (142.0); inviavel de menor energia: verificador rejeitou: DUPLICATION"
+      ],
+      "tag": "equality_no_slack",
+      "build_options": {
+        "capacity_mode": "equality_no_slack"
+      },
+      "n_positions": 2,
+      "n_vehicles": 2,
+      "capacity": 5,
+      "slack_bits": 3,
+      "passed": false,
+      "validation_seconds": 0.019
+    }
+  ],
+  "cpsat_cross_check": [
+    {
+      "instance": "F1-n3-K1-asym",
+      "enumeration_optimum": 12,
+      "cpsat_optimum": 12.0,
+      "agree": true
+    },
+    {
+      "instance": "F2-n2-K2-cap-binds",
+      "enumeration_optimum": 18,
+      "cpsat_optimum": 18.0,
+      "agree": true
+    },
+    {
+      "instance": "F2b-n2-K2-share",
+      "enumeration_optimum": 11,
+      "cpsat_optimum": 11.0,
+      "agree": true
+    },
+    {
+      "instance": "F3-n3-K2-sym-N22",
+      "enumeration_optimum": 18,
+      "cpsat_optimum": 18.0,
+      "agree": true
+    }
+  ],
+  "legacy_formulation_counterexample": {
+    "executed": true,
+    "n_variables": 6,
+    "global_min_energy": -2041.0,
+    "n_global_minima": 1,
+    "raw_routes_at_global_min": [
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    "verifier_ok": false,
+    "verifier_codes": [
+      "DUPLICATION"
+    ]
+  },
+  "total_seconds": 3.076
+}

@@ -5,6 +5,14 @@ Quantum-Inspired Route Optimizer — QUBO formulation for VRP.
 
 Integrates with: Gurudev Core quantum optimization framework.
 
+LEGACY / DEPRECATED (S04): the BQM built by ``_build_bqm`` is the legacy
+formulation. It does NOT enforce exact coverage, models capacity with
+sign/linear-term errors and no slack, and has no route-order variables
+(see docs/audit/QUBO_REVIEW.md and docs/validation/S04_RESULTS.md for a
+counterexample). It is kept unchanged for traceability and for the existing
+MVP/benchmark paths. The corrected, enumeration-validated formulation lives in
+``core_layer/qubo_cvrp.py``. The built-in SA state-update bug was fixed in S04.
+
 Formulates the Vehicle Routing Problem (VRP) as a Quadratic Unconstrained
 Binary Optimization (QUBO) problem and solves it via:
 
@@ -149,16 +157,19 @@ class QuboVRPOptimizer:
                 current[idx] = new_val
                 new_energy = self._energy(current)
                 delta = new_energy - current_energy
-                if delta > 0:
-                    if rng.random() >= math.exp(-beta * delta):
-                        current[idx] = old_val
-                        continue
-                else:
-                    current_energy = new_energy
+                if delta > 0 and rng.random() >= math.exp(-beta * delta):
+                    current[idx] = old_val
+                    continue
+                # Transicao aceita (melhora ou Metropolis): a energia de
+                # referencia acompanha o estado (S04: antes ficava obsoleta
+                # ao aceitar uma transicao pior).
+                current_energy = new_energy
                 if current_energy < best_energy:
                     best = list(current)
                     best_energy = current_energy
 
+        # Diagnostico (S04): estado final e a energia que o laco acredita ter.
+        self._last_sa_state = (list(current), current_energy)
         return best, best_energy
 
     # ------------------------------------------------------------------
@@ -167,6 +178,9 @@ class QuboVRPOptimizer:
 
     def _build_bqm(self) -> "dimod.BinaryQuadraticModel":
         """
+        LEGACY / DEPRECATED formulation (see module docstring): do not use as
+        a validated CVRP model. Use core_layer.qubo_cvrp.build_cvrp_qubo.
+
         Build a proper BinaryQuadraticModel for the VRP.
 
         Variables: x_{v,i} in {0,1} — vehicle v visits delivery node i.
@@ -175,7 +189,15 @@ class QuboVRPOptimizer:
         QUBO = A * distance_terms + B * capacity_penalty
                + C * assignment_penalty + D * balance_penalty
         """
+        import warnings
         import dimod
+
+        warnings.warn(
+            "QuboVRPOptimizer._build_bqm is the LEGACY formulation (not validated); "
+            "use core_layer.qubo_cvrp.build_cvrp_qubo",
+            DeprecationWarning,
+            stacklevel=2,
+        )
 
         N = self.n_nodes
         K = self.n_vehicles
