@@ -2,12 +2,11 @@
 """
 Hubstry Quantum-Ready Sustainable Logistics Platform
 ====================================================
-Benchmark v0.3.0 — Compare QUBO solvers vs Google OR-Tools industry standard.
+Exploratory local benchmark runner for available QUBO/SA and OR-Tools paths.
 
-3-solver auto-detection:
-  1. Hubstry Builtin SA  (zero deps, always available)
-  2. D-Wave neal QUBO    (auto-detected if dimod+neal installed)
-  3. Google OR-Tools GLS  (auto-detected if ortools installed)
+The resulting root JSON is a legacy artifact and is not a validated scientific
+comparison: the current QUBO formulation, data provenance, feasibility checks,
+and solver equivalence require the work planned in S02–S05.
 
 Usage:
     python benchmark.py              # run all detected solvers
@@ -30,7 +29,7 @@ from config.settings import APP_NAME, NUM_READS
 
 
 def run_solver(name, optimizer, num_reads=NUM_READS, use_dwave=None):
-    """Run a single solver and return results with timing."""
+    """Run one available solver path and return timing metadata."""
     t0 = time.perf_counter()
     try:
         result = optimizer.solve(num_reads=num_reads, use_dwave=use_dwave)
@@ -42,23 +41,23 @@ def run_solver(name, optimizer, num_reads=NUM_READS, use_dwave=None):
 
 
 def run_benchmark(skip_dwave=False, skip_ortools=False):
-    """Run full benchmark comparing all available solvers."""
+    """Run available local paths; output is exploratory and not validated evidence."""
     VERSION = "0.3.0"
     print(f"\n{'='*70}")
-    print(f"  {APP_NAME} — SOLVER BENCHMARK  v{VERSION}")
+    print(f"  {APP_NAME} — EXPLORATORY SOLVER RUNNER  v{VERSION}")
     print(f"{'='*70}")
 
     # Load data
-    print("\n  Loading data...")
+    print("\n  Loading local sample...")
     iot = IoTBridge(seed=42)
     points = iot.get_delivery_points()
     distance_matrix = iot.compute_distance_matrix()
     demands = iot.get_demands()
     n_deliveries = len(points) - 1
 
-    print(f"  Data source:  {iot.data_source}")
-    print(f"  Deliveries:   {n_deliveries}")
-    print(f"  Fleet size:   8 vehicles (max capacity 20 parcels)")
+    print(f"  Configured source label (provenance unverified): {iot.data_source}")
+    print(f"  Deliveries in this run: {n_deliveries}")
+    print("  Capacity/fleet parameters: see config/settings.py; not a validated plan")
 
     # Define solvers to run
     solvers = []
@@ -136,7 +135,7 @@ def run_benchmark(skip_dwave=False, skip_ortools=False):
 
     # Print comparison table
     print(f"\n{'='*70}")
-    print(f"  BENCHMARK RESULTS — {n_deliveries} deliveries, Porto Taxi GPS")
+    print(f"  EXPLORATORY RESULTS — {n_deliveries} deliveries; unverified local sample")
     print(f"{'='*70}")
 
     header = f"  {'Solver':<28} {'Time':>7} {'Dist':>8} {'CO2':>8} {'Saved':>8} {'Reduc.':>8} {'Veh.':>4}"
@@ -155,7 +154,7 @@ def run_benchmark(skip_dwave=False, skip_ortools=False):
     if len(results) > 1:
         best_dist = min(r["total_distance_km"] for r in results)
         best = next(r for r in results if r["total_distance_km"] == best_dist)
-        print(f"\n  Best distance: {best['solver']} ({best_dist} km)")
+        print(f"\n  Lowest recorded distance in this exploratory run: {best['solver']} ({best_dist} km)")
 
         ortools = next((r for r in results if r["key"] == "ortools"), None)
         dwave = next((r for r in results if r["key"] == "dwave"), None)
@@ -166,23 +165,23 @@ def run_benchmark(skip_dwave=False, skip_ortools=False):
                 if r["key"] != "ortools":
                     diff_pct = ((r["total_distance_km"] - ortools["total_distance_km"])
                                 / ortools["total_distance_km"] * 100)
-                    print(f"  {r['solver']} vs OR-Tools: {diff_pct:+.1f}% distance")
+                    print(f"  {r['solver']} vs OR-Tools: {diff_pct:+.1f}% distance (not a validated comparison)")
 
         if dwave and builtin:
             speedup = builtin["execution_time_sec"] / max(dwave["execution_time_sec"], 0.0001)
             gap_bi = ((dwave["total_distance_km"] - builtin["total_distance_km"])
                       / builtin["total_distance_km"] * 100)
-            print(f"\n  D-Wave neal vs Builtin: {speedup:.1f}x faster, {gap_bi:+.1f}% distance")
+            print(f"\n  D-Wave neal vs Builtin: {speedup:.1f}x, {gap_bi:+.1f}% distance (exploratory only)")
 
         if dwave and ortools:
             gap = ((dwave["total_distance_km"] - ortools["total_distance_km"])
                    / ortools["total_distance_km"] * 100)
             if gap > 5:
-                print("  Gap - QUBO tuning needed")
+                print("  Recorded gap; QUBO validation is required before interpretation")
             elif gap > 0:
-                print("  Small gap - competitive")
+                print("  Recorded difference; no competitiveness conclusion")
             else:
-                print("  Outperforms industry standard!")
+                print("  Recorded difference; no outperformance conclusion")
 
     print(f"\n{'='*70}")
 
@@ -192,7 +191,7 @@ def run_benchmark(skip_dwave=False, skip_ortools=False):
         json.dump({"version": VERSION, "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ"),
                    "dataset": iot.data_source, "deliveries": n_deliveries,
                    "results": results}, f, indent=2, default=str)
-    print(f"\n  Results saved to: {output_path}")
+    print(f"\n  Exploratory artifact saved to: {output_path}")
 
     return results
 

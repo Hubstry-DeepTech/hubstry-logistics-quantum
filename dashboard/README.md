@@ -1,68 +1,34 @@
-# Hubstry DeepTech — Dashboard
+# Dashboard do demonstrador
 
-Dashboard interativo para o Quantum-Ready Sustainable Logistics MVP (TRL 4 -> 5).
+Aplicação Streamlit que apresenta um **artefato legado de demonstração**. Ela não é evidência de TRL, desempenho, redução de emissões, proveniência de dados ou validação científica.
+
+## Dados exibidos
+
+O dashboard consome exclusivamente `dashboard/data/benchmark_results.json`, um artefato estático de apresentação. Se o arquivo estiver ausente ou não passar na validação interna, a interface usa dados de fallback também embutidos no código.
+
+O `benchmark.py` produz outro arquivo, `benchmark_results.json` na raiz. Ele possui esquema diferente (`results`) do esquema aceito pelo dashboard (`solvers` e `locations`). Executar `benchmark.py` não atualiza automaticamente o arquivo consumido pela interface. Os dois artefatos são legados, não reproduzidos e não são evidência científica validada.
+
+A origem da amostra exibida é de proveniência não verificada. Consulte [../data/README.md](../data/README.md) e [../docs/audit/PROVENANCE.md](../docs/audit/PROVENANCE.md).
+
+A unificação de produtor, consumidor e esquema é tarefa planejada para S05. Esta versão não altera a integração funcional.
 
 ## Arquivos
 
-| Arquivo | Descricao |
-|---------|-----------|
-| `dashboard.py` | Aplicacao Streamlit principal |
-| `requirements.txt` | Dependencias com version pinning |
-| `data/benchmark_results.json` | Dados do benchmark v0.3.0 (hardcoded demo) |
-| `README.md` | Este arquivo |
+| Arquivo | Função |
+|---|---|
+| `dashboard.py` | Aplicação Streamlit e dados de fallback legados |
+| `requirements.txt` | Dependências do dashboard |
+| `data/benchmark_results.json` | Artefato estático de apresentação consumido pelo dashboard |
 
-## Requisitos
-
-- Python 3.9+
-- Windows / macOS / Linux
-- Navegador moderno (Chrome, Firefox, Edge)
-
-## Instalacao e Execucao
-
-### Windows (PowerShell)
-
-```powershell
-# A partir da raiz do repositorio
-python -m pip install -r dashboard\requirements.txt --quiet
-python -m streamlit run dashboard\dashboard.py
-```
-
-### Linux / macOS
+## Execução local
 
 ```bash
-# A partir da raiz do repositorio
-python -m pip install -r dashboard/requirements.txt --quiet
+python -m pip install -r dashboard/requirements.txt
 streamlit run dashboard/dashboard.py
 ```
 
-Ou execute o script:
-```powershell
-.\run_dashboard.ps1
-```
+A execução da interface não revalida os resultados nem transforma suas métricas em evidência operacional. O botão de reexecução permanece um comportamento legado: o produtor escreve o JSON da raiz, cujo esquema não é consumido pelo dashboard.
 
-## Funcionalidades
+## Licença
 
-- **4 modos de visualizacao** isomorfos ao artigo Zenodo:
-  - **Operacional**: CO2, veiculos, conformidade EU 2030
-  - **Tecnico**: BQM variables, tempo de execucao, gap analysis
-  - **Investidor**: TRL progress, competitive moat, projecao de escala
-  - **Governo**: Metricas auditaveis, reprodutibilidade, export
-- **Mapa interativo** (folium) com rotas coloridas por solver
-- **Graficos interativos** (plotly) — distancia, tempo, gap, CO2
-- **Projecao de escala** com disclaimer metodologico
-- **Export** JSON e CSV auditaveis
-- **Re-execucao** do benchmark via botao (condicional)
-- **Badges** TRL 4->5 e PQC (Kyber768/Dilithium3)
-- **Timestamp** visivel para reprodutibilidade cientifica
-
-## Dados
-
-O dashboard carrega dados de `data/benchmark_results.json`. Se o arquivo nao existir
-ou estiver corrompido, utiliza dados de fallback embutidos (benchmark v0.3.0).
-
-Para gerar dados frescos, execute `benchmark.py` na raiz do repositorio e copie
-o `benchmark_results.json` gerado para `dashboard/data/`.
-
-## Licenca
-
-CC BY-NC-SA 4.0 — Hubstry DeepTech
+CC BY-NC-SA 4.0 — Hubstry DeepTech.

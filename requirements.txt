@@ -1,7 +1,7 @@
 # Hubstry Quantum Logistics — MVP base
 #
 # O caminho de execucao padrao (python run_mvp.py) roda em stdlib pura,
-# sem dependencias externas. Python 3.8+.
+# sem dependencias externas. Python 3.11+.
 # The default execution path runs on pure stdlib, no external deps.
 #
 # Dependencias opcionais / Optional dependencies:

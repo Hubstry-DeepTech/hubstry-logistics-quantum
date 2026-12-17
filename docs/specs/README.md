@@ -1,6 +1,6 @@
 # Planejamento pós-S00
 
-Estas especificações são planejamento, não autorização de implementação. S01–S10 permanecem em **HOLD** até revisão externa e merge manual do proprietário do PR S00. Cada sprint requer branch e PR próprios; não há push direto para `main`, merge automático, uso de segredos ou serviço pago sem autorização humana.
+Estas especificações são planejamento, não autorização de implementação. S01 está **em revisão** no PR próprio; S02–S10 permanecem em **HOLD** até revisão externa e merge manual do proprietário. Cada sprint requer branch e PR próprios; não há push direto para `main`, merge automático, uso de segredos ou serviço pago sem autorização humana.
 
 ## Sequência operacional autorizada
 
@@ -10,7 +10,7 @@ S04 precede S03 para provar a correção do núcleo em instâncias pequenas e ma
 
 | Ordem | Sprint | Escopo | Estado |
 |---:|---|---|---|
-| 1 | S01 | Integridade documental e saneamento | HOLD |
+| 1 | S01 | Integridade documental e saneamento | Em revisão |
 | 2 | S02 | Dados e proveniência | HOLD |
 | 3 | S04 | Validação matemática QUBO | HOLD |
 | 4 | S03 | Matriz viária OSRM | HOLD |
@@ -22,3 +22,14 @@ S04 precede S03 para provar a correção do núcleo em instâncias pequenas e ma
 | 9 | S10 | Integração e validação TRL 4 | HOLD |
 
 Cada diretório contém `requirements.md`, `design.md` e `tasks.md`.
+## Compatibilidade Python e ciclo de vida
+
+Por decisão do proprietário em 17/12/2026, a versão mínima requerida passa a ser **Python 3.11**. Python 3.8, 3.9 e 3.10 chegaram ao fim de suporte; o Dockerfile já usa `python:3.11-slim`. A CI mantém `ubuntu-latest`, com `fail-fast: false`, e executa Python 3.11 e 3.15. Os jobs de ambas as versões passaram na execução `50060890526` do PR S01; compatibilidade futura só deve ser declarada após novos jobs aprovados.
+
+A versão mínima deve ser revista antes do fim do suporte oficial do Python 3.11, previsto para outubro de 2027. Esta regra não cria automação adicional.
+
+### Pendências registradas
+
+- **S02:** rotular a proveniência em `iot_layer/iot_bridge.py` e `config/settings.py`.
+- **S04:** corrigir a formulação matemática QUBO e a atualização de estado do simulated annealing.
+- **S05:** definir contrato canônico de resultados, unificar os dois JSONs e integrar corretamente a reexecução do dashboard.

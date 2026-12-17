@@ -15,7 +15,7 @@ Usage:
     python run_mvp.py --dwave          # force D-Wave neal (requires dwave-neal)
 
 Requirements:
-    Python 3.8+ stdlib (zero dependencies for builtin solver)
+    Python 3.11+ stdlib (zero dependencies for builtin solver)
     Optional: pip install -r requirements-dwave.txt
 """
 

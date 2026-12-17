@@ -4,7 +4,9 @@
 
 A licença do repositório (`CC BY-NC-SA 4.0`) não prova nem substitui licença para dados, APIs, modelos ou bibliotecas. Cada ativo deve ter origem, versão, hash, transformação e licença próprios.
 
-| Ativo | Natureza | Origem/evidência local | Licença/status | Transformações / hash |
+## Estado encontrado no S00
+
+| Ativo | Natureza | Origem/evidência local | Licença/status | Transformações / hash no S00 |
 |---|---|---|---|---|
 | `data/porto_taxi_sample.csv` | **amostra ilustrativa de proveniência não verificada**; contém coordenadas, zonas e parcelas. Não há evidência para classificá-la como dado Porto Taxi real, sintético ou derivado. | introduzido em `5378137`; não há URL de download, script, ID de táxi, timestamp ou metadado de extração | **não verificada**; não deve ser declarado “Porto Taxi real” nem redistribuído como tal | seleção de seis linhas com seed 42 no `IoTBridge`; SHA-256 `ab74496668dc9e9c826e687c47d90acbc00caea17bd9cc173cf441ee14bff36c` |
 | Matriz de distância atual | derivada | calculada em execução a partir do CSV por Haversine | segue a situação do dado-fonte e do código; não é matriz viária | sem arquivo persistido/reprodução de instância |
@@ -12,6 +14,14 @@ A licença do repositório (`CC BY-NC-SA 4.0`) não prova nem substitui licença
 | `dashboard/data/benchmark_results.json` | derivada/hardcoded e incompatível no esquema com o JSON raiz | leitura direta do dashboard | sem procedência/execução | SHA-256 `a1533853c2e3046e5c90364e26ea2f7a8abdf97572649597ed743f69c3dda220` |
 | Screenshots do dashboard | derivada, não revalidada | `docs/screenshots/` | não inventariada | sem comando, ambiente ou hash de origem documentados |
 | Bibliotecas Python | software de terceiros | arquivos `requirements*.txt` | licença deve ser conferida por pacote/versão; não há SBOM/lock | versões mínimas, sem hashes |
+
+## Estado após o S01
+
+O S01 executou saneamento documental, de literais de apresentação e, por decisão posterior do proprietário em 17/12/2026, atualizou a matriz da CI e a versão mínima requerida para Python 3.11. A CI do PR S01 aprovou Python 3.11 e 3.15 na execução `50060890526`. O conteúdo de `data/porto_taxi_sample.csv`, `benchmark_results.json` e `dashboard/data/benchmark_results.json` não foi alterado; portanto, os SHA-256 históricos acima permanecem aplicáveis e não existe novo resultado experimental.
+
+O produtor do JSON da raiz é `benchmark.py`, que grava o envelope `version`, `timestamp`, `dataset`, `deliveries` e `results`. Não há consumidor de código para esse arquivo. O dashboard consome outro arquivo, `dashboard/data/benchmark_results.json`, cujo envelope exige `benchmark_version`, `locations` e `solvers`; ele é um artefato legado de apresentação e também tem fallback embutido. Os esquemas são incompatíveis, e executar `benchmark.py` não atualiza o consumidor do dashboard.
+
+A documentação de ambos foi saneada para explicitar sua natureza legada e não reproduzida. Não houve reexecução de benchmark, transformação experimental, alteração de campos JSON ou novo hash de artefato. A unificação definitiva de produtor, consumidor e esquema é tarefa de S05.
 
 ## Ausências relevantes
 
