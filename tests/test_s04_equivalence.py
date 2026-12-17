@@ -92,3 +92,22 @@ def test_limite_de_variaveis_da_enumeracao():
     assert MAX_VARIABLES >= 22
     q = build_cvrp_qubo(F3)
     assert q.n_variables <= MAX_VARIABLES
+
+
+# ----------------------------------------------- capacity_mode="none" (E2-B)
+def test_modo_sem_capacidade_so_quando_toda_rota_cabe_e_e_validado_por_enumeracao():
+    """F1 (soma 7 <= C=7, K=1) e F2b (soma 7 <= C=7, K=2): a capacidade nunca limita.
+
+    O modo 'none' omite o termo e a folga; E1-E3 devem continuar valendo, com N menor.
+    """
+    from core_layer.qubo_cvrp import CAPACITY_NONE, FormulationError
+
+    for inst in (F1, F2B):
+        full = build_cvrp_qubo(inst)
+        none = build_cvrp_qubo(inst, capacity_mode=CAPACITY_NONE)
+        assert none.n_variables == full.n_variables - none.n_vehicles * len(full.slack_coeffs)
+        rep = validate_equivalence(inst, none)
+        assert rep.passed and rep.counterexamples == []
+        assert rep.exact_optimal_cost == rep.qubo_min_energy
+    with pytest.raises(FormulationError):      # F3: soma 8 > C=5 -> a capacidade limita; recusa
+        build_cvrp_qubo(F3, capacity_mode=CAPACITY_NONE)

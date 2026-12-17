@@ -249,3 +249,16 @@ def test_dashboard_view_le_contrato_e_nao_tem_dado_de_reserva(tmp_path):
     broken = tmp_path / "broken.json"
     broken.write_text("{nao e json")
     assert dv.load_results(broken)[0] is None
+
+
+def test_pipeline_sem_termo_de_capacidade_continua_verificado_pela_capacidade():
+    """capacity_in_qubo=False: a decomposicao garante a carga e o verificador confirma."""
+    inst = synth(n=12, cap=60, seed=5)
+    res = solve_decomposed(inst, max_cluster_size=5, sequencer="qubo_sa", sampler="internal",
+                           num_reads=40, num_sweeps=200, seed=2, capacity_in_qubo=False)
+    assert res.config["capacity_in_qubo"] is False
+    full = solve_decomposed(inst, max_cluster_size=5, sequencer="qubo_sa", sampler="internal",
+                            num_reads=1, num_sweeps=1, seed=2, capacity_in_qubo=True)
+    assert max(c.n_variables for c in res.clusters) < max(c.n_variables for c in full.clusters)
+    if res.feasible:
+        assert verify_solution(inst, res.routes).ok

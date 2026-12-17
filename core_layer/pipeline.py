@@ -27,7 +27,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 from data_layer.instance import ProblemInstance
 
 from .decomposition import cluster_customers, subinstance
-from .qubo_cvrp import build_cvrp_qubo, decode_strict
+from .qubo_cvrp import CAPACITY_NONE, CAPACITY_SLACK, build_cvrp_qubo, decode_strict
 from .qubo_sa import sample_qubo
 from .verifier import verify_solution
 
@@ -91,6 +91,7 @@ def solve_decomposed(
     num_reads: int = 20,
     num_sweeps: int = 300,
     seed: int = 0,
+    capacity_in_qubo: bool = True,
 ) -> PipelineResult:
     if sequencer not in SEQUENCERS:
         raise ValueError(f"sequenciador desconhecido: {sequencer}")
@@ -109,7 +110,7 @@ def solve_decomposed(
         elif sequencer == "nn":
             local = _nn_order(sub, cl)
         else:
-            q = build_cvrp_qubo(sub)
+            q = build_cvrp_qubo(sub, capacity_mode=CAPACITY_SLACK if capacity_in_qubo else CAPACITY_NONE)
             info.n_variables = q.n_variables
             samples = sample_qubo(
                 q, sampler=sampler, num_reads=num_reads, num_sweeps=num_sweeps,
@@ -155,5 +156,6 @@ def solve_decomposed(
             sequencer=sequencer, sampler=sampler if sequencer == "qubo_sa" else None,
             num_reads=num_reads if sequencer == "qubo_sa" else None,
             num_sweeps=num_sweeps if sequencer == "qubo_sa" else None, seed=seed,
+            capacity_in_qubo=capacity_in_qubo if sequencer == "qubo_sa" else None,
         ),
     )

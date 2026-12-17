@@ -34,6 +34,11 @@ Decodificacao estrita (decode_strict): le somente x; slot com 2+ clientes ou
 buraco => rejeita (routes=None) e lista os defeitos. NUNCA repara.
 Omissao/duplicacao/capacidade ficam para o verificador independente.
 
+Modo "none" (E2-B): omite o termo de capacidade e a folga (N = K*P*n + K*P).
+So e construido quando a soma das demandas cabe na capacidade, ou seja, toda rota
+e viavel por construcao (clusters da decomposicao). Validado por enumeracao em
+tests/test_s04_equivalence.py; o verificador continua checando a capacidade.
+
 Modos de contraexemplo (NAO usar em producao):
   capacity_mode="equality_no_slack"  forca carga == C (erro classico)
   penalty=<valor pequeno>            penalidade insuficiente
@@ -49,6 +54,7 @@ from data_layer.instance import ProblemInstance, ProblemType
 
 CAPACITY_SLACK = "slack"
 CAPACITY_EQUALITY_NO_SLACK = "equality_no_slack"   # contraexemplo (errado)
+CAPACITY_NONE = "none"   # sem termo de capacidade; so valido se TODA rota cabe (soma das demandas <= C)
 
 Var = Tuple  # ("x", v, p, i) | ("u", v, p) | ("y", v, j)
 
@@ -172,7 +178,7 @@ def build_cvrp_qubo(
         raise FormulationError("instancia sem matriz de custos")
     if inst.num_vehicles is None:
         raise FormulationError("num_vehicles deve ser declarado")
-    if capacity_mode not in (CAPACITY_SLACK, CAPACITY_EQUALITY_NO_SLACK):
+    if capacity_mode not in (CAPACITY_SLACK, CAPACITY_EQUALITY_NO_SLACK, CAPACITY_NONE):
         raise FormulationError(f"capacity_mode desconhecido: {capacity_mode}")
 
     if any(c < 0 for row in inst.matrix for c in row):
@@ -189,6 +195,11 @@ def build_cvrp_qubo(
     depot = inst.depot
     d = inst.matrix
     cust_dem = [dem[i] for i in customers]
+    if capacity_mode == CAPACITY_NONE and sum(cust_dem) > cap:
+        raise FormulationError(
+            "capacity_mode='none' exige soma das demandas <= capacidade (a capacidade "
+            "e garantida por quem chama, ex.: decomposicao); o verificador continua checando"
+        )
     p_max = max_positions(cust_dem, cap)
     if p_max < 1:
         raise FormulationError("nenhum cliente cabe em um veiculo")
@@ -250,7 +261,7 @@ def build_cvrp_qubo(
             poly.add_quad(U(v, p + 1), U(v, p), -pen)
 
     # ----- capacidade -----------------------------------------------------
-    for v in range(k):
+    for v in range(k if capacity_mode != CAPACITY_NONE else 0):
         terms: Dict[int, float] = {}
         for p in range(1, p_cnt + 1):
             for i in customers:

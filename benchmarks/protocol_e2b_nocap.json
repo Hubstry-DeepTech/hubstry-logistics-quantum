@@ -1,0 +1,102 @@
+{
+  "protocol_id": "e2b-nocap-v1",
+  "track": "A",
+  "description": "EXPLORATORIO e POS-HOC (segunda rodada). Hipotese formulada depois de ver e2b-trackA-v1 e e2b-sensitivity-v1: a inviabilidade do QUBO+SA em A-n32-k5 e X-n101-k25 NAO vem do tamanho do cluster nem do numero de varreduras (clusters de 4 e 10000 varreduras tambem falharam), e sim do termo de capacidade com folga (faixa dinamica de coeficientes). Teste: omitir o termo de capacidade e a folga do QUBO por cluster (a decomposicao ja garante carga <= C e o verificador continua checando). O modo capacity_mode='none' foi validado por enumeracao antes do uso. Nao substitui os protocolos anteriores.",
+  "feasibility": "verificador independente (core_layer/verifier.py); CVRP; frota ilimitada",
+  "metrics": [
+    "feasible (verificador)",
+    "cost",
+    "gap_vs_bks_pct (so viavel)",
+    "time_s",
+    "status/timeouts/inviaveis registrados"
+  ],
+  "instances": [
+    {
+      "vrp": "A-n32-k5.vrp",
+      "sol": "A-n32-k5.sol"
+    },
+    {
+      "vrp": "P-n16-k8.vrp",
+      "sol": "P-n16-k8.sol"
+    },
+    {
+      "vrp": "X-n101-k25.vrp",
+      "sol": "X-n101-k25.sol"
+    }
+  ],
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "solvers": [
+    {
+      "id": "nocap_qubo_s4_sw1000",
+      "group": "sensitivity",
+      "kind": "decomposed",
+      "cluster_method": "seeded_growth",
+      "max_cluster_size": 4,
+      "sequencer": "qubo_sa",
+      "sampler": "neal",
+      "num_reads": 200,
+      "num_sweeps": 1000,
+      "capacity_in_qubo": false,
+      "seeds": "all"
+    },
+    {
+      "id": "nocap_exact_s4",
+      "group": "sensitivity",
+      "kind": "decomposed",
+      "cluster_method": "seeded_growth",
+      "max_cluster_size": 4,
+      "sequencer": "exact",
+      "seeds": "single"
+    },
+    {
+      "id": "nocap_qubo_s6_sw1000",
+      "group": "sensitivity",
+      "kind": "decomposed",
+      "cluster_method": "seeded_growth",
+      "max_cluster_size": 6,
+      "sequencer": "qubo_sa",
+      "sampler": "neal",
+      "num_reads": 200,
+      "num_sweeps": 1000,
+      "capacity_in_qubo": false,
+      "seeds": "all"
+    },
+    {
+      "id": "nocap_exact_s6",
+      "group": "sensitivity",
+      "kind": "decomposed",
+      "cluster_method": "seeded_growth",
+      "max_cluster_size": 6,
+      "sequencer": "exact",
+      "seeds": "single"
+    },
+    {
+      "id": "nocap_qubo_s8_sw1000",
+      "group": "sensitivity",
+      "kind": "decomposed",
+      "cluster_method": "seeded_growth",
+      "max_cluster_size": 8,
+      "sequencer": "qubo_sa",
+      "sampler": "neal",
+      "num_reads": 200,
+      "num_sweeps": 1000,
+      "capacity_in_qubo": false,
+      "seeds": "all"
+    },
+    {
+      "id": "nocap_exact_s8",
+      "group": "sensitivity",
+      "kind": "decomposed",
+      "cluster_method": "seeded_growth",
+      "max_cluster_size": 8,
+      "sequencer": "exact",
+      "seeds": "single"
+    }
+  ]
+}

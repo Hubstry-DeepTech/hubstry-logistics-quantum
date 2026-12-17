@@ -211,6 +211,7 @@ def _run_solver(inst: ProblemInstance, spec: Dict[str, Any], seed: int, k_bks: i
             inst, cluster_method=spec["cluster_method"], max_cluster_size=spec["max_cluster_size"],
             sequencer=spec["sequencer"], sampler=spec.get("sampler", "neal"),
             num_reads=spec.get("num_reads", 0), num_sweeps=spec.get("num_sweeps", 0), seed=seed,
+            capacity_in_qubo=spec.get("capacity_in_qubo", True),
         )
         qs = [c for c in res.clusters if c.sequencer == "qubo_sa"]
         meta: Dict[str, Any] = {

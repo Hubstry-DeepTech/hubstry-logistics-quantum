@@ -43,10 +43,17 @@ jobs:
           python benchmark.py --protocol benchmarks/protocol_e2b_sensitivity.json
           --out artifacts/sensitivity_full.json --best-out artifacts/sensitivity_results.json
 
+      - name: Run exploratory no-capacity-term protocol (post-hoc, labeled)
+        env:
+          HLQ_GIT_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: >
+          python benchmark.py --protocol benchmarks/protocol_e2b_nocap.json
+          --out artifacts/nocap_full.json --best-out artifacts/nocap_results.json
+
       - name: Summarize
         if: always()
         run: |
-          for f in artifacts/results_full.json artifacts/sensitivity_full.json; do
+          for f in artifacts/results_full.json artifacts/sensitivity_full.json artifacts/nocap_full.json; do
             if [ -f "$f" ]; then python tools/e2b_summary.py "$f" | tee -a "$GITHUB_STEP_SUMMARY"; fi
           done
 
