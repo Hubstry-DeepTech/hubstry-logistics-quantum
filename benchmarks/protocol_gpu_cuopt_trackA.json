@@ -1,0 +1,65 @@
+{
+  "protocol_id": "gpu-cuopt-trackA-v1",
+  "track": "A",
+  "description": "HLQ-GPU-POC-01: NVIDIA cuOpt nas mesmas instancias CVRPLIB da Trilha A (matriz original, gap contra BKS), mesmo verificador e contrato do E2-B. Pre-registrado; nenhum parametro sera ajustado apos ver resultados.",
+  "feasibility": "verificador independente (core_layer/verifier.py); CVRP; frota ilimitada",
+  "metrics": [
+    "feasible (verificador)",
+    "cost",
+    "gap_vs_bks_pct (so viavel)",
+    "time_s",
+    "status/timeouts/inviaveis registrados"
+  ],
+  "instances": [
+    {
+      "vrp": "A-n32-k5.vrp",
+      "sol": "A-n32-k5.sol"
+    },
+    {
+      "vrp": "P-n16-k8.vrp",
+      "sol": "P-n16-k8.sol"
+    },
+    {
+      "vrp": "X-n101-k25.vrp",
+      "sol": "X-n101-k25.sol"
+    }
+  ],
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "extra_packages": [
+    "cuopt-cu12",
+    "cuopt-cu13",
+    "cudf-cu12",
+    "cudf-cu13"
+  ],
+  "solvers": [
+    {
+      "id": "cuopt_gpu_10s",
+      "group": "gpu_cuopt",
+      "kind": "cuopt",
+      "time_limit_s": 10,
+      "seeds": "all"
+    },
+    {
+      "id": "cuopt_gpu_60s",
+      "group": "gpu_cuopt",
+      "kind": "cuopt",
+      "time_limit_s": 60,
+      "seeds": "all"
+    }
+  ],
+  "limitations": [
+    "PROVA DE CONCEITO de GPU (HLQ-GPU-POC-01): uma execucao do protocolo em instancia de GPU do NVIDIA Brev ou do Google Colab (GPU, driver e plataforma registrados em run.environment); tempos NAO sao comparaveis com os runners do GitHub Actions nem entre plataformas.",
+    "cuOpt (API Python de roteamento) nao expoe semente: as 'sementes' do protocolo sao repeticoes rotuladas, sem garantia de determinismo; limite de tempo e do solver (a 1a chamada de CUDA e feita em aquecimento fora do tempo medido).",
+    "O custo reportado e recalculado pelo verificador independente sobre a matriz inteira da instancia; o objetivo em float32 do cuOpt fica apenas em meta.",
+    "Frota ilimitada (convencao CVRPLIB); o cuOpt recebe o teto tecnico fleet_cap, nao pontuado pelo verificador.",
+    "Nenhum solver quantico foi executado e nada aqui indica vantagem quantica; cuOpt e um solver CLASSICO acelerado por GPU.",
+    "Resultados desta PoC nao alteram o TRL proposto no VALIDATION_REPORT; a decisao e do proprietario.",
+    "Trilha A: BKS e a melhor solucao PUBLICADA, nao otimo comprovado; instancias do espelho MIT (PyVRP/VRPLIB) com SHA-256 fixado. Referencia de CPU: results/benchmark_results.json (E2-B), outro hardware."
+  ]
+}
