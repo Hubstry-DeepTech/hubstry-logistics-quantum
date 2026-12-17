@@ -45,7 +45,7 @@ def head(url):
         return {"url": url, "status": None, "error": f"{type(e).__name__}: {e}"}
 
 
-def loggibud():
+def loggibud(REPO):
     out = {"repo": REPO}
     try:
         meta = gh(f"repos/{REPO}")
@@ -114,7 +114,7 @@ def search_and_org():
 
 
 def main(path):
-    doc = {"loggibud": loggibud(), "related": search_and_org(), "geofabrik_sudeste": head(GEOFABRIK)}
+    doc = {"loggibud": loggibud("loggi/loggibud"), "loggibud_thnery": loggibud("thnery/loggibud"), "related": search_and_org(), "geofabrik_sudeste": head(GEOFABRIK)}
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     Path(path).write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps(doc, indent=2, ensure_ascii=False))
