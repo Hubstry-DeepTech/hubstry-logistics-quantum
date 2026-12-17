@@ -1,17 +1,15 @@
-"""
-Registro das fontes publicas previstas (Trilhas A e B).
+"""Registro de fontes públicas e artefatos fixados (Trilhas A e B).
 
-Este modulo NAO baixa nada. Ele documenta origem, licenca e natureza; o SHA-256
-esperado de cada arquivo so e preenchido por quem o obteve e conferiu
-(``download_verified`` recusa download sem hash). Hashes nao medidos ficam
-``None`` e jamais sao inventados.
+Apenas metadados/hashes entram no Git; os dados ficam em ``data/cache/``
+(ignorado). Hashes E2-A foram medidos no primeiro download realizado pelo
+GitHub Actions run 50093404334 em 2026-12-17 e ficaram fixados abaixo. A
+origem dos bytes é explicitamente o espelho MIT PyVRP/VRPLIB em commit fixo,
+que contém instâncias CVRPLIB; não se afirma download direto do catálogo
+CVRPLIB, pois os caminhos antigos do catálogo retornaram 404 no run 50092845657.
 
-Decisoes registradas (Etapa 1):
-  * CVRPLIB: o site nao declara licenca explicita verificavel; uso limitado a
-    pesquisa, sem redistribuir instancias no repositorio (cache ignorado).
-    Instancias X sao geradas por gerador publicado -> natureza "sintetica".
-  * LoggiBUD: MIT; segundo o proprio README, os dados sao sintetizados a partir
-    de fontes publicas -> natureza "derivada" (nao "real").
+LoggiBUD: o README do projeto declara licença MIT e dados sintetizados de fontes
+públicas (natureza derivada). A descoberta Actions não encontrou JSON RJ <=30MiB
+no commit registrado; sem amostra oficial não há hash inventado.
 """
 
 from __future__ import annotations
@@ -30,41 +28,64 @@ class DatasetSource:
     license: str
     nature: Nature
     note: str
-    expected_sha256: Optional[str] = None   # preencher somente apos medir
+    expected_sha256: Optional[str] = None
 
+
+@dataclass(frozen=True)
+class OfficialAsset:
+    """Artefato público com URL imutável e SHA-256 fixado."""
+
+    key: str
+    source_name: str
+    url: str
+    version: str
+    license: str
+    nature: Nature
+    sha256: str
+    retrieved_at: str
+    note: str
+
+
+PYVRP_VRPLIB_COMMIT = "309f18900f54a91ec3aeaf8b840c0db351aa8c5d"
+_PYVRP_RAW = f"https://raw.githubusercontent.com/PyVRP/VRPLIB/{PYVRP_VRPLIB_COMMIT}/tests/data/cvrplib"
+
+# Subconjunto CVRPLIB pequeno/fixo para Trilha A. A-n32, P-n16 e a menor X
+# disponível no espelho. E-n22-k4 é ausente neste espelho, registrado em docs.
+OFFICIAL_CVRPLIB_ASSETS = (
+    OfficialAsset("A-n32-k5.vrp", "PyVRP/VRPLIB mirror of CVRPLIB", f"{_PYVRP_RAW}/A-n32-k5.vrp", PYVRP_VRPLIB_COMMIT, "MIT", Nature.SYNTHETIC, "2ebedd0631c4c56c08ba3b1476ac874a7d54cc448bd3795de534f43b2c099ce2", "2026-12-17", "CVRPLIB instance; original catalog direct paths returned 404."),
+    OfficialAsset("A-n32-k5.sol", "PyVRP/VRPLIB mirror of CVRPLIB", f"{_PYVRP_RAW}/A-n32-k5.sol", PYVRP_VRPLIB_COMMIT, "MIT", Nature.DERIVED, "a23da588e19d97533c94fb574ed42edfade007465d7448e4840885b0888404ca", "2026-12-17", "BKS file; not an optimum proof."),
+    OfficialAsset("P-n16-k8.vrp", "PyVRP/VRPLIB mirror of CVRPLIB", f"{_PYVRP_RAW}/P-n16-k8.vrp", PYVRP_VRPLIB_COMMIT, "MIT", Nature.SYNTHETIC, "122bf4349112f700d351def4ffee143f146346f2ec6e5618af07513d5cf8be7b", "2026-12-17", "CVRPLIB instance; original catalog direct paths returned 404."),
+    OfficialAsset("P-n16-k8.sol", "PyVRP/VRPLIB mirror of CVRPLIB", f"{_PYVRP_RAW}/P-n16-k8.sol", PYVRP_VRPLIB_COMMIT, "MIT", Nature.DERIVED, "e80109e94ee65cf026a0fb8f7431ac3945974f961e6ff8b573e7fba5b8396cce", "2026-12-17", "BKS file; not an optimum proof."),
+    OfficialAsset("X-n101-k25.vrp", "PyVRP/VRPLIB mirror of CVRPLIB", f"{_PYVRP_RAW}/X-n101-k25.vrp", PYVRP_VRPLIB_COMMIT, "MIT", Nature.SYNTHETIC, "38ba943084fc5ef2e7e681bfad2c926ec93c5870dbe2d180cc02b08f748113cb", "2026-12-17", "Smallest X instance available in this mirror."),
+    OfficialAsset("X-n101-k25.sol", "PyVRP/VRPLIB mirror of CVRPLIB", f"{_PYVRP_RAW}/X-n101-k25.sol", PYVRP_VRPLIB_COMMIT, "MIT", Nature.DERIVED, "fe64a62947aa1c8379bb5a119ccdb774bb963ec50d13e5e00bee878d067e4f1c", "2026-12-17", "BKS file; not an optimum proof."),
+)
+OFFICIAL_CVRPLIB_BY_KEY = {asset.key: asset for asset in OFFICIAL_CVRPLIB_ASSETS}
 
 CVRPLIB_X = DatasetSource(
     name="CVRPLIB (conjunto X, Uchoa et al.)",
-    homepage="http://vrp.atd-lab.inf.puc-rio.br/",
-    url_template="http://vrp.atd-lab.inf.puc-rio.br/media/com_vrp/instances/X/{name}.vrp",
-    license="nao declarada explicitamente no site (pesquisa; nao redistribuir)",
+    homepage="https://galgos.inf.puc-rio.br/cvrplib/",
+    url_template="espelho MIT PyVRP/VRPLIB no commit fixado; ver OFFICIAL_CVRPLIB_ASSETS",
+    license="MIT para o espelho; uso dos bytes CVRPLIB limitado a pesquisa",
     nature=Nature.SYNTHETIC,
-    note="BKS publicada no mesmo site; BKS nao e otimo comprovado.",
+    note="BKS publicada em .sol e separada de ótimo comprovado.",
 )
 
 CVRPLIB_SOLOMON = DatasetSource(
     name="CVRPLIB (Solomon, VRPTW)",
-    homepage="http://vrp.atd-lab.inf.puc-rio.br/",
-    url_template="http://vrp.atd-lab.inf.puc-rio.br/media/com_vrp/instances/Solomon/{name}.txt",
-    license="nao declarada explicitamente no site (pesquisa; nao redistribuir)",
+    homepage="https://galgos.inf.puc-rio.br/cvrplib/",
+    url_template="nenhum artefato Solomon oficial fixado nesta etapa",
+    license="nao declarada explicitamente no catalogo original (pesquisa; nao redistribuir)",
     nature=Nature.SYNTHETIC,
-    note="VRPTW: janelas e tempos de servico preservados; convencao do BKS deve ser declarada.",
+    note="VRPTW: janelas e tempos de serviço preservados; sem BKS oficial fixada em E2-A.",
 )
 
 LOGGIBUD = DatasetSource(
     name="LoggiBUD (Loggi Benchmark for Urban Deliveries)",
-    homepage="https://github.com/loggi/loggibud",
-    url_template="(ver README do LoggiBUD; arquivo de instancias CVRP em JSON)",
+    homepage="https://github.com/thnery/loggibud",
+    url_template="nenhum JSON RJ <=30MiB descoberto no commit cda04c23750e20d9eae781e53753e345fae9b6d2",
     license="MIT",
     nature=Nature.DERIVED,
-    note=(
-        "Dados sintetizados a partir de fontes publicas (declarado pelo projeto). "
-        "Inclui o Rio de Janeiro. Sem matriz: usar OSRM (S03)."
-    ),
+    note="Dados sintetizados de fontes públicas; amostra RJ oficial não adquirida em E2-A.",
 )
 
-SOURCES = {
-    "cvrplib_x": CVRPLIB_X,
-    "cvrplib_solomon": CVRPLIB_SOLOMON,
-    "loggibud": LOGGIBUD,
-}
+SOURCES = {"cvrplib_x": CVRPLIB_X, "cvrplib_solomon": CVRPLIB_SOLOMON, "loggibud": LOGGIBUD}
