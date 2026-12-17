@@ -1,6 +1,6 @@
 # Planejamento pós-S00
 
-Estas especificações são planejamento, não autorização de implementação. S01–S10 permanecem em **HOLD** até revisão externa e merge manual do proprietário do PR S00. Cada sprint requer branch e PR próprios; não há push direto para `main`, merge automático, uso de segredos ou serviço pago sem autorização humana.
+Estas especificações são planejamento, não autorização de implementação. S01 está **em revisão** no PR próprio; S02–S10 permanecem em **HOLD** até revisão externa e merge manual do proprietário. Cada sprint requer branch e PR próprios; não há push direto para `main`, merge automático, uso de segredos ou serviço pago sem autorização humana.
 
 ## Sequência operacional autorizada
 
@@ -10,7 +10,7 @@ S04 precede S03 para provar a correção do núcleo em instâncias pequenas e ma
 
 | Ordem | Sprint | Escopo | Estado |
 |---:|---|---|---|
-| 1 | S01 | Integridade documental e saneamento | HOLD |
+| 1 | S01 | Integridade documental e saneamento | Em revisão |
 | 2 | S02 | Dados e proveniência | HOLD |
 | 3 | S04 | Validação matemática QUBO | HOLD |
 | 4 | S03 | Matriz viária OSRM | HOLD |

@@ -1,15 +1,16 @@
 """
 Hubstry DeepTech — Quantum-Ready Sustainable Logistics Dashboard
-Version 1.0 | TRL 4 -> 5 Evidence Artifact
+Legacy presentation of static benchmark artifacts.
 
-Streams benchmark data from benchmark_results.json and presents
-audience-filtered views isomorphic to the Zenodo article structure.
+The dashboard reads a legacy presentation artifact with unverified sample
+provenance. It does not validate TRL, solver quality, emissions, scientific
+reproducibility, or a quantum capability.
 
 Audience modes:
-  - Tecnico:     BQM variables, execution time, solver internals
-  - Operacional: CO2, vehicles, route map, EU 2030 compliance
-  - Investidor:  TRL progress, competitive moat, scale projection
-  - Governo:     Auditable metrics, reprodutibility, export
+  - Tecnico:     artifact fields and documented limitations
+  - Operacional: estimated values and route map
+  - Investidor:  limitations and illustrative scale projection
+  - Governo:     legacy artifact metadata and export
 """
 
 import json
@@ -132,8 +133,8 @@ def load_benchmark_data():
             return FALLBACK_DATA
     else:
         st.info(
-            "No benchmark_results.json found. Using embedded fallback data "
-            "from benchmark v0.3.0. Run benchmark.py to generate fresh results."
+            "No benchmark_results.json found. Using embedded legacy presentation data "
+            "with unverified provenance; it is not validated evidence."
         )
         return FALLBACK_DATA
 
@@ -303,7 +304,7 @@ def create_gap_chart(kpis):
         )
     )
     fig.update_layout(
-        title="Gap (%) vs Melhor Solver (OR-Tools)",
+        title="Diferença percentual no artefato legado",
         xaxis_title="%",
         height=300,
         margin=dict(t=40, b=20, l=120, r=40),
@@ -439,7 +440,10 @@ ts_display = format_timestamp(data.get("timestamp", "unknown"))
 with st.sidebar:
     st.markdown("## ⚛️ Hubstry DeepTech")
     st.markdown("**QUBO Logistics Dashboard**")
-    st.caption(f"v{data.get('benchmark_version', '?.?.?')} | Porto Taxi Dataset")
+    st.caption(
+        f"v{data.get('benchmark_version', '?.?.?')} | "
+        "amostra ilustrativa; proveniência não verificada"
+    )
 
     st.divider()
 
@@ -466,8 +470,8 @@ with st.sidebar:
         '<div style="padding:8px 12px;border-radius:6px;'
         'background:linear-gradient(135deg,#DBEAFE,#EFF6FF);'
         'border-left:4px solid #3B82F6;">'
-        '<b>TRL 4 → 5</b><br>'
-        '<span style="font-size:12px;">Dashboard as evidence artifact</span>'
+        '<b>Maturidade não avaliada nesta interface</b><br>'
+        '<span style="font-size:12px;">Ver docs/audit/TRL_ASSESSMENT.md</span>'
         '</div>',
         unsafe_allow_html=True,
     )
@@ -477,9 +481,8 @@ with st.sidebar:
         '<div style="padding:8px 12px;border-radius:6px;'
         'background:linear-gradient(135deg,#FEF3C7,#FFFBEB);'
         'border-left:4px solid #F59E0B;margin-top:8px;">'
-        '🔐 <b>PQC Layer</b><br>'
-        '<span style="font-size:12px;">Kyber768 / Dilithium3<br>'
-        '(architectural stub — liboqs TRL 5)</span>'
+        '🔐 <b>Camada de segurança didática</b><br>'
+        '<span style="font-size:12px;">Placeholder arquitetural; não é liboqs nem produção</span>'
         '</div>',
         unsafe_allow_html=True,
     )
@@ -499,7 +502,10 @@ with st.sidebar:
             with st.spinner("Executando benchmark.py..."):
                 result = rerun_benchmark()
             if result.returncode == 0:
-                st.success("Benchmark concluido! Atualize a pagina (F5) para ver novos dados.")
+                st.success(
+                    "Execução concluída. O produtor atual grava o JSON da raiz, "
+                    "que não atualiza nem valida os dados deste painel."
+                )
                 st.code(result.stdout[-500:] if len(result.stdout) > 500 else result.stdout)
             else:
                 st.error(f"Benchmark falhou (exit {result.returncode}):")
@@ -550,14 +556,14 @@ with st.sidebar:
 # ===================================================================
 
 # --- Title ---
-st.title("Quantum-Ready Sustainable Logistics — Benchmark Dashboard")
+st.title("Quantum-Ready Sustainable Logistics — Painel de artefato legado")
 st.caption(
-    f"Demonstrador TRL 4→5 | Dataset: Porto Taxi Trajectory | "
-    f"3 solvers: Builtin SA, D-Wave neal (SA), OR-Tools (GLS)"
+    "Amostra ilustrativa de proveniência não verificada; resultados legados, "
+    "não reproduzidos e sem validação científica."
 )
 
 # === COMMON TO ALL MODES: KPI Cards ===
-st.subheader("KPIs — Visao Geral")
+st.subheader("Snapshot legado — valores de apresentação")
 
 col1, col2, col3 = st.columns(3)
 solver_names = list(kpis.keys())
@@ -586,7 +592,7 @@ for idx, name in enumerate(solver_names):
 st.divider()
 
 # === COMMON TO ALL MODES: Route Map ===
-st.subheader("Mapa de Rotas — Porto, Portugal")
+st.subheader("Mapa ilustrativo de rotas")
 
 if HAS_FOLIUM:
     route_map = create_route_map(data)
@@ -623,7 +629,8 @@ if mode_key == "Tecnico":
         bqm = k["bqm_variables"]
         if bqm:
             st.markdown(
-                f"- **{name}**: {bqm} variaveis binarias (6 locais x 4 slots de posicao)"
+                f"- **{name}**: {bqm} variáveis registradas no artefato legado; "
+                "a formulação não está validada."
             )
         else:
             st.markdown(
@@ -631,23 +638,22 @@ if mode_key == "Tecnico":
             )
 
     st.caption(
-        "A formulacao QUBO mapeia o VRP para um modelo Ising com N^2 variaveis binarias. "
-        "O simulated annealing do D-Wave neal explora o espaco de solucoes com "
-        "temperatura progressivamente decrescente, encontrando solucoes proximas ao otimo."
+        "O artefato legado exibe campos BQM, mas a formulação atual tem limitações "
+        "documentadas em docs/audit/QUBO_REVIEW.md. Os valores não comprovam "
+        "qualidade de rota nem proximidade ao ótimo."
     )
 
 
 # === OPERACIONAL MODE ===
 elif mode_key == "Operacional":
-    st.subheader("🏢 Impacto Operacional e Ambiental")
+    st.subheader("🏢 Valores ambientais estimados")
 
     if HAS_PLOTLY:
         st.plotly_chart(create_co2_chart(kpis), use_container_width=True)
 
     st.caption(
-        "CO2 estimado via fator 120 g/km (van leve eletrica, media UE). "
-        "Valores divergem do benchmark_results.json que pode usar fator diferente. "
-        "Fator configuravel em dashboard.py: CO2_FACTOR_G_PER_KM."
+        "CO2 estimado por fator de apresentação da interface. Não é emissão medida e "
+        "pode divergir do artefato da raiz; ver docs/audit/PROVENANCE.md."
     )
 
     c1, c2 = st.columns(2)
@@ -659,9 +665,9 @@ elif mode_key == "Operacional":
             f'<div style="padding:14px;border-radius:8px;'
             f'background:linear-gradient(135deg,#D1FAE5,#ECFDF5);'
             f'border-left:4px solid #10B981;">'
-            f'<b>Potencial de Economia CO2</b><br>'
-            f'Melhor otimizacao economiza <b>{savings:.2f} kg CO2</b> por rota<br>'
-            f'vs. solver sem otimizacao (Builtin SA como baseline)'
+            f'<b>Diferença estimada no artefato legado</b><br>'
+            f'Melhor valor exibido difere em <b>{savings:.2f} kg CO2</b> por rota<br>'
+            f'Não é redução medida nem baseline operacional.'
             f'</div>',
             unsafe_allow_html=True,
         )
@@ -671,10 +677,9 @@ elif mode_key == "Operacional":
             f'<div style="padding:14px;border-radius:8px;'
             f'background:linear-gradient(135deg,#DBEAFE,#EFF6FF);'
             f'border-left:4px solid #3B82F6;">'
-            f'<b>Conformidade UE 2030</b><br>'
-            f'Green Deal Europeu: -90% emissoes transporte<br>'
-            f'Otimizacao de rotas = ferramenta-chave no pacote<br>'
-            f'<span style="font-size:12px;">Ref: European Green Deal, COM(2019)640</span>'
+            f'<b>Referência ambiental</b><br>'
+            f'Não há avaliação de conformidade ou redução de emissões nesta interface.<br>'
+            f'<span style="font-size:12px;">Ver docs/audit/RISKS.md</span>'
             f'</div>',
             unsafe_allow_html=True,
         )
@@ -682,19 +687,19 @@ elif mode_key == "Operacional":
     # Vehicle count
     num_deliveries = data.get("num_locations", 6) - 1
     st.markdown(
-        f"**Veiculos necessarios (CVRP):** 1 veiculo, {num_deliveries} entregas, "
-        f"1 deposito (centro de Porto). Capacidade ilimitada neste demo."
+        f"**Topologia exibida no artefato:** {num_deliveries} entregas e 1 depósito. "
+        "Não representa um plano de frota validado."
     )
 
     st.caption(
-        "Para escalas maiores, o OR-Tools suporta multiplas capacidades e janelas de tempo. "
-        "O QUBO pode ser extendido para multi-veiculo via constraints adicionais no BQM."
+        "A formulação atual não valida capacidade, cobertura ou rota. "
+        "Qualquer extensão depende da validação prevista em S04."
     )
 
 
 # === INVESTIDOR MODE ===
 elif mode_key == "Investidor":
-    st.subheader("💼 Perspectiva de Investidor")
+    st.subheader("💼 Limites do artefato")
 
     # TRL Progress visualization
     st.markdown(
@@ -703,13 +708,12 @@ elif mode_key == "Investidor":
         'border-left:4px solid #8B5CF6;">'
         '<b>Technology Readiness Level (TRL)</b><br>'
         '<div style="background:#E5E7EB;border-radius:4px;height:14px;margin:8px 0;position:relative;">'
-        '<div style="background:linear-gradient(90deg,#3B82F6,#8B5CF6);height:14px;border-radius:4px;width:45%;"></div>'
-        '<span style="position:absolute;left:48%;top:-2px;font-size:11px;font-weight:bold;">4 → 5</span>'
+        '<div style="background:linear-gradient(90deg,#94A3B8,#CBD5E1);height:14px;border-radius:4px;display:none;"></div>'
+        '<span style="position:absolute;left:48%;top:-2px;font-size:11px;font-weight:bold;">não avaliado</span>'
         '</div>'
         '<span style="font-size:13px;">'
-        'TRL 4: Validacao em laboratorio (benchmark local)<br>'
-        'TRL 5: Validacao em ambiente relevante (dashboard interativo)<br>'
-        'Proximos: TRL 6 (prototipo em ambiente operacional) com QPU real'
+        'Esta interface não demonstra TRL. Consulte docs/audit/TRL_ASSESSMENT.md<br>'
+        'para avaliação separada do núcleo, quântico e segurança.'
         '</span>'
         '</div>',
         unsafe_allow_html=True,
@@ -721,13 +725,13 @@ elif mode_key == "Investidor":
         st.markdown(
             f'<div style="padding:14px;border-radius:8px;'
             f'background:white;border:1px solid #E5E7EB;">'
-            f'<b>Competitive Moat</b><br><br>'
-            f'• QUBO-first architecture — pronto para QPU quando disponivel<br>'
-            f'• Multi-solver: 3 engines (SA builtin, D-Wave neal, OR-Tools)<br>'
-            f'• Camada PQC (Post-Quantum Cryptography) integrada<br>'
-            f'• Dataset real (Porto Taxi Trajectory, 6 GPS pontos)<br>'
-            f'• Zero custo de migracao: troca de solver sem reescrever codigo<br>'
-            f'• Licenca CC BY-NC-SA 4.0 (open science)'
+            f'<b>Limites documentados</b><br><br>'
+            f'• Formulação QUBO não validada; ver QUBO_REVIEW.md<br>'
+            f'• Artefatos de benchmark legados e não reproduzidos<br>'
+            f'• Amostra de dados com proveniência não verificada<br>'
+            f'• Camada de segurança didática, não de produção<br>'
+            f'• Nenhuma funcionalidade QPU exercitada<br>'
+            f'• Licença CC BY-NC-SA 4.0'
             f'</div>',
             unsafe_allow_html=True,
         )
@@ -740,10 +744,9 @@ elif mode_key == "Investidor":
         st.markdown(
             f'<div style="padding:14px;border-radius:8px;'
             f'background:white;border:1px solid #E5E7EB;">'
-            f'<b>Highlight: D-Wave neal fecha {closure_pct:.0f}% do gap</b><br><br>'
-            f'O simulated annealing quantum-inspired (neal) reduz o gap de '
-            f'{builtin_gap:.1f}% (Builtin SA) para {neal_gap:.1f}% vs OR-Tools.<br>'
-            f'Em QPU real (D-Wave Advantage), a expectativa e superacao do baseline classico.'
+            f'<b>Diferença registrada no artefato legado: {closure_pct:.0f}%</b><br><br>'
+            f'Os campos mostram {builtin_gap:.1f}% e {neal_gap:.1f}% para este snapshot.<br>'
+            f'Não são comparação validada nem previsão de resultado em QPU.'
             f'</div>',
             unsafe_allow_html=True,
         )
@@ -790,36 +793,33 @@ elif mode_key == "Investidor":
 
 # === GOVERNO MODE ===
 elif mode_key == "Governo":
-    st.subheader("🏛️ Metricas Auditaveis e Reprodutibilidade")
+    st.subheader("🏛️ Metadados e limites do artefato")
 
     # Reprodutibility card
     st.markdown(
         f'<div style="padding:14px;border-radius:8px;'
         f'background:linear-gradient(135deg,#FEF3C7,#FFFBEB);'
         f'border-left:4px solid #F59E0B;">'
-        f'<b>Reprodutibilidade Cientifica</b><br><br>'
-        f'<b>Benchmark executado em:</b> {ts_display}<br>'
-        f'<b>Versao:</b> {data.get("benchmark_version", "N/A")}<br>'
-        f'<b>Dataset:</b> {data.get("dataset", "N/A")} ({data.get("num_locations", "?")} pontos GPS)<br>'
-        f'<b>Method:</b> CVRP via QUBO (Binary Quadratic Model)<br>'
-        f'<b>Solvers:</b> {", ".join(s["name"] for s in data["solvers"])}<br>'
-        f'<b>Hardware:</b> CPU local (simulated annealing + OR-Tools)<br>'
-        f'<b>Repositorio:</b> github.com/Hubstry-DeepTech/hubstry-logistics-quantum<br>'
-        f'<b>Licenca:</b> CC BY-NC-SA 4.0'
+        f'<b>Artefato legado, não reproduzido</b><br><br>'
+        f'<b>Timestamp armazenado:</b> {ts_display}<br>'
+        f'<b>Versão declarada:</b> {data.get("benchmark_version", "N/A")}<br>'
+        f'<b>Rótulo armazenado:</b> {data.get("dataset", "N/A")} ({data.get("num_locations", "?")} pontos)<br>'
+        f'<b>Solvers listados:</b> {", ".join(s["name"] for s in data["solvers"])}<br>'
+        f'<b>Limite:</b> sem manifesto de ambiente, proveniência ou validação de viabilidade<br>'
+        f'<b>Referência:</b> docs/audit/PROVENANCE.md'
         f'</div>',
         unsafe_allow_html=True,
     )
 
     # Export section highlighted
-    st.markdown("### Exportar Relatorio Auditavel")
+    st.markdown("### Exportar snapshot legado")
     st.markdown(
-        "Utilize os botoes de export na sidebar para baixar "
-        "o benchmark completo em JSON ou o resumo em CSV. "
-        "Ambos formatos sao auditaveis por terceiros."
+        "Os botões da sidebar exportam o artefato exibido em JSON ou CSV. "
+        "A exportação não torna os dados auditados ou reproduzíveis."
     )
 
     # Comparative table
-    st.subheader("Tabela Comparativa Completa")
+    st.subheader("Tabela de campos do artefato legado")
 
     if HAS_PLOTLY:
         rows = []
@@ -836,8 +836,8 @@ elif mode_key == "Governo":
         st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
 
     st.caption(
-        "Todas as metricas acima sao reproduziveis executando benchmark.py no repositorio. "
-        "Para deposito Zenodo DOI, utilize o JSON exportado como artifact complementar."
+        "Os valores exibidos são artefatos legados e não comprovam reprodutibilidade. "
+        "S05 definirá o protocolo e o contrato de resultados validados."
     )
 
 
@@ -848,6 +848,6 @@ st.divider()
 st.caption(
     "Hubstry DeepTech — Quantum-Ready Sustainable Logistics MVP | "
     "CC BY-NC-SA 4.0 | "
-    f"Dashboard v1.0 | Benchmark {data.get('benchmark_version', '?.?.?')} | "
-    "Dataset: Porto Taxi Trajectory"
+    f"Dashboard v1.0 | Artefato legado {data.get('benchmark_version', '?.?.?')} | "
+    "amostra ilustrativa de proveniência não verificada"
 )
