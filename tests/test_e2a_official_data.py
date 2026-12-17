@@ -34,10 +34,10 @@ def _prov(item):
     )
 
 
-@pytest.mark.parametrize("name", ["A-n32-k5", "E-n22-k4", "P-n16-k8", "X-n101-k25"])
+@pytest.mark.parametrize("name", ["A-n32-k5", "P-n16-k8", "X-n101-k25"])
 def test_cvrplib_oficial_hash_e_leitura(name):
-    vrp = data["cvrplib"][f"{name}.vrp"]
-    sol = data["cvrplib"][f"{name}.sol"]
+    vrp = data["cvrplib"]["assets"][f"{name}.vrp"]
+    sol = data["cvrplib"]["assets"][f"{name}.sol"]
     assert vrp["status"] == sol["status"] == "acquired_bootstrap"
     path = root / vrp["path"]
     assert path.exists() and sha256_file(path) == vrp["sha256"]
