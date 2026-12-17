@@ -86,8 +86,35 @@ def loggibud():
     return out
 
 
+def search_and_org():
+    out = {}
+    for name, path in (
+        ("search_loggibud", "search/repositories?q=loggibud&per_page=30"),
+        ("org_loggi_repos", "orgs/loggi/repos?per_page=100"),
+        ("user_loggi_repos", "users/loggi/repos?per_page=100"),
+        ("fork_thnery", "repos/thnery/loggibud"),
+    ):
+        try:
+            d = gh(path)
+            if name.startswith("search"):
+                d = [{"full_name": r["full_name"], "fork": r["fork"], "stars": r["stargazers_count"],
+                      "license": (r.get("license") or {}).get("spdx_id"), "pushed_at": r["pushed_at"],
+                      "description": r.get("description")} for r in d.get("items", [])]
+            elif isinstance(d, list):
+                d = [{"full_name": r["full_name"], "fork": r["fork"], "license": (r.get("license") or {}).get("spdx_id"),
+                      "pushed_at": r["pushed_at"]} for r in d]
+            else:
+                d = {k: d.get(k) for k in ("full_name", "fork", "default_branch", "pushed_at")} | {
+                    "license": (d.get("license") or {}).get("spdx_id"),
+                    "parent": (d.get("parent") or {}).get("full_name"), "source": (d.get("source") or {}).get("full_name")}
+            out[name] = d
+        except Exception as e:  # noqa: BLE001
+            out[name] = f"{type(e).__name__}: {e}"
+    return out
+
+
 def main(path):
-    doc = {"loggibud": loggibud(), "geofabrik_sudeste": head(GEOFABRIK)}
+    doc = {"loggibud": loggibud(), "related": search_and_org(), "geofabrik_sudeste": head(GEOFABRIK)}
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     Path(path).write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps(doc, indent=2, ensure_ascii=False))
