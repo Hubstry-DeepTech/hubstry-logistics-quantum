@@ -1,0 +1,4363 @@
+{
+ "schema": "hlq.benchmark-results/1",
+ "run": {
+  "run_id": "50106406185",
+  "created_at": "2026-12-17T17:06:06.255854+00:00",
+  "command": "python benchmark.py --protocol benchmarks/protocol_e2b_nocap.json --out artifacts/nocap_full.json",
+  "git_commit": "04f0bb3950ed349b9342d28a419083b9ca72153d",
+  "protocol_id": "e2b-nocap-v1",
+  "protocol_sha256": "ca1d3337a848c9849ae00a6a894c2a1ccb942138a750bddf154aeb29627be2ea",
+  "total_seconds": 30.06,
+  "environment": {
+   "python": "3.11.18",
+   "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+   "machine": "x86_64",
+   "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "cpu_count": 4,
+   "mem_total_gb": 15.61,
+   "runner": "GitHub Actions 1000000365",
+   "github_run_id": "50106406185"
+  },
+  "versions": {
+   "numpy": "2.4.6",
+   "vrplib": "2.2.0",
+   "ortools": "9.15.6755",
+   "pyvrp": "0.14.1",
+   "dimod": "0.12.24",
+   "dwave-neal": "0.6.0"
+  }
+ },
+ "protocol": {
+  "protocol_id": "e2b-nocap-v1",
+  "track": "A",
+  "description": "EXPLORATORIO e POS-HOC (segunda rodada). Hipotese formulada depois de ver e2b-trackA-v1 e e2b-sensitivity-v1: a inviabilidade do QUBO+SA em A-n32-k5 e X-n101-k25 NAO vem do tamanho do cluster nem do numero de varreduras (clusters de 4 e 10000 varreduras tambem falharam), e sim do termo de capacidade com folga (faixa dinamica de coeficientes). Teste: omitir o termo de capacidade e a folga do QUBO por cluster (a decomposicao ja garante carga <= C e o verificador continua checando). O modo capacity_mode='none' foi validado por enumeracao antes do uso. Nao substitui os protocolos anteriores.",
+  "feasibility": "verificador independente (core_layer/verifier.py); CVRP; frota ilimitada",
+  "metrics": [
+   "feasible (verificador)",
+   "cost",
+   "gap_vs_bks_pct (so viavel)",
+   "time_s",
+   "status/timeouts/inviaveis registrados"
+  ],
+  "instances": [
+   {
+    "vrp": "A-n32-k5.vrp",
+    "sol": "A-n32-k5.sol"
+   },
+   {
+    "vrp": "P-n16-k8.vrp",
+    "sol": "P-n16-k8.sol"
+   },
+   {
+    "vrp": "X-n101-k25.vrp",
+    "sol": "X-n101-k25.sol"
+   }
+  ],
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "solvers": [
+   {
+    "id": "nocap_qubo_s4_sw1000",
+    "group": "sensitivity",
+    "kind": "decomposed",
+    "cluster_method": "seeded_growth",
+    "max_cluster_size": 4,
+    "sequencer": "qubo_sa",
+    "sampler": "neal",
+    "num_reads": 200,
+    "num_sweeps": 1000,
+    "capacity_in_qubo": false,
+    "seeds": "all"
+   },
+   {
+    "id": "nocap_exact_s4",
+    "group": "sensitivity",
+    "kind": "decomposed",
+    "cluster_method": "seeded_growth",
+    "max_cluster_size": 4,
+    "sequencer": "exact",
+    "seeds": "single"
+   },
+   {
+    "id": "nocap_qubo_s6_sw1000",
+    "group": "sensitivity",
+    "kind": "decomposed",
+    "cluster_method": "seeded_growth",
+    "max_cluster_size": 6,
+    "sequencer": "qubo_sa",
+    "sampler": "neal",
+    "num_reads": 200,
+    "num_sweeps": 1000,
+    "capacity_in_qubo": false,
+    "seeds": "all"
+   },
+   {
+    "id": "nocap_exact_s6",
+    "group": "sensitivity",
+    "kind": "decomposed",
+    "cluster_method": "seeded_growth",
+    "max_cluster_size": 6,
+    "sequencer": "exact",
+    "seeds": "single"
+   },
+   {
+    "id": "nocap_qubo_s8_sw1000",
+    "group": "sensitivity",
+    "kind": "decomposed",
+    "cluster_method": "seeded_growth",
+    "max_cluster_size": 8,
+    "sequencer": "qubo_sa",
+    "sampler": "neal",
+    "num_reads": 200,
+    "num_sweeps": 1000,
+    "capacity_in_qubo": false,
+    "seeds": "all"
+   },
+   {
+    "id": "nocap_exact_s8",
+    "group": "sensitivity",
+    "kind": "decomposed",
+    "cluster_method": "seeded_growth",
+    "max_cluster_size": 8,
+    "sequencer": "exact",
+    "seeds": "single"
+   }
+  ]
+ },
+ "instances": [
+  {
+   "instance_id": "A-n32-k5",
+   "track": "A",
+   "n_customers": 31,
+   "capacity": 100.0,
+   "matrix_origin": "original",
+   "rounding": "nint",
+   "source": {
+    "url": "https://raw.githubusercontent.com/PyVRP/VRPLIB/309f18900f54a91ec3aeaf8b840c0db351aa8c5d/tests/data/cvrplib/A-n32-k5.vrp",
+    "sha256": "2ebedd0631c4c56c08ba3b1476ac874a7d54cc448bd3795de534f43b2c099ce2",
+    "license": "MIT",
+    "nature": "sintetica",
+    "version": "309f18900f54a91ec3aeaf8b840c0db351aa8c5d"
+   },
+   "best_known": {
+    "cost": 784.0,
+    "kind": "BKS",
+    "source": "https://raw.githubusercontent.com/PyVRP/VRPLIB/309f18900f54a91ec3aeaf8b840c0db351aa8c5d/tests/data/cvrplib/A-n32-k5.sol",
+    "sha256": "a23da588e19d97533c94fb574ed42edfade007465d7448e4840885b0888404ca",
+    "n_routes": 5
+   }
+  },
+  {
+   "instance_id": "P-n16-k8",
+   "track": "A",
+   "n_customers": 15,
+   "capacity": 35.0,
+   "matrix_origin": "original",
+   "rounding": "nint",
+   "source": {
+    "url": "https://raw.githubusercontent.com/PyVRP/VRPLIB/309f18900f54a91ec3aeaf8b840c0db351aa8c5d/tests/data/cvrplib/P-n16-k8.vrp",
+    "sha256": "122bf4349112f700d351def4ffee143f146346f2ec6e5618af07513d5cf8be7b",
+    "license": "MIT",
+    "nature": "sintetica",
+    "version": "309f18900f54a91ec3aeaf8b840c0db351aa8c5d"
+   },
+   "best_known": {
+    "cost": 450.0,
+    "kind": "BKS",
+    "source": "https://raw.githubusercontent.com/PyVRP/VRPLIB/309f18900f54a91ec3aeaf8b840c0db351aa8c5d/tests/data/cvrplib/P-n16-k8.sol",
+    "sha256": "e80109e94ee65cf026a0fb8f7431ac3945974f961e6ff8b573e7fba5b8396cce",
+    "n_routes": 8
+   }
+  },
+  {
+   "instance_id": "X-n101-k25",
+   "track": "A",
+   "n_customers": 100,
+   "capacity": 206.0,
+   "matrix_origin": "original",
+   "rounding": "nint",
+   "source": {
+    "url": "https://raw.githubusercontent.com/PyVRP/VRPLIB/309f18900f54a91ec3aeaf8b840c0db351aa8c5d/tests/data/cvrplib/X-n101-k25.vrp",
+    "sha256": "38ba943084fc5ef2e7e681bfad2c926ec93c5870dbe2d180cc02b08f748113cb",
+    "license": "MIT",
+    "nature": "sintetica",
+    "version": "309f18900f54a91ec3aeaf8b840c0db351aa8c5d"
+   },
+   "best_known": {
+    "cost": 27591.0,
+    "kind": "BKS",
+    "source": "https://raw.githubusercontent.com/PyVRP/VRPLIB/309f18900f54a91ec3aeaf8b840c0db351aa8c5d/tests/data/cvrplib/X-n101-k25.sol",
+    "sha256": "fe64a62947aa1c8379bb5a119ccdb774bb963ec50d13e5e00bee878d067e4f1c",
+    "n_routes": 26
+   }
+  }
+ ],
+ "runs": [
+  {
+   "instance_id": "A-n32-k5",
+   "solver_id": "nocap_qubo_s4_sw1000",
+   "group": "sensitivity",
+   "seed": 1,
+   "status": "ok",
+   "time_s": 0.5019,
+   "feasible": true,
+   "violations": [],
+   "cost": 1175,
+   "n_routes": 8,
+   "gap_vs_bks_pct": 49.87244897959184,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 4,
+     "sequencer": "qubo_sa",
+     "sampler": "neal",
+     "num_reads": 200,
+     "num_sweeps": 1000,
+     "seed": 1,
+     "capacity_in_qubo": false
+    },
+    "n_clusters": 8,
+    "cluster_sizes": [
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ],
+    "pipeline_violations": [],
+    "max_cluster_variables": 20,
+    "clusters_without_feasible_read": 0,
+    "feasible_read_fraction_mean": 1.0
+   },
+   "routes": [
+    [
+     8,
+     11,
+     4,
+     28
+    ],
+    [
+     18,
+     9,
+     22,
+     15
+    ],
+    [
+     29,
+     10,
+     25,
+     5
+    ],
+    [
+     2,
+     3,
+     23,
+     6
+    ],
+    [
+     21,
+     31,
+     19,
+     17
+    ],
+    [
+     7,
+     13,
+     1,
+     12
+    ],
+    [
+     20,
+     27,
+     24,
+     14
+    ],
+    [
+     26,
+     16,
+     30
+    ]
+   ]
+  },
+  {
+   "instance_id": "A-n32-k5",
+   "solver_id": "nocap_qubo_s4_sw1000",
+   "group": "sensitivity",
+   "seed": 2,
+   "status": "ok",
+   "time_s": 0.3774,
+   "feasible": true,
+   "violations": [],
+   "cost": 1199,
+   "n_routes": 8,
+   "gap_vs_bks_pct": 52.933673469387756,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 4,
+     "sequencer": "qubo_sa",
+     "sampler": "neal",
+     "num_reads": 200,
+     "num_sweeps": 1000,
+     "seed": 2,
+     "capacity_in_qubo": false
+    },
+    "n_clusters": 8,
+    "cluster_sizes": [
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ],
+    "pipeline_violations": [],
+    "max_cluster_variables": 20,
+    "clusters_without_feasible_read": 0,
+    "feasible_read_fraction_mean": 1.0
+   }
+  },
+  {
+   "instance_id": "A-n32-k5",
+   "solver_id": "nocap_qubo_s4_sw1000",
+   "group": "sensitivity",
+   "seed": 3,
+   "status": "ok",
+   "time_s": 0.3936,
+   "feasible": true,
+   "violations": [],
+   "cost": 1177,
+   "n_routes": 8,
+   "gap_vs_bks_pct": 50.12755102040816,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 4,
+     "sequencer": "qubo_sa",
+     "sampler": "neal",
+     "num_reads": 200,
+     "num_sweeps": 1000,
+     "seed": 3,
+     "capacity_in_qubo": false
+    },
+    "n_clusters": 8,
+    "cluster_sizes": [
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ],
+    "pipeline_violations": [],
+    "max_cluster_variables": 20,
+    "clusters_without_feasible_read": 0,
+    "feasible_read_fraction_mean": 1.0
+   }
+  },
+  {
+   "instance_id": "A-n32-k5",
+   "solver_id": "nocap_qubo_s4_sw1000",
+   "group": "sensitivity",
+   "seed": 4,
+   "status": "ok",
+   "time_s": 0.3896,
+   "feasible": true,
+   "violations": [],
+   "cost": 1175,
+   "n_routes": 8,
+   "gap_vs_bks_pct": 49.87244897959184,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 4,
+     "sequencer": "qubo_sa",
+     "sampler": "neal",
+     "num_reads": 200,
+     "num_sweeps": 1000,
+     "seed": 4,
+     "capacity_in_qubo": false
+    },
+    "n_clusters": 8,
+    "cluster_sizes": [
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ],
+    "pipeline_violations": [],
+    "max_cluster_variables": 20,
+    "clusters_without_feasible_read": 0,
+    "feasible_read_fraction_mean": 1.0
+   }
+  },
+  {
+   "instance_id": "A-n32-k5",
+   "solver_id": "nocap_qubo_s4_sw1000",
+   "group": "sensitivity",
+   "seed": 5,
+   "status": "ok",
+   "time_s": 0.3899,
+   "feasible": true,
+   "violations": [],
+   "cost": 1175,
+   "n_routes": 8,
+   "gap_vs_bks_pct": 49.87244897959184,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 4,
+     "sequencer": "qubo_sa",
+     "sampler": "neal",
+     "num_reads": 200,
+     "num_sweeps": 1000,
+     "seed": 5,
+     "capacity_in_qubo": false
+    },
+    "n_clusters": 8,
+    "cluster_sizes": [
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ],
+    "pipeline_violations": [],
+    "max_cluster_variables": 20,
+    "clusters_without_feasible_read": 0,
+    "feasible_read_fraction_mean": 1.0
+   }
+  },
+  {
+   "instance_id": "A-n32-k5",
+   "solver_id": "nocap_exact_s4",
+   "group": "sensitivity",
+   "seed": 1,
+   "status": "ok",
+   "time_s": 0.0007,
+   "feasible": true,
+   "violations": [],
+   "cost": 1175,
+   "n_routes": 8,
+   "gap_vs_bks_pct": 49.87244897959184,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 4,
+     "sequencer": "exact",
+     "sampler": null,
+     "num_reads": null,
+     "num_sweeps": null,
+     "seed": 1,
+     "capacity_in_qubo": null
+    },
+    "n_clusters": 8,
+    "cluster_sizes": [
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ],
+    "pipeline_violations": []
+   },
+   "routes": [
+    [
+     28,
+     4,
+     11,
+     8
+    ],
+    [
+     18,
+     9,
+     22,
+     15
+    ],
+    [
+     29,
+     10,
+     25,
+     5
+    ],
+    [
+     2,
+     3,
+     23,
+     6
+    ],
+    [
+     17,
+     19,
+     31,
+     21
+    ],
+    [
+     7,
+     13,
+     1,
+     12
+    ],
+    [
+     20,
+     27,
+     24,
+     14
+    ],
+    [
+     26,
+     16,
+     30
+    ]
+   ]
+  },
+  {
+   "instance_id": "A-n32-k5",
+   "solver_id": "nocap_qubo_s6_sw1000",
+   "group": "sensitivity",
+   "seed": 1,
+   "status": "ok",
+   "time_s": 0.5399,
+   "feasible": true,
+   "violations": [],
+   "cost": 1291,
+   "n_routes": 6,
+   "gap_vs_bks_pct": 64.66836734693878,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 6,
+     "sequencer": "qubo_sa",
+     "sampler": "neal",
+     "num_reads": 200,
+     "num_sweeps": 1000,
+     "seed": 1,
+     "capacity_in_qubo": false
+    },
+    "n_clusters": 6,
+    "cluster_sizes": [
+     1,
+     6,
+     6,
+     6,
+     6,
+     6
+    ],
+    "pipeline_violations": [],
+    "max_cluster_variables": 42,
+    "clusters_without_feasible_read": 0,
+    "feasible_read_fraction_mean": 0.9166666666666666
+   }
+  },
+  {
+   "instance_id": "A-n32-k5",
+   "solver_id": "nocap_qubo_s6_sw1000",
+   "group": "sensitivity",
+   "seed": 2,
+   "status": "ok",
+   "time_s": 0.5442,
+   "feasible": true,
+   "violations": [],
+   "cost": 1303,
+   "n_routes": 6,
+   "gap_vs_bks_pct": 66.19897959183673,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 6,
+     "sequencer": "qubo_sa",
+     "sampler": "neal",
+     "num_reads": 200,
+     "num_sweeps": 1000,
+     "seed": 2,
+     "capacity_in_qubo": false
+    },
+    "n_clusters": 6,
+    "cluster_sizes": [
+     1,
+     6,
+     6,
+     6,
+     6,
+     6
+    ],
+    "pipeline_violations": [],
+    "max_cluster_variables": 42,
+    "clusters_without_feasible_read": 0,
+    "feasible_read_fraction_mean": 0.9183333333333333
+   }
+  },
+  {
+   "instance_id": "A-n32-k5",
+   "solver_id": "nocap_qubo_s6_sw1000",
+   "group": "sensitivity",
+   "seed": 3,
+   "status": "ok",
+   "time_s": 0.5382,
+   "feasible": true,
+   "violations": [],
+   "cost": 1303,
+   "n_routes": 6,
+   "gap_vs_bks_pct": 66.19897959183673,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 6,
+     "sequencer": "qubo_sa",
+     "sampler": "neal",
+     "num_reads": 200,
+     "num_sweeps": 1000,
+     "seed": 3,
+     "capacity_in_qubo": false
+    },
+    "n_clusters": 6,
+    "cluster_sizes": [
+     1,
+     6,
+     6,
+     6,
+     6,
+     6
+    ],
+    "pipeline_violations": [],
+    "max_cluster_variables": 42,
+    "clusters_without_feasible_read": 0,
+    "feasible_read_fraction_mean": 0.9175
+   }
+  },
+  {
+   "instance_id": "A-n32-k5",
+   "solver_id": "nocap_qubo_s6_sw1000",
+   "group": "sensitivity",
+   "seed": 4,
+   "status": "ok",
+   "time_s": 0.5505,
+   "feasible": true,
+   "violations": [],
+   "cost": 1285,
+   "n_routes": 6,
+   "gap_vs_bks_pct": 63.9030612244898,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 6,
+     "sequencer": "qubo_sa",
+     "sampler": "neal",
+     "num_reads": 200,
+     "num_sweeps": 1000,
+     "seed": 4,
+     "capacity_in_qubo": false
+    },
+    "n_clusters": 6,
+    "cluster_sizes": [
+     1,
+     6,
+     6,
+     6,
+     6,
+     6
+    ],
+    "pipeline_violations": [],
+    "max_cluster_variables": 42,
+    "clusters_without_feasible_read": 0,
+    "feasible_read_fraction_mean": 0.915
+   }
+  },
+  {
+   "instance_id": "A-n32-k5",
+   "solver_id": "nocap_qubo_s6_sw1000",
+   "group": "sensitivity",
+   "seed": 5,
+   "status": "ok",
+   "time_s": 0.5617,
+   "feasible": true,
+   "violations": [],
+   "cost": 1267,
+   "n_routes": 6,
+   "gap_vs_bks_pct": 61.607142857142854,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 6,
+     "sequencer": "qubo_sa",
+     "sampler": "neal",
+     "num_reads": 200,
+     "num_sweeps": 1000,
+     "seed": 5,
+     "capacity_in_qubo": false
+    },
+    "n_clusters": 6,
+    "cluster_sizes": [
+     1,
+     6,
+     6,
+     6,
+     6,
+     6
+    ],
+    "pipeline_violations": [],
+    "max_cluster_variables": 42,
+    "clusters_without_feasible_read": 0,
+    "feasible_read_fraction_mean": 0.9158333333333334
+   },
+   "routes": [
+    [
+     11,
+     4,
+     8,
+     22,
+     28,
+     18
+    ],
+    [
+     25,
+     5,
+     29,
+     9,
+     15,
+     10
+    ],
+    [
+     7,
+     3,
+     2,
+     13,
+     23,
+     6
+    ],
+    [
+     26,
+     19,
+     31,
+     21,
+     1,
+     17
+    ],
+    [
+     24,
+     16,
+     30,
+     20,
+     27,
+     14
+    ],
+    [
+     12
+    ]
+   ]
+  },
+  {
+   "instance_id": "A-n32-k5",
+   "solver_id": "nocap_exact_s6",
+   "group": "sensitivity",
+   "seed": 1,
+   "status": "ok",
+   "time_s": 0.0027,
+   "feasible": true,
+   "violations": [],
+   "cost": 985,
+   "n_routes": 6,
+   "gap_vs_bks_pct": 25.637755102040817,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 6,
+     "sequencer": "exact",
+     "sampler": null,
+     "num_reads": null,
+     "num_sweeps": null,
+     "seed": 1,
+     "capacity_in_qubo": null
+    },
+    "n_clusters": 6,
+    "cluster_sizes": [
+     1,
+     6,
+     6,
+     6,
+     6,
+     6
+    ],
+    "pipeline_violations": []
+   },
+   "routes": [
+    [
+     28,
+     4,
+     11,
+     8,
+     18,
+     22
+    ],
+    [
+     29,
+     9,
+     15,
+     10,
+     25,
+     5
+    ],
+    [
+     6,
+     23,
+     3,
+     2,
+     13,
+     7
+    ],
+    [
+     1,
+     21,
+     31,
+     19,
+     17,
+     26
+    ],
+    [
+     20,
+     27,
+     24,
+     14,
+     16,
+     30
+    ],
+    [
+     12
+    ]
+   ]
+  },
+  {
+   "instance_id": "A-n32-k5",
+   "solver_id": "nocap_qubo_s8_sw1000",
+   "group": "sensitivity",
+   "seed": 1,
+   "status": "ok",
+   "time_s": 0.6712,
+   "feasible": true,
+   "violations": [],
+   "cost": 1395,
+   "n_routes": 5,
+   "gap_vs_bks_pct": 77.93367346938776,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 8,
+     "sequencer": "qubo_sa",
+     "sampler": "neal",
+     "num_reads": 200,
+     "num_sweeps": 1000,
+     "seed": 1,
+     "capacity_in_qubo": false
+    },
+    "n_clusters": 5,
+    "cluster_sizes": [
+     2,
+     6,
+     7,
+     8,
+     8
+    ],
+    "pipeline_violations": [],
+    "max_cluster_variables": 72,
+    "clusters_without_feasible_read": 0,
+    "feasible_read_fraction_mean": 0.999
+   }
+  },
+  {
+   "instance_id": "A-n32-k5",
+   "solver_id": "nocap_qubo_s8_sw1000",
+   "group": "sensitivity",
+   "seed": 2,
+   "status": "ok",
+   "time_s": 0.6682,
+   "feasible": true,
+   "violations": [],
+   "cost": 1356,
+   "n_routes": 5,
+   "gap_vs_bks_pct": 72.95918367346938,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 8,
+     "sequencer": "qubo_sa",
+     "sampler": "neal",
+     "num_reads": 200,
+     "num_sweeps": 1000,
+     "seed": 2,
+     "capacity_in_qubo": false
+    },
+    "n_clusters": 5,
+    "cluster_sizes": [
+     2,
+     6,
+     7,
+     8,
+     8
+    ],
+    "pipeline_violations": [],
+    "max_cluster_variables": 72,
+    "clusters_without_feasible_read": 0,
+    "feasible_read_fraction_mean": 0.9949999999999999
+   }
+  },
+  {
+   "instance_id": "A-n32-k5",
+   "solver_id": "nocap_qubo_s8_sw1000",
+   "group": "sensitivity",
+   "seed": 3,
+   "status": "ok",
+   "time_s": 0.6648,
+   "feasible": true,
+   "violations": [],
+   "cost": 1463,
+   "n_routes": 5,
+   "gap_vs_bks_pct": 86.60714285714286,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 8,
+     "sequencer": "qubo_sa",
+     "sampler": "neal",
+     "num_reads": 200,
+     "num_sweeps": 1000,
+     "seed": 3,
+     "capacity_in_qubo": false
+    },
+    "n_clusters": 5,
+    "cluster_sizes": [
+     2,
+     6,
+     7,
+     8,
+     8
+    ],
+    "pipeline_violations": [],
+    "max_cluster_variables": 72,
+    "clusters_without_feasible_read": 0,
+    "feasible_read_fraction_mean": 0.998
+   }
+  },
+  {
+   "instance_id": "A-n32-k5",
+   "solver_id": "nocap_qubo_s8_sw1000",
+   "group": "sensitivity",
+   "seed": 4,
+   "status": "ok",
+   "time_s": 0.6508,
+   "feasible": true,
+   "violations": [],
+   "cost": 1350,
+   "n_routes": 5,
+   "gap_vs_bks_pct": 72.1938775510204,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 8,
+     "sequencer": "qubo_sa",
+     "sampler": "neal",
+     "num_reads": 200,
+     "num_sweeps": 1000,
+     "seed": 4,
+     "capacity_in_qubo": false
+    },
+    "n_clusters": 5,
+    "cluster_sizes": [
+     2,
+     6,
+     7,
+     8,
+     8
+    ],
+    "pipeline_violations": [],
+    "max_cluster_variables": 72,
+    "clusters_without_feasible_read": 0,
+    "feasible_read_fraction_mean": 0.9970000000000001
+   }
+  },
+  {
+   "instance_id": "A-n32-k5",
+   "solver_id": "nocap_qubo_s8_sw1000",
+   "group": "sensitivity",
+   "seed": 5,
+   "status": "ok",
+   "time_s": 0.6512,
+   "feasible": true,
+   "violations": [],
+   "cost": 1219,
+   "n_routes": 5,
+   "gap_vs_bks_pct": 55.484693877551024,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 8,
+     "sequencer": "qubo_sa",
+     "sampler": "neal",
+     "num_reads": 200,
+     "num_sweeps": 1000,
+     "seed": 5,
+     "capacity_in_qubo": false
+    },
+    "n_clusters": 5,
+    "cluster_sizes": [
+     2,
+     6,
+     7,
+     8,
+     8
+    ],
+    "pipeline_violations": [],
+    "max_cluster_variables": 72,
+    "clusters_without_feasible_read": 0,
+    "feasible_read_fraction_mean": 0.998
+   },
+   "routes": [
+    [
+     22,
+     28,
+     18,
+     8,
+     23,
+     4,
+     9,
+     11
+    ],
+    [
+     15,
+     10,
+     14,
+     29,
+     20,
+     27,
+     5,
+     25
+    ],
+    [
+     13,
+     2,
+     3,
+     6,
+     26,
+     7,
+     1
+    ],
+    [
+     30,
+     12,
+     21,
+     31,
+     19,
+     17
+    ],
+    [
+     24,
+     16
+    ]
+   ]
+  },
+  {
+   "instance_id": "A-n32-k5",
+   "solver_id": "nocap_exact_s8",
+   "group": "sensitivity",
+   "seed": 1,
+   "status": "ok",
+   "time_s": 0.054,
+   "feasible": true,
+   "violations": [],
+   "cost": 878,
+   "n_routes": 5,
+   "gap_vs_bks_pct": 11.989795918367347,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 8,
+     "sequencer": "exact",
+     "sampler": null,
+     "num_reads": null,
+     "num_sweeps": null,
+     "seed": 1,
+     "capacity_in_qubo": null
+    },
+    "n_clusters": 5,
+    "cluster_sizes": [
+     2,
+     6,
+     7,
+     8,
+     8
+    ],
+    "pipeline_violations": []
+   },
+   "routes": [
+    [
+     22,
+     9,
+     18,
+     8,
+     11,
+     4,
+     28,
+     23
+    ],
+    [
+     20,
+     5,
+     25,
+     10,
+     15,
+     29,
+     27,
+     14
+    ],
+    [
+     1,
+     7,
+     13,
+     2,
+     3,
+     6,
+     26
+    ],
+    [
+     12,
+     21,
+     31,
+     19,
+     17,
+     30
+    ],
+    [
+     16,
+     24
+    ]
+   ]
+  },
+  {
+   "instance_id": "P-n16-k8",
+   "solver_id": "nocap_qubo_s4_sw1000",
+   "group": "sensitivity",
+   "seed": 1,
+   "status": "ok",
+   "time_s": 0.1408,
+   "feasible": true,
+   "violations": [],
+   "cost": 478,
+   "n_routes": 8,
+   "gap_vs_bks_pct": 6.222222222222222,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 4,
+     "sequencer": "qubo_sa",
+     "sampler": "neal",
+     "num_reads": 200,
+     "num_sweeps": 1000,
+     "seed": 1,
+     "capacity_in_qubo": false
+    },
+    "n_clusters": 8,
+    "cluster_sizes": [
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     3,
+     3
+    ],
+    "pipeline_violations": [],
+    "max_cluster_variables": 12,
+    "clusters_without_feasible_read": 0,
+    "feasible_read_fraction_mean": 0.8374999999999999
+   },
+   "routes": [
+    [
+     3,
+     12
+    ],
+    [
+     13,
+     8
+    ],
+    [
+     5,
+     9,
+     7
+    ],
+    [
+     11,
+     10,
+     14
+    ],
+    [
+     4,
+     15
+    ],
+    [
+     2
+    ],
+    [
+     1
+    ],
+    [
+     6
+    ]
+   ]
+  },
+  {
+   "instance_id": "P-n16-k8",
+   "solver_id": "nocap_qubo_s4_sw1000",
+   "group": "sensitivity",
+   "seed": 2,
+   "status": "ok",
+   "time_s": 0.1409,
+   "feasible": true,
+   "violations": [],
+   "cost": 478,
+   "n_routes": 8,
+   "gap_vs_bks_pct": 6.222222222222222,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 4,
+     "sequencer": "qubo_sa",
+     "sampler": "neal",
+     "num_reads": 200,
+     "num_sweeps": 1000,
+     "seed": 2,
+     "capacity_in_qubo": false
+    },
+    "n_clusters": 8,
+    "cluster_sizes": [
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     3,
+     3
+    ],
+    "pipeline_violations": [],
+    "max_cluster_variables": 12,
+    "clusters_without_feasible_read": 0,
+    "feasible_read_fraction_mean": 0.83375
+   }
+  },
+  {
+   "instance_id": "P-n16-k8",
+   "solver_id": "nocap_qubo_s4_sw1000",
+   "group": "sensitivity",
+   "seed": 3,
+   "status": "ok",
+   "time_s": 0.1431,
+   "feasible": true,
+   "violations": [],
+   "cost": 478,
+   "n_routes": 8,
+   "gap_vs_bks_pct": 6.222222222222222,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 4,
+     "sequencer": "qubo_sa",
+     "sampler": "neal",
+     "num_reads": 200,
+     "num_sweeps": 1000,
+     "seed": 3,
+     "capacity_in_qubo": false
+    },
+    "n_clusters": 8,
+    "cluster_sizes": [
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     3,
+     3
+    ],
+    "pipeline_violations": [],
+    "max_cluster_variables": 12,
+    "clusters_without_feasible_read": 0,
+    "feasible_read_fraction_mean": 0.8343750000000001
+   }
+  },
+  {
+   "instance_id": "P-n16-k8",
+   "solver_id": "nocap_qubo_s4_sw1000",
+   "group": "sensitivity",
+   "seed": 4,
+   "status": "ok",
+   "time_s": 0.1459,
+   "feasible": true,
+   "violations": [],
+   "cost": 478,
+   "n_routes": 8,
+   "gap_vs_bks_pct": 6.222222222222222,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 4,
+     "sequencer": "qubo_sa",
+     "sampler": "neal",
+     "num_reads": 200,
+     "num_sweeps": 1000,
+     "seed": 4,
+     "capacity_in_qubo": false
+    },
+    "n_clusters": 8,
+    "cluster_sizes": [
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     3,
+     3
+    ],
+    "pipeline_violations": [],
+    "max_cluster_variables": 12,
+    "clusters_without_feasible_read": 0,
+    "feasible_read_fraction_mean": 0.833125
+   }
+  },
+  {
+   "instance_id": "P-n16-k8",
+   "solver_id": "nocap_qubo_s4_sw1000",
+   "group": "sensitivity",
+   "seed": 5,
+   "status": "ok",
+   "time_s": 0.1446,
+   "feasible": true,
+   "violations": [],
+   "cost": 478,
+   "n_routes": 8,
+   "gap_vs_bks_pct": 6.222222222222222,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 4,
+     "sequencer": "qubo_sa",
+     "sampler": "neal",
+     "num_reads": 200,
+     "num_sweeps": 1000,
+     "seed": 5,
+     "capacity_in_qubo": false
+    },
+    "n_clusters": 8,
+    "cluster_sizes": [
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     3,
+     3
+    ],
+    "pipeline_violations": [],
+    "max_cluster_variables": 12,
+    "clusters_without_feasible_read": 0,
+    "feasible_read_fraction_mean": 0.8275
+   }
+  },
+  {
+   "instance_id": "P-n16-k8",
+   "solver_id": "nocap_exact_s4",
+   "group": "sensitivity",
+   "seed": 1,
+   "status": "ok",
+   "time_s": 0.0004,
+   "feasible": true,
+   "violations": [],
+   "cost": 478,
+   "n_routes": 8,
+   "gap_vs_bks_pct": 6.222222222222222,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 4,
+     "sequencer": "exact",
+     "sampler": null,
+     "num_reads": null,
+     "num_sweeps": null,
+     "seed": 1,
+     "capacity_in_qubo": null
+    },
+    "n_clusters": 8,
+    "cluster_sizes": [
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     3,
+     3
+    ],
+    "pipeline_violations": []
+   },
+   "routes": [
+    [
+     3,
+     12
+    ],
+    [
+     8,
+     13
+    ],
+    [
+     7,
+     9,
+     5
+    ],
+    [
+     14,
+     10,
+     11
+    ],
+    [
+     15,
+     4
+    ],
+    [
+     2
+    ],
+    [
+     1
+    ],
+    [
+     6
+    ]
+   ]
+  },
+  {
+   "instance_id": "P-n16-k8",
+   "solver_id": "nocap_qubo_s6_sw1000",
+   "group": "sensitivity",
+   "seed": 1,
+   "status": "ok",
+   "time_s": 0.1465,
+   "feasible": true,
+   "violations": [],
+   "cost": 478,
+   "n_routes": 8,
+   "gap_vs_bks_pct": 6.222222222222222,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 6,
+     "sequencer": "qubo_sa",
+     "sampler": "neal",
+     "num_reads": 200,
+     "num_sweeps": 1000,
+     "seed": 1,
+     "capacity_in_qubo": false
+    },
+    "n_clusters": 8,
+    "cluster_sizes": [
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     3,
+     3
+    ],
+    "pipeline_violations": [],
+    "max_cluster_variables": 12,
+    "clusters_without_feasible_read": 0,
+    "feasible_read_fraction_mean": 0.8374999999999999
+   },
+   "routes": [
+    [
+     3,
+     12
+    ],
+    [
+     13,
+     8
+    ],
+    [
+     5,
+     9,
+     7
+    ],
+    [
+     11,
+     10,
+     14
+    ],
+    [
+     4,
+     15
+    ],
+    [
+     2
+    ],
+    [
+     1
+    ],
+    [
+     6
+    ]
+   ]
+  },
+  {
+   "instance_id": "P-n16-k8",
+   "solver_id": "nocap_qubo_s6_sw1000",
+   "group": "sensitivity",
+   "seed": 2,
+   "status": "ok",
+   "time_s": 0.1458,
+   "feasible": true,
+   "violations": [],
+   "cost": 478,
+   "n_routes": 8,
+   "gap_vs_bks_pct": 6.222222222222222,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 6,
+     "sequencer": "qubo_sa",
+     "sampler": "neal",
+     "num_reads": 200,
+     "num_sweeps": 1000,
+     "seed": 2,
+     "capacity_in_qubo": false
+    },
+    "n_clusters": 8,
+    "cluster_sizes": [
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     3,
+     3
+    ],
+    "pipeline_violations": [],
+    "max_cluster_variables": 12,
+    "clusters_without_feasible_read": 0,
+    "feasible_read_fraction_mean": 0.83375
+   }
+  },
+  {
+   "instance_id": "P-n16-k8",
+   "solver_id": "nocap_qubo_s6_sw1000",
+   "group": "sensitivity",
+   "seed": 3,
+   "status": "ok",
+   "time_s": 0.1478,
+   "feasible": true,
+   "violations": [],
+   "cost": 478,
+   "n_routes": 8,
+   "gap_vs_bks_pct": 6.222222222222222,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 6,
+     "sequencer": "qubo_sa",
+     "sampler": "neal",
+     "num_reads": 200,
+     "num_sweeps": 1000,
+     "seed": 3,
+     "capacity_in_qubo": false
+    },
+    "n_clusters": 8,
+    "cluster_sizes": [
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     3,
+     3
+    ],
+    "pipeline_violations": [],
+    "max_cluster_variables": 12,
+    "clusters_without_feasible_read": 0,
+    "feasible_read_fraction_mean": 0.8343750000000001
+   }
+  },
+  {
+   "instance_id": "P-n16-k8",
+   "solver_id": "nocap_qubo_s6_sw1000",
+   "group": "sensitivity",
+   "seed": 4,
+   "status": "ok",
+   "time_s": 0.1433,
+   "feasible": true,
+   "violations": [],
+   "cost": 478,
+   "n_routes": 8,
+   "gap_vs_bks_pct": 6.222222222222222,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 6,
+     "sequencer": "qubo_sa",
+     "sampler": "neal",
+     "num_reads": 200,
+     "num_sweeps": 1000,
+     "seed": 4,
+     "capacity_in_qubo": false
+    },
+    "n_clusters": 8,
+    "cluster_sizes": [
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     3,
+     3
+    ],
+    "pipeline_violations": [],
+    "max_cluster_variables": 12,
+    "clusters_without_feasible_read": 0,
+    "feasible_read_fraction_mean": 0.833125
+   }
+  },
+  {
+   "instance_id": "P-n16-k8",
+   "solver_id": "nocap_qubo_s6_sw1000",
+   "group": "sensitivity",
+   "seed": 5,
+   "status": "ok",
+   "time_s": 0.1439,
+   "feasible": true,
+   "violations": [],
+   "cost": 478,
+   "n_routes": 8,
+   "gap_vs_bks_pct": 6.222222222222222,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 6,
+     "sequencer": "qubo_sa",
+     "sampler": "neal",
+     "num_reads": 200,
+     "num_sweeps": 1000,
+     "seed": 5,
+     "capacity_in_qubo": false
+    },
+    "n_clusters": 8,
+    "cluster_sizes": [
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     3,
+     3
+    ],
+    "pipeline_violations": [],
+    "max_cluster_variables": 12,
+    "clusters_without_feasible_read": 0,
+    "feasible_read_fraction_mean": 0.8275
+   }
+  },
+  {
+   "instance_id": "P-n16-k8",
+   "solver_id": "nocap_exact_s6",
+   "group": "sensitivity",
+   "seed": 1,
+   "status": "ok",
+   "time_s": 0.0003,
+   "feasible": true,
+   "violations": [],
+   "cost": 478,
+   "n_routes": 8,
+   "gap_vs_bks_pct": 6.222222222222222,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 6,
+     "sequencer": "exact",
+     "sampler": null,
+     "num_reads": null,
+     "num_sweeps": null,
+     "seed": 1,
+     "capacity_in_qubo": null
+    },
+    "n_clusters": 8,
+    "cluster_sizes": [
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     3,
+     3
+    ],
+    "pipeline_violations": []
+   },
+   "routes": [
+    [
+     3,
+     12
+    ],
+    [
+     8,
+     13
+    ],
+    [
+     7,
+     9,
+     5
+    ],
+    [
+     14,
+     10,
+     11
+    ],
+    [
+     15,
+     4
+    ],
+    [
+     2
+    ],
+    [
+     1
+    ],
+    [
+     6
+    ]
+   ]
+  },
+  {
+   "instance_id": "P-n16-k8",
+   "solver_id": "nocap_qubo_s8_sw1000",
+   "group": "sensitivity",
+   "seed": 1,
+   "status": "ok",
+   "time_s": 0.1427,
+   "feasible": true,
+   "violations": [],
+   "cost": 478,
+   "n_routes": 8,
+   "gap_vs_bks_pct": 6.222222222222222,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 8,
+     "sequencer": "qubo_sa",
+     "sampler": "neal",
+     "num_reads": 200,
+     "num_sweeps": 1000,
+     "seed": 1,
+     "capacity_in_qubo": false
+    },
+    "n_clusters": 8,
+    "cluster_sizes": [
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     3,
+     3
+    ],
+    "pipeline_violations": [],
+    "max_cluster_variables": 12,
+    "clusters_without_feasible_read": 0,
+    "feasible_read_fraction_mean": 0.8374999999999999
+   },
+   "routes": [
+    [
+     3,
+     12
+    ],
+    [
+     13,
+     8
+    ],
+    [
+     5,
+     9,
+     7
+    ],
+    [
+     11,
+     10,
+     14
+    ],
+    [
+     4,
+     15
+    ],
+    [
+     2
+    ],
+    [
+     1
+    ],
+    [
+     6
+    ]
+   ]
+  },
+  {
+   "instance_id": "P-n16-k8",
+   "solver_id": "nocap_qubo_s8_sw1000",
+   "group": "sensitivity",
+   "seed": 2,
+   "status": "ok",
+   "time_s": 0.1425,
+   "feasible": true,
+   "violations": [],
+   "cost": 478,
+   "n_routes": 8,
+   "gap_vs_bks_pct": 6.222222222222222,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 8,
+     "sequencer": "qubo_sa",
+     "sampler": "neal",
+     "num_reads": 200,
+     "num_sweeps": 1000,
+     "seed": 2,
+     "capacity_in_qubo": false
+    },
+    "n_clusters": 8,
+    "cluster_sizes": [
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     3,
+     3
+    ],
+    "pipeline_violations": [],
+    "max_cluster_variables": 12,
+    "clusters_without_feasible_read": 0,
+    "feasible_read_fraction_mean": 0.83375
+   }
+  },
+  {
+   "instance_id": "P-n16-k8",
+   "solver_id": "nocap_qubo_s8_sw1000",
+   "group": "sensitivity",
+   "seed": 3,
+   "status": "ok",
+   "time_s": 0.1417,
+   "feasible": true,
+   "violations": [],
+   "cost": 478,
+   "n_routes": 8,
+   "gap_vs_bks_pct": 6.222222222222222,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 8,
+     "sequencer": "qubo_sa",
+     "sampler": "neal",
+     "num_reads": 200,
+     "num_sweeps": 1000,
+     "seed": 3,
+     "capacity_in_qubo": false
+    },
+    "n_clusters": 8,
+    "cluster_sizes": [
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     3,
+     3
+    ],
+    "pipeline_violations": [],
+    "max_cluster_variables": 12,
+    "clusters_without_feasible_read": 0,
+    "feasible_read_fraction_mean": 0.8343750000000001
+   }
+  },
+  {
+   "instance_id": "P-n16-k8",
+   "solver_id": "nocap_qubo_s8_sw1000",
+   "group": "sensitivity",
+   "seed": 4,
+   "status": "ok",
+   "time_s": 0.1445,
+   "feasible": true,
+   "violations": [],
+   "cost": 478,
+   "n_routes": 8,
+   "gap_vs_bks_pct": 6.222222222222222,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 8,
+     "sequencer": "qubo_sa",
+     "sampler": "neal",
+     "num_reads": 200,
+     "num_sweeps": 1000,
+     "seed": 4,
+     "capacity_in_qubo": false
+    },
+    "n_clusters": 8,
+    "cluster_sizes": [
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     3,
+     3
+    ],
+    "pipeline_violations": [],
+    "max_cluster_variables": 12,
+    "clusters_without_feasible_read": 0,
+    "feasible_read_fraction_mean": 0.833125
+   }
+  },
+  {
+   "instance_id": "P-n16-k8",
+   "solver_id": "nocap_qubo_s8_sw1000",
+   "group": "sensitivity",
+   "seed": 5,
+   "status": "ok",
+   "time_s": 0.1402,
+   "feasible": true,
+   "violations": [],
+   "cost": 478,
+   "n_routes": 8,
+   "gap_vs_bks_pct": 6.222222222222222,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 8,
+     "sequencer": "qubo_sa",
+     "sampler": "neal",
+     "num_reads": 200,
+     "num_sweeps": 1000,
+     "seed": 5,
+     "capacity_in_qubo": false
+    },
+    "n_clusters": 8,
+    "cluster_sizes": [
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     3,
+     3
+    ],
+    "pipeline_violations": [],
+    "max_cluster_variables": 12,
+    "clusters_without_feasible_read": 0,
+    "feasible_read_fraction_mean": 0.8275
+   }
+  },
+  {
+   "instance_id": "P-n16-k8",
+   "solver_id": "nocap_exact_s8",
+   "group": "sensitivity",
+   "seed": 1,
+   "status": "ok",
+   "time_s": 0.0003,
+   "feasible": true,
+   "violations": [],
+   "cost": 478,
+   "n_routes": 8,
+   "gap_vs_bks_pct": 6.222222222222222,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 8,
+     "sequencer": "exact",
+     "sampler": null,
+     "num_reads": null,
+     "num_sweeps": null,
+     "seed": 1,
+     "capacity_in_qubo": null
+    },
+    "n_clusters": 8,
+    "cluster_sizes": [
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     3,
+     3
+    ],
+    "pipeline_violations": []
+   },
+   "routes": [
+    [
+     3,
+     12
+    ],
+    [
+     8,
+     13
+    ],
+    [
+     7,
+     9,
+     5
+    ],
+    [
+     14,
+     10,
+     11
+    ],
+    [
+     15,
+     4
+    ],
+    [
+     2
+    ],
+    [
+     1
+    ],
+    [
+     6
+    ]
+   ]
+  },
+  {
+   "instance_id": "X-n101-k25",
+   "solver_id": "nocap_qubo_s4_sw1000",
+   "group": "sensitivity",
+   "seed": 1,
+   "status": "ok",
+   "time_s": 1.2086,
+   "feasible": true,
+   "violations": [],
+   "cost": 31954,
+   "n_routes": 28,
+   "gap_vs_bks_pct": 15.813127469102243,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 4,
+     "sequencer": "qubo_sa",
+     "sampler": "neal",
+     "num_reads": 200,
+     "num_sweeps": 1000,
+     "seed": 1,
+     "capacity_in_qubo": false
+    },
+    "n_clusters": 28,
+    "cluster_sizes": [
+     1,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ],
+    "pipeline_violations": [],
+    "max_cluster_variables": 20,
+    "clusters_without_feasible_read": 0,
+    "feasible_read_fraction_mean": 0.981607142857143
+   }
+  },
+  {
+   "instance_id": "X-n101-k25",
+   "solver_id": "nocap_qubo_s4_sw1000",
+   "group": "sensitivity",
+   "seed": 2,
+   "status": "ok",
+   "time_s": 1.2151,
+   "feasible": true,
+   "violations": [],
+   "cost": 31965,
+   "n_routes": 28,
+   "gap_vs_bks_pct": 15.852995542024573,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 4,
+     "sequencer": "qubo_sa",
+     "sampler": "neal",
+     "num_reads": 200,
+     "num_sweeps": 1000,
+     "seed": 2,
+     "capacity_in_qubo": false
+    },
+    "n_clusters": 28,
+    "cluster_sizes": [
+     1,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ],
+    "pipeline_violations": [],
+    "max_cluster_variables": 20,
+    "clusters_without_feasible_read": 0,
+    "feasible_read_fraction_mean": 0.9826785714285714
+   }
+  },
+  {
+   "instance_id": "X-n101-k25",
+   "solver_id": "nocap_qubo_s4_sw1000",
+   "group": "sensitivity",
+   "seed": 3,
+   "status": "ok",
+   "time_s": 1.2077,
+   "feasible": true,
+   "violations": [],
+   "cost": 31949,
+   "n_routes": 28,
+   "gap_vs_bks_pct": 15.795005617773912,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 4,
+     "sequencer": "qubo_sa",
+     "sampler": "neal",
+     "num_reads": 200,
+     "num_sweeps": 1000,
+     "seed": 3,
+     "capacity_in_qubo": false
+    },
+    "n_clusters": 28,
+    "cluster_sizes": [
+     1,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ],
+    "pipeline_violations": [],
+    "max_cluster_variables": 20,
+    "clusters_without_feasible_read": 0,
+    "feasible_read_fraction_mean": 0.9825
+   }
+  },
+  {
+   "instance_id": "X-n101-k25",
+   "solver_id": "nocap_qubo_s4_sw1000",
+   "group": "sensitivity",
+   "seed": 4,
+   "status": "ok",
+   "time_s": 1.2425,
+   "feasible": true,
+   "violations": [],
+   "cost": 31908,
+   "n_routes": 28,
+   "gap_vs_bks_pct": 15.646406436881591,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 4,
+     "sequencer": "qubo_sa",
+     "sampler": "neal",
+     "num_reads": 200,
+     "num_sweeps": 1000,
+     "seed": 4,
+     "capacity_in_qubo": false
+    },
+    "n_clusters": 28,
+    "cluster_sizes": [
+     1,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ],
+    "pipeline_violations": [],
+    "max_cluster_variables": 20,
+    "clusters_without_feasible_read": 0,
+    "feasible_read_fraction_mean": 0.9807142857142858
+   },
+   "routes": [
+    [
+     6,
+     45,
+     2,
+     49
+    ],
+    [
+     43,
+     36,
+     29,
+     37
+    ],
+    [
+     1,
+     70,
+     68,
+     76
+    ],
+    [
+     7,
+     69,
+     16,
+     55
+    ],
+    [
+     65,
+     9,
+     92,
+     54
+    ],
+    [
+     39,
+     13,
+     74,
+     90
+    ],
+    [
+     62,
+     99,
+     98,
+     89
+    ],
+    [
+     83,
+     51,
+     71,
+     47
+    ],
+    [
+     66,
+     84,
+     86,
+     15
+    ],
+    [
+     78,
+     42,
+     28,
+     14
+    ],
+    [
+     26,
+     48,
+     87,
+     72
+    ],
+    [
+     21,
+     91,
+     52,
+     81
+    ],
+    [
+     97,
+     27,
+     38,
+     100
+    ],
+    [
+     82,
+     57,
+     60,
+     88
+    ],
+    [
+     64,
+     44,
+     10,
+     25
+    ],
+    [
+     34,
+     59,
+     67,
+     40
+    ],
+    [
+     18,
+     4,
+     96,
+     85
+    ],
+    [
+     63,
+     77,
+     3
+    ],
+    [
+     95,
+     73,
+     53,
+     33
+    ],
+    [
+     20,
+     41,
+     22
+    ],
+    [
+     11,
+     75,
+     93
+    ],
+    [
+     17,
+     94,
+     56
+    ],
+    [
+     50,
+     23,
+     61
+    ],
+    [
+     24,
+     32,
+     79,
+     19
+    ],
+    [
+     31,
+     46,
+     35
+    ],
+    [
+     8,
+     30
+    ],
+    [
+     80,
+     58,
+     5
+    ],
+    [
+     12
+    ]
+   ]
+  },
+  {
+   "instance_id": "X-n101-k25",
+   "solver_id": "nocap_qubo_s4_sw1000",
+   "group": "sensitivity",
+   "seed": 5,
+   "status": "ok",
+   "time_s": 1.2272,
+   "feasible": true,
+   "violations": [],
+   "cost": 32000,
+   "n_routes": 28,
+   "gap_vs_bks_pct": 15.979848501322895,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 4,
+     "sequencer": "qubo_sa",
+     "sampler": "neal",
+     "num_reads": 200,
+     "num_sweeps": 1000,
+     "seed": 5,
+     "capacity_in_qubo": false
+    },
+    "n_clusters": 28,
+    "cluster_sizes": [
+     1,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ],
+    "pipeline_violations": [],
+    "max_cluster_variables": 20,
+    "clusters_without_feasible_read": 0,
+    "feasible_read_fraction_mean": 0.9807142857142858
+   }
+  },
+  {
+   "instance_id": "X-n101-k25",
+   "solver_id": "nocap_exact_s4",
+   "group": "sensitivity",
+   "seed": 1,
+   "status": "ok",
+   "time_s": 0.0029,
+   "feasible": true,
+   "violations": [],
+   "cost": 31902,
+   "n_routes": 28,
+   "gap_vs_bks_pct": 15.624660215287594,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 4,
+     "sequencer": "exact",
+     "sampler": null,
+     "num_reads": null,
+     "num_sweeps": null,
+     "seed": 1,
+     "capacity_in_qubo": null
+    },
+    "n_clusters": 28,
+    "cluster_sizes": [
+     1,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ],
+    "pipeline_violations": []
+   },
+   "routes": [
+    [
+     49,
+     2,
+     45,
+     6
+    ],
+    [
+     43,
+     29,
+     36,
+     37
+    ],
+    [
+     1,
+     70,
+     68,
+     76
+    ],
+    [
+     55,
+     16,
+     69,
+     7
+    ],
+    [
+     54,
+     92,
+     9,
+     65
+    ],
+    [
+     90,
+     74,
+     13,
+     39
+    ],
+    [
+     89,
+     98,
+     99,
+     62
+    ],
+    [
+     83,
+     51,
+     71,
+     47
+    ],
+    [
+     66,
+     84,
+     86,
+     15
+    ],
+    [
+     78,
+     42,
+     28,
+     14
+    ],
+    [
+     26,
+     48,
+     87,
+     72
+    ],
+    [
+     81,
+     52,
+     91,
+     21
+    ],
+    [
+     97,
+     27,
+     38,
+     100
+    ],
+    [
+     82,
+     57,
+     60,
+     88
+    ],
+    [
+     25,
+     10,
+     44,
+     64
+    ],
+    [
+     40,
+     67,
+     59,
+     34
+    ],
+    [
+     18,
+     4,
+     96,
+     85
+    ],
+    [
+     63,
+     77,
+     3
+    ],
+    [
+     33,
+     53,
+     73,
+     95
+    ],
+    [
+     22,
+     41,
+     20
+    ],
+    [
+     93,
+     75,
+     11
+    ],
+    [
+     56,
+     94,
+     17
+    ],
+    [
+     61,
+     23,
+     50
+    ],
+    [
+     19,
+     79,
+     32,
+     24
+    ],
+    [
+     31,
+     46,
+     35
+    ],
+    [
+     30,
+     8
+    ],
+    [
+     80,
+     58,
+     5
+    ],
+    [
+     12
+    ]
+   ]
+  },
+  {
+   "instance_id": "X-n101-k25",
+   "solver_id": "nocap_qubo_s6_sw1000",
+   "group": "sensitivity",
+   "seed": 1,
+   "status": "ok",
+   "time_s": 1.3327,
+   "feasible": true,
+   "violations": [],
+   "cost": 34260,
+   "n_routes": 27,
+   "gap_vs_bks_pct": 24.170925301728825,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 6,
+     "sequencer": "qubo_sa",
+     "sampler": "neal",
+     "num_reads": 200,
+     "num_sweeps": 1000,
+     "seed": 1,
+     "capacity_in_qubo": false
+    },
+    "n_clusters": 27,
+    "cluster_sizes": [
+     1,
+     2,
+     2,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     5,
+     5,
+     5,
+     5,
+     6,
+     6,
+     6
+    ],
+    "pipeline_violations": [],
+    "max_cluster_variables": 42,
+    "clusters_without_feasible_read": 0,
+    "feasible_read_fraction_mean": 0.9805555555555556
+   },
+   "routes": [
+    [
+     43,
+     29,
+     6,
+     45,
+     2,
+     49
+    ],
+    [
+     37,
+     36,
+     78
+    ],
+    [
+     70,
+     7,
+     68,
+     1,
+     65,
+     76
+    ],
+    [
+     57,
+     69,
+     16,
+     55
+    ],
+    [
+     92,
+     54,
+     9,
+     64,
+     34
+    ],
+    [
+     87,
+     39,
+     13,
+     74,
+     90
+    ],
+    [
+     71,
+     62,
+     99,
+     98,
+     89
+    ],
+    [
+     85,
+     26,
+     38,
+     48,
+     96,
+     47
+    ],
+    [
+     32,
+     15,
+     86,
+     84,
+     66
+    ],
+    [
+     72,
+     83,
+     51,
+     81
+    ],
+    [
+     14,
+     28,
+     42,
+     63
+    ],
+    [
+     73,
+     91,
+     52,
+     100
+    ],
+    [
+     59,
+     60,
+     82
+    ],
+    [
+     25,
+     10,
+     88,
+     21
+    ],
+    [
+     40,
+     67,
+     77
+    ],
+    [
+     44,
+     4,
+     18,
+     33
+    ],
+    [
+     19,
+     97,
+     27
+    ],
+    [
+     22,
+     41,
+     20
+    ],
+    [
+     93,
+     53
+    ],
+    [
+     3,
+     94,
+     56
+    ],
+    [
+     24,
+     46,
+     31,
+     95
+    ],
+    [
+     79,
+     11,
+     30
+    ],
+    [
+     61,
+     23,
+     50
+    ],
+    [
+     5,
+     35,
+     75
+    ],
+    [
+     8,
+     17
+    ],
+    [
+     58,
+     80
+    ],
+    [
+     12
+    ]
+   ]
+  },
+  {
+   "instance_id": "X-n101-k25",
+   "solver_id": "nocap_qubo_s6_sw1000",
+   "group": "sensitivity",
+   "seed": 2,
+   "status": "ok",
+   "time_s": 1.3386,
+   "feasible": true,
+   "violations": [],
+   "cost": 34842,
+   "n_routes": 27,
+   "gap_vs_bks_pct": 26.280308796346635,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 6,
+     "sequencer": "qubo_sa",
+     "sampler": "neal",
+     "num_reads": 200,
+     "num_sweeps": 1000,
+     "seed": 2,
+     "capacity_in_qubo": false
+    },
+    "n_clusters": 27,
+    "cluster_sizes": [
+     1,
+     2,
+     2,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     5,
+     5,
+     5,
+     5,
+     6,
+     6,
+     6
+    ],
+    "pipeline_violations": [],
+    "max_cluster_variables": 42,
+    "clusters_without_feasible_read": 0,
+    "feasible_read_fraction_mean": 0.9811111111111109
+   }
+  },
+  {
+   "instance_id": "X-n101-k25",
+   "solver_id": "nocap_qubo_s6_sw1000",
+   "group": "sensitivity",
+   "seed": 3,
+   "status": "ok",
+   "time_s": 1.3355,
+   "feasible": true,
+   "violations": [],
+   "cost": 34450,
+   "n_routes": 27,
+   "gap_vs_bks_pct": 24.85955565220543,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 6,
+     "sequencer": "qubo_sa",
+     "sampler": "neal",
+     "num_reads": 200,
+     "num_sweeps": 1000,
+     "seed": 3,
+     "capacity_in_qubo": false
+    },
+    "n_clusters": 27,
+    "cluster_sizes": [
+     1,
+     2,
+     2,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     5,
+     5,
+     5,
+     5,
+     6,
+     6,
+     6
+    ],
+    "pipeline_violations": [],
+    "max_cluster_variables": 42,
+    "clusters_without_feasible_read": 0,
+    "feasible_read_fraction_mean": 0.9829629629629629
+   }
+  },
+  {
+   "instance_id": "X-n101-k25",
+   "solver_id": "nocap_qubo_s6_sw1000",
+   "group": "sensitivity",
+   "seed": 4,
+   "status": "ok",
+   "time_s": 1.3385,
+   "feasible": true,
+   "violations": [],
+   "cost": 35416,
+   "n_routes": 27,
+   "gap_vs_bks_pct": 28.360697328839112,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 6,
+     "sequencer": "qubo_sa",
+     "sampler": "neal",
+     "num_reads": 200,
+     "num_sweeps": 1000,
+     "seed": 4,
+     "capacity_in_qubo": false
+    },
+    "n_clusters": 27,
+    "cluster_sizes": [
+     1,
+     2,
+     2,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     5,
+     5,
+     5,
+     5,
+     6,
+     6,
+     6
+    ],
+    "pipeline_violations": [],
+    "max_cluster_variables": 42,
+    "clusters_without_feasible_read": 0,
+    "feasible_read_fraction_mean": 0.9822222222222222
+   }
+  },
+  {
+   "instance_id": "X-n101-k25",
+   "solver_id": "nocap_qubo_s6_sw1000",
+   "group": "sensitivity",
+   "seed": 5,
+   "status": "ok",
+   "time_s": 1.2939,
+   "feasible": true,
+   "violations": [],
+   "cost": 34823,
+   "n_routes": 27,
+   "gap_vs_bks_pct": 26.211445761298975,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 6,
+     "sequencer": "qubo_sa",
+     "sampler": "neal",
+     "num_reads": 200,
+     "num_sweeps": 1000,
+     "seed": 5,
+     "capacity_in_qubo": false
+    },
+    "n_clusters": 27,
+    "cluster_sizes": [
+     1,
+     2,
+     2,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     5,
+     5,
+     5,
+     5,
+     6,
+     6,
+     6
+    ],
+    "pipeline_violations": [],
+    "max_cluster_variables": 42,
+    "clusters_without_feasible_read": 0,
+    "feasible_read_fraction_mean": 0.9824074074074075
+   }
+  },
+  {
+   "instance_id": "X-n101-k25",
+   "solver_id": "nocap_exact_s6",
+   "group": "sensitivity",
+   "seed": 1,
+   "status": "ok",
+   "time_s": 0.0037,
+   "feasible": true,
+   "violations": [],
+   "cost": 32191,
+   "n_routes": 27,
+   "gap_vs_bks_pct": 16.672103222065168,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 6,
+     "sequencer": "exact",
+     "sampler": null,
+     "num_reads": null,
+     "num_sweeps": null,
+     "seed": 1,
+     "capacity_in_qubo": null
+    },
+    "n_clusters": 27,
+    "cluster_sizes": [
+     1,
+     2,
+     2,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     5,
+     5,
+     5,
+     5,
+     6,
+     6,
+     6
+    ],
+    "pipeline_violations": []
+   },
+   "routes": [
+    [
+     49,
+     2,
+     45,
+     43,
+     29,
+     6
+    ],
+    [
+     37,
+     36,
+     78
+    ],
+    [
+     1,
+     70,
+     68,
+     76,
+     7,
+     65
+    ],
+    [
+     55,
+     16,
+     69,
+     57
+    ],
+    [
+     54,
+     92,
+     9,
+     64,
+     34
+    ],
+    [
+     90,
+     74,
+     13,
+     39,
+     87
+    ],
+    [
+     89,
+     98,
+     99,
+     62,
+     71
+    ],
+    [
+     96,
+     48,
+     26,
+     47,
+     38,
+     85
+    ],
+    [
+     66,
+     84,
+     86,
+     15,
+     32
+    ],
+    [
+     81,
+     51,
+     83,
+     72
+    ],
+    [
+     14,
+     28,
+     42,
+     63
+    ],
+    [
+     100,
+     52,
+     91,
+     73
+    ],
+    [
+     82,
+     60,
+     59
+    ],
+    [
+     25,
+     10,
+     88,
+     21
+    ],
+    [
+     77,
+     67,
+     40
+    ],
+    [
+     44,
+     4,
+     18,
+     33
+    ],
+    [
+     27,
+     97,
+     19
+    ],
+    [
+     22,
+     41,
+     20
+    ],
+    [
+     93,
+     53
+    ],
+    [
+     3,
+     94,
+     56
+    ],
+    [
+     95,
+     31,
+     24,
+     46
+    ],
+    [
+     30,
+     11,
+     79
+    ],
+    [
+     61,
+     23,
+     50
+    ],
+    [
+     75,
+     35,
+     5
+    ],
+    [
+     8,
+     17
+    ],
+    [
+     80,
+     58
+    ],
+    [
+     12
+    ]
+   ]
+  },
+  {
+   "instance_id": "X-n101-k25",
+   "solver_id": "nocap_qubo_s8_sw1000",
+   "group": "sensitivity",
+   "seed": 1,
+   "status": "ok",
+   "time_s": 1.3292,
+   "feasible": true,
+   "violations": [],
+   "cost": 34999,
+   "n_routes": 27,
+   "gap_vs_bks_pct": 26.84933492805625,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 8,
+     "sequencer": "qubo_sa",
+     "sampler": "neal",
+     "num_reads": 200,
+     "num_sweeps": 1000,
+     "seed": 1,
+     "capacity_in_qubo": false
+    },
+    "n_clusters": 27,
+    "cluster_sizes": [
+     1,
+     2,
+     2,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     5,
+     5,
+     6,
+     7,
+     8
+    ],
+    "pipeline_violations": [],
+    "max_cluster_variables": 72,
+    "clusters_without_feasible_read": 0,
+    "feasible_read_fraction_mean": 0.9805555555555556
+   }
+  },
+  {
+   "instance_id": "X-n101-k25",
+   "solver_id": "nocap_qubo_s8_sw1000",
+   "group": "sensitivity",
+   "seed": 2,
+   "status": "ok",
+   "time_s": 1.3981,
+   "feasible": true,
+   "violations": [],
+   "cost": 35521,
+   "n_routes": 27,
+   "gap_vs_bks_pct": 28.74125620673408,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 8,
+     "sequencer": "qubo_sa",
+     "sampler": "neal",
+     "num_reads": 200,
+     "num_sweeps": 1000,
+     "seed": 2,
+     "capacity_in_qubo": false
+    },
+    "n_clusters": 27,
+    "cluster_sizes": [
+     1,
+     2,
+     2,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     5,
+     5,
+     6,
+     7,
+     8
+    ],
+    "pipeline_violations": [],
+    "max_cluster_variables": 72,
+    "clusters_without_feasible_read": 0,
+    "feasible_read_fraction_mean": 0.9811111111111109
+   }
+  },
+  {
+   "instance_id": "X-n101-k25",
+   "solver_id": "nocap_qubo_s8_sw1000",
+   "group": "sensitivity",
+   "seed": 3,
+   "status": "ok",
+   "time_s": 1.3958,
+   "feasible": true,
+   "violations": [],
+   "cost": 36023,
+   "n_routes": 27,
+   "gap_vs_bks_pct": 30.56069008009858,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 8,
+     "sequencer": "qubo_sa",
+     "sampler": "neal",
+     "num_reads": 200,
+     "num_sweeps": 1000,
+     "seed": 3,
+     "capacity_in_qubo": false
+    },
+    "n_clusters": 27,
+    "cluster_sizes": [
+     1,
+     2,
+     2,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     5,
+     5,
+     6,
+     7,
+     8
+    ],
+    "pipeline_violations": [],
+    "max_cluster_variables": 72,
+    "clusters_without_feasible_read": 0,
+    "feasible_read_fraction_mean": 0.9829629629629629
+   }
+  },
+  {
+   "instance_id": "X-n101-k25",
+   "solver_id": "nocap_qubo_s8_sw1000",
+   "group": "sensitivity",
+   "seed": 4,
+   "status": "ok",
+   "time_s": 1.4016,
+   "feasible": true,
+   "violations": [],
+   "cost": 35430,
+   "n_routes": 27,
+   "gap_vs_bks_pct": 28.411438512558444,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 8,
+     "sequencer": "qubo_sa",
+     "sampler": "neal",
+     "num_reads": 200,
+     "num_sweeps": 1000,
+     "seed": 4,
+     "capacity_in_qubo": false
+    },
+    "n_clusters": 27,
+    "cluster_sizes": [
+     1,
+     2,
+     2,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     5,
+     5,
+     6,
+     7,
+     8
+    ],
+    "pipeline_violations": [],
+    "max_cluster_variables": 72,
+    "clusters_without_feasible_read": 0,
+    "feasible_read_fraction_mean": 0.9822222222222222
+   }
+  },
+  {
+   "instance_id": "X-n101-k25",
+   "solver_id": "nocap_qubo_s8_sw1000",
+   "group": "sensitivity",
+   "seed": 5,
+   "status": "ok",
+   "time_s": 1.3708,
+   "feasible": true,
+   "violations": [],
+   "cost": 34544,
+   "n_routes": 27,
+   "gap_vs_bks_pct": 25.200246457178064,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 8,
+     "sequencer": "qubo_sa",
+     "sampler": "neal",
+     "num_reads": 200,
+     "num_sweeps": 1000,
+     "seed": 5,
+     "capacity_in_qubo": false
+    },
+    "n_clusters": 27,
+    "cluster_sizes": [
+     1,
+     2,
+     2,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     5,
+     5,
+     6,
+     7,
+     8
+    ],
+    "pipeline_violations": [],
+    "max_cluster_variables": 72,
+    "clusters_without_feasible_read": 0,
+    "feasible_read_fraction_mean": 0.9824074074074075
+   },
+   "routes": [
+    [
+     49,
+     2,
+     65,
+     7,
+     45,
+     6,
+     43,
+     29
+    ],
+    [
+     78,
+     36,
+     37
+    ],
+    [
+     68,
+     1,
+     70,
+     64,
+     57,
+     87,
+     76
+    ],
+    [
+     34,
+     69,
+     16,
+     55
+    ],
+    [
+     54,
+     92,
+     9,
+     73
+    ],
+    [
+     90,
+     74,
+     13,
+     39
+    ],
+    [
+     71,
+     89,
+     98,
+     62,
+     99
+    ],
+    [
+     26,
+     48,
+     38,
+     85,
+     96,
+     47
+    ],
+    [
+     86,
+     84,
+     66,
+     15,
+     32
+    ],
+    [
+     72,
+     83,
+     51,
+     81
+    ],
+    [
+     63,
+     42,
+     28,
+     14
+    ],
+    [
+     100,
+     52,
+     91
+    ],
+    [
+     59,
+     60,
+     82
+    ],
+    [
+     25,
+     10,
+     88,
+     21
+    ],
+    [
+     77,
+     67,
+     40
+    ],
+    [
+     44,
+     4,
+     18,
+     33
+    ],
+    [
+     27,
+     97,
+     19
+    ],
+    [
+     20,
+     41,
+     22
+    ],
+    [
+     53,
+     93
+    ],
+    [
+     56,
+     94,
+     3
+    ],
+    [
+     95,
+     31,
+     46,
+     24
+    ],
+    [
+     30,
+     11,
+     79
+    ],
+    [
+     61,
+     23,
+     50
+    ],
+    [
+     75,
+     35,
+     5
+    ],
+    [
+     8,
+     17
+    ],
+    [
+     58,
+     80
+    ],
+    [
+     12
+    ]
+   ]
+  },
+  {
+   "instance_id": "X-n101-k25",
+   "solver_id": "nocap_exact_s8",
+   "group": "sensitivity",
+   "seed": 1,
+   "status": "ok",
+   "time_s": 0.0333,
+   "feasible": true,
+   "violations": [],
+   "cost": 31610,
+   "n_routes": 27,
+   "gap_vs_bks_pct": 14.566344097713023,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 8,
+     "sequencer": "exact",
+     "sampler": null,
+     "num_reads": null,
+     "num_sweeps": null,
+     "seed": 1,
+     "capacity_in_qubo": null
+    },
+    "n_clusters": 27,
+    "cluster_sizes": [
+     1,
+     2,
+     2,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     5,
+     5,
+     6,
+     7,
+     8
+    ],
+    "pipeline_violations": []
+   },
+   "routes": [
+    [
+     6,
+     29,
+     43,
+     45,
+     2,
+     49,
+     7,
+     65
+    ],
+    [
+     37,
+     36,
+     78
+    ],
+    [
+     1,
+     70,
+     68,
+     76,
+     57,
+     87,
+     64
+    ],
+    [
+     55,
+     16,
+     69,
+     34
+    ],
+    [
+     92,
+     9,
+     54,
+     73
+    ],
+    [
+     90,
+     74,
+     13,
+     39
+    ],
+    [
+     89,
+     98,
+     99,
+     62,
+     71
+    ],
+    [
+     96,
+     48,
+     26,
+     47,
+     38,
+     85
+    ],
+    [
+     66,
+     84,
+     86,
+     15,
+     32
+    ],
+    [
+     81,
+     51,
+     83,
+     72
+    ],
+    [
+     14,
+     28,
+     42,
+     63
+    ],
+    [
+     91,
+     52,
+     100
+    ],
+    [
+     82,
+     60,
+     59
+    ],
+    [
+     25,
+     10,
+     88,
+     21
+    ],
+    [
+     77,
+     67,
+     40
+    ],
+    [
+     44,
+     4,
+     18,
+     33
+    ],
+    [
+     27,
+     97,
+     19
+    ],
+    [
+     22,
+     41,
+     20
+    ],
+    [
+     93,
+     53
+    ],
+    [
+     3,
+     94,
+     56
+    ],
+    [
+     95,
+     31,
+     24,
+     46
+    ],
+    [
+     30,
+     11,
+     79
+    ],
+    [
+     61,
+     23,
+     50
+    ],
+    [
+     75,
+     35,
+     5
+    ],
+    [
+     8,
+     17
+    ],
+    [
+     80,
+     58
+    ],
+    [
+     12
+    ]
+   ]
+  }
+ ],
+ "aggregates": [
+  {
+   "instance_id": "A-n32-k5",
+   "solver_id": "nocap_qubo_s4_sw1000",
+   "group": "sensitivity",
+   "n_runs": 5,
+   "n_feasible": 5,
+   "feasible_rate": 1.0,
+   "n_timeouts": 0,
+   "n_errors": 0,
+   "best_cost": 1175,
+   "mean_cost": 1180.2,
+   "std_cost": 9.431860898041277,
+   "best_gap_pct": 49.87244897959184,
+   "mean_gap_pct": 50.53571428571429,
+   "mean_time_s": 0.41048
+  },
+  {
+   "instance_id": "A-n32-k5",
+   "solver_id": "nocap_exact_s4",
+   "group": "sensitivity",
+   "n_runs": 1,
+   "n_feasible": 1,
+   "feasible_rate": 1.0,
+   "n_timeouts": 0,
+   "n_errors": 0,
+   "best_cost": 1175,
+   "mean_cost": 1175.0,
+   "std_cost": 0.0,
+   "best_gap_pct": 49.87244897959184,
+   "mean_gap_pct": 49.87244897959184,
+   "mean_time_s": 0.0007
+  },
+  {
+   "instance_id": "A-n32-k5",
+   "solver_id": "nocap_qubo_s6_sw1000",
+   "group": "sensitivity",
+   "n_runs": 5,
+   "n_feasible": 5,
+   "feasible_rate": 1.0,
+   "n_timeouts": 0,
+   "n_errors": 0,
+   "best_cost": 1267,
+   "mean_cost": 1289.8,
+   "std_cost": 13.362634470792052,
+   "best_gap_pct": 61.607142857142854,
+   "mean_gap_pct": 64.51530612244898,
+   "mean_time_s": 0.5469
+  },
+  {
+   "instance_id": "A-n32-k5",
+   "solver_id": "nocap_exact_s6",
+   "group": "sensitivity",
+   "n_runs": 1,
+   "n_feasible": 1,
+   "feasible_rate": 1.0,
+   "n_timeouts": 0,
+   "n_errors": 0,
+   "best_cost": 985,
+   "mean_cost": 985.0,
+   "std_cost": 0.0,
+   "best_gap_pct": 25.637755102040817,
+   "mean_gap_pct": 25.637755102040817,
+   "mean_time_s": 0.0027
+  },
+  {
+   "instance_id": "A-n32-k5",
+   "solver_id": "nocap_qubo_s8_sw1000",
+   "group": "sensitivity",
+   "n_runs": 5,
+   "n_feasible": 5,
+   "feasible_rate": 1.0,
+   "n_timeouts": 0,
+   "n_errors": 0,
+   "best_cost": 1219,
+   "mean_cost": 1356.6,
+   "std_cost": 79.71599588539304,
+   "best_gap_pct": 55.484693877551024,
+   "mean_gap_pct": 73.03571428571429,
+   "mean_time_s": 0.66124
+  },
+  {
+   "instance_id": "A-n32-k5",
+   "solver_id": "nocap_exact_s8",
+   "group": "sensitivity",
+   "n_runs": 1,
+   "n_feasible": 1,
+   "feasible_rate": 1.0,
+   "n_timeouts": 0,
+   "n_errors": 0,
+   "best_cost": 878,
+   "mean_cost": 878.0,
+   "std_cost": 0.0,
+   "best_gap_pct": 11.989795918367347,
+   "mean_gap_pct": 11.989795918367347,
+   "mean_time_s": 0.054
+  },
+  {
+   "instance_id": "P-n16-k8",
+   "solver_id": "nocap_qubo_s4_sw1000",
+   "group": "sensitivity",
+   "n_runs": 5,
+   "n_feasible": 5,
+   "feasible_rate": 1.0,
+   "n_timeouts": 0,
+   "n_errors": 0,
+   "best_cost": 478,
+   "mean_cost": 478.0,
+   "std_cost": 0.0,
+   "best_gap_pct": 6.222222222222222,
+   "mean_gap_pct": 6.222222222222222,
+   "mean_time_s": 0.14306000000000002
+  },
+  {
+   "instance_id": "P-n16-k8",
+   "solver_id": "nocap_exact_s4",
+   "group": "sensitivity",
+   "n_runs": 1,
+   "n_feasible": 1,
+   "feasible_rate": 1.0,
+   "n_timeouts": 0,
+   "n_errors": 0,
+   "best_cost": 478,
+   "mean_cost": 478.0,
+   "std_cost": 0.0,
+   "best_gap_pct": 6.222222222222222,
+   "mean_gap_pct": 6.222222222222222,
+   "mean_time_s": 0.0004
+  },
+  {
+   "instance_id": "P-n16-k8",
+   "solver_id": "nocap_qubo_s6_sw1000",
+   "group": "sensitivity",
+   "n_runs": 5,
+   "n_feasible": 5,
+   "feasible_rate": 1.0,
+   "n_timeouts": 0,
+   "n_errors": 0,
+   "best_cost": 478,
+   "mean_cost": 478.0,
+   "std_cost": 0.0,
+   "best_gap_pct": 6.222222222222222,
+   "mean_gap_pct": 6.222222222222222,
+   "mean_time_s": 0.14546
+  },
+  {
+   "instance_id": "P-n16-k8",
+   "solver_id": "nocap_exact_s6",
+   "group": "sensitivity",
+   "n_runs": 1,
+   "n_feasible": 1,
+   "feasible_rate": 1.0,
+   "n_timeouts": 0,
+   "n_errors": 0,
+   "best_cost": 478,
+   "mean_cost": 478.0,
+   "std_cost": 0.0,
+   "best_gap_pct": 6.222222222222222,
+   "mean_gap_pct": 6.222222222222222,
+   "mean_time_s": 0.0003
+  },
+  {
+   "instance_id": "P-n16-k8",
+   "solver_id": "nocap_qubo_s8_sw1000",
+   "group": "sensitivity",
+   "n_runs": 5,
+   "n_feasible": 5,
+   "feasible_rate": 1.0,
+   "n_timeouts": 0,
+   "n_errors": 0,
+   "best_cost": 478,
+   "mean_cost": 478.0,
+   "std_cost": 0.0,
+   "best_gap_pct": 6.222222222222222,
+   "mean_gap_pct": 6.222222222222222,
+   "mean_time_s": 0.14232
+  },
+  {
+   "instance_id": "P-n16-k8",
+   "solver_id": "nocap_exact_s8",
+   "group": "sensitivity",
+   "n_runs": 1,
+   "n_feasible": 1,
+   "feasible_rate": 1.0,
+   "n_timeouts": 0,
+   "n_errors": 0,
+   "best_cost": 478,
+   "mean_cost": 478.0,
+   "std_cost": 0.0,
+   "best_gap_pct": 6.222222222222222,
+   "mean_gap_pct": 6.222222222222222,
+   "mean_time_s": 0.0003
+  },
+  {
+   "instance_id": "X-n101-k25",
+   "solver_id": "nocap_qubo_s4_sw1000",
+   "group": "sensitivity",
+   "n_runs": 5,
+   "n_feasible": 5,
+   "feasible_rate": 1.0,
+   "n_timeouts": 0,
+   "n_errors": 0,
+   "best_cost": 31908,
+   "mean_cost": 31955.2,
+   "std_cost": 29.566196914720027,
+   "best_gap_pct": 15.646406436881591,
+   "mean_gap_pct": 15.81747671342104,
+   "mean_time_s": 1.2202199999999999
+  },
+  {
+   "instance_id": "X-n101-k25",
+   "solver_id": "nocap_exact_s4",
+   "group": "sensitivity",
+   "n_runs": 1,
+   "n_feasible": 1,
+   "feasible_rate": 1.0,
+   "n_timeouts": 0,
+   "n_errors": 0,
+   "best_cost": 31902,
+   "mean_cost": 31902.0,
+   "std_cost": 0.0,
+   "best_gap_pct": 15.624660215287594,
+   "mean_gap_pct": 15.624660215287594,
+   "mean_time_s": 0.0029
+  },
+  {
+   "instance_id": "X-n101-k25",
+   "solver_id": "nocap_qubo_s6_sw1000",
+   "group": "sensitivity",
+   "n_runs": 5,
+   "n_feasible": 5,
+   "feasible_rate": 1.0,
+   "n_timeouts": 0,
+   "n_errors": 0,
+   "best_cost": 34260,
+   "mean_cost": 34758.2,
+   "std_cost": 396.76511943466,
+   "best_gap_pct": 24.170925301728825,
+   "mean_gap_pct": 25.976586568083796,
+   "mean_time_s": 1.32784
+  },
+  {
+   "instance_id": "X-n101-k25",
+   "solver_id": "nocap_exact_s6",
+   "group": "sensitivity",
+   "n_runs": 1,
+   "n_feasible": 1,
+   "feasible_rate": 1.0,
+   "n_timeouts": 0,
+   "n_errors": 0,
+   "best_cost": 32191,
+   "mean_cost": 32191.0,
+   "std_cost": 0.0,
+   "best_gap_pct": 16.672103222065168,
+   "mean_gap_pct": 16.672103222065168,
+   "mean_time_s": 0.0037
+  },
+  {
+   "instance_id": "X-n101-k25",
+   "solver_id": "nocap_qubo_s8_sw1000",
+   "group": "sensitivity",
+   "n_runs": 5,
+   "n_feasible": 5,
+   "feasible_rate": 1.0,
+   "n_timeouts": 0,
+   "n_errors": 0,
+   "best_cost": 34544,
+   "mean_cost": 35303.4,
+   "std_cost": 500.1098279378241,
+   "best_gap_pct": 25.200246457178064,
+   "mean_gap_pct": 27.952593236925082,
+   "mean_time_s": 1.3791
+  },
+  {
+   "instance_id": "X-n101-k25",
+   "solver_id": "nocap_exact_s8",
+   "group": "sensitivity",
+   "n_runs": 1,
+   "n_feasible": 1,
+   "feasible_rate": 1.0,
+   "n_timeouts": 0,
+   "n_errors": 0,
+   "best_cost": 31610,
+   "mean_cost": 31610.0,
+   "std_cost": 0.0,
+   "best_gap_pct": 14.566344097713023,
+   "mean_gap_pct": 14.566344097713023,
+   "mean_time_s": 0.0333
+  }
+ ],
+ "limitations": [
+  "Resultado de UMA execucao em runner compartilhado do GitHub Actions; tempos variam com a carga da maquina.",
+  "BKS e a melhor solucao PUBLICADA; nao e otimo comprovado. Otimo so e declarado quando o CP-SAT retorna status optimal na propria execucao.",
+  "Instancias CVRPLIB obtidas de espelho MIT (PyVRP/VRPLIB) com SHA-256 fixado; a BKS vem do .sol do mesmo espelho.",
+  "Frota ilimitada (convencao CVRPLIB). Solvers que exigem numero de veiculos usam um teto tecnico (fleet_cap), nao pontuado pelo verificador.",
+  "QUBO decomposto usa simulated annealing CLASSICO (dwave-neal); nenhum solver quantico, hibrido ou QPU foi executado e nada aqui indica vantagem quantica.",
+  "Trilha B (LoggiBUD/OSRM) nao faz parte deste documento; as trilhas nao se misturam."
+ ]
+}
