@@ -22,3 +22,14 @@ S04 precede S03 para provar a correção do núcleo em instâncias pequenas e ma
 | 9 | S10 | Integração e validação TRL 4 | HOLD |
 
 Cada diretório contém `requirements.md`, `design.md` e `tasks.md`.
+## Compatibilidade Python e ciclo de vida
+
+Por decisão do proprietário em 17/12/2026, a versão mínima requerida passa a ser **Python 3.11**. Python 3.8, 3.9 e 3.10 chegaram ao fim de suporte; o Dockerfile já usa `python:3.11-slim`. A CI mantém `ubuntu-latest`, com `fail-fast: false`, e passa a executar Python 3.11 e 3.15. Compatibilidade comprovada é declarada somente para versões cujos jobs da CI tenham passado no PR correspondente; o resultado desta alteração será registrado no PR S01.
+
+A versão mínima deve ser revista antes do fim do suporte oficial do Python 3.11, previsto para outubro de 2027. Esta regra não cria automação adicional.
+
+### Pendências registradas
+
+- **S02:** rotular a proveniência em `iot_layer/iot_bridge.py` e `config/settings.py`.
+- **S04:** corrigir a formulação matemática QUBO e a atualização de estado do simulated annealing.
+- **S05:** definir contrato canônico de resultados, unificar os dois JSONs e integrar corretamente a reexecução do dashboard.

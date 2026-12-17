@@ -17,7 +17,7 @@ A licença do repositório (`CC BY-NC-SA 4.0`) não prova nem substitui licença
 
 ## Estado após o S01
 
-O S01 executou somente saneamento documental e de literais de apresentação. O conteúdo de `data/porto_taxi_sample.csv`, `benchmark_results.json` e `dashboard/data/benchmark_results.json` não foi alterado; portanto, os SHA-256 históricos acima permanecem aplicáveis e não existe novo resultado experimental.
+O S01 executou saneamento documental, de literais de apresentação e, por decisão posterior do proprietário em 17/12/2026, atualizou a matriz da CI e a versão mínima requerida para Python 3.11. O conteúdo de `data/porto_taxi_sample.csv`, `benchmark_results.json` e `dashboard/data/benchmark_results.json` não foi alterado; portanto, os SHA-256 históricos acima permanecem aplicáveis e não existe novo resultado experimental.
 
 O produtor do JSON da raiz é `benchmark.py`, que grava o envelope `version`, `timestamp`, `dataset`, `deliveries` e `results`. Não há consumidor de código para esse arquivo. O dashboard consome outro arquivo, `dashboard/data/benchmark_results.json`, cujo envelope exige `benchmark_version`, `locations` e `solvers`; ele é um artefato legado de apresentação e também tem fallback embutido. Os esquemas são incompatíveis, e executar `benchmark.py` não atualiza o consumidor do dashboard.
 

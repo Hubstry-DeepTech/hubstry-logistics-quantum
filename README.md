@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://github.com/Hubstry-DeepTech/hubstry-logistics-quantum/actions/workflows/ci.yml"><img src="https://github.com/Hubstry-DeepTech/hubstry-logistics-quantum/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <img src="https://img.shields.io/badge/Python-3.8+-blue?logo=python&logoColor=white" alt="Python 3.8+">
+  <img src="https://img.shields.io/badge/Python-3.11+-blue?logo=python&logoColor=white" alt="Python 3.11+">
   <img src="https://img.shields.io/badge/D_Wave-Ocean_SDK-7F2DB0?logo=dwave&logoColor=white" alt="D-Wave Ocean SDK">
   <img src="https://img.shields.io/badge/License-CC_BY--NC--SA_4.0-lightgrey" alt="CC BY-NC-SA 4.0">
   <img src="https://img.shields.io/badge/PQC-simula%C3%A7%C3%A3o%20did%C3%A1tica-lightgrey" alt="PQC — simulação didática">
@@ -47,6 +47,12 @@ python run_mvp.py --dwave
 ```
 
 A execução local não valida a formulação matemática, não mede emissões e não comprova desempenho relativo.
+
+## Suporte Python
+
+- **Versão mínima requerida:** Python 3.11.
+- **CI configurada para testar:** Python 3.11 e 3.15 em `ubuntu-latest`. Compatibilidade comprovada será declarada somente para jobs que passarem no CI deste PR.
+- **Dockerfile:** `python:3.11-slim`.
 
 ## Documentação de auditoria
 
