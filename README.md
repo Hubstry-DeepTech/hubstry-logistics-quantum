@@ -51,7 +51,7 @@ A execução local não valida a formulação matemática, não mede emissões e
 ## Suporte Python
 
 - **Versão mínima requerida:** Python 3.11.
-- **CI configurada para testar:** Python 3.11 e 3.15 em `ubuntu-latest`. Compatibilidade comprovada será declarada somente para jobs que passarem no CI deste PR.
+- **Versões efetivamente testadas pela CI no PR #5:** Python 3.11 e 3.15, ambas aprovadas na execução `50060890526`. Compatibilidade futura só deve ser declarada após novos jobs aprovados.
 - **Dockerfile:** `python:3.11-slim`.
 
 ## Documentação de auditoria

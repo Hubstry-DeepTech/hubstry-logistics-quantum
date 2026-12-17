@@ -24,7 +24,7 @@ S04 precede S03 para provar a correção do núcleo em instâncias pequenas e ma
 Cada diretório contém `requirements.md`, `design.md` e `tasks.md`.
 ## Compatibilidade Python e ciclo de vida
 
-Por decisão do proprietário em 17/12/2026, a versão mínima requerida passa a ser **Python 3.11**. Python 3.8, 3.9 e 3.10 chegaram ao fim de suporte; o Dockerfile já usa `python:3.11-slim`. A CI mantém `ubuntu-latest`, com `fail-fast: false`, e passa a executar Python 3.11 e 3.15. Compatibilidade comprovada é declarada somente para versões cujos jobs da CI tenham passado no PR correspondente; o resultado desta alteração será registrado no PR S01.
+Por decisão do proprietário em 17/12/2026, a versão mínima requerida passa a ser **Python 3.11**. Python 3.8, 3.9 e 3.10 chegaram ao fim de suporte; o Dockerfile já usa `python:3.11-slim`. A CI mantém `ubuntu-latest`, com `fail-fast: false`, e executa Python 3.11 e 3.15. Os jobs de ambas as versões passaram na execução `50060890526` do PR S01; compatibilidade futura só deve ser declarada após novos jobs aprovados.
 
 A versão mínima deve ser revista antes do fim do suporte oficial do Python 3.11, previsto para outubro de 2027. Esta regra não cria automação adicional.
 
