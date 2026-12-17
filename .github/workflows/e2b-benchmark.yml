@@ -1,0 +1,67 @@
+name: E2-B Benchmark
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/e2b-benchmark.yml'
+      - 'benchmark.py'
+      - 'benchmarks/**'
+      - 'hlq_bench/**'
+      - 'core_layer/**'
+      - 'data_layer/**'
+      - 'requirements-benchmark.txt'
+  workflow_dispatch:
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install benchmark dependencies
+        run: python -m pip install --upgrade pip pytest -r requirements-benchmark.txt
+
+      - name: Run pre-registered protocol (official data verified by SHA-256)
+        env:
+          HLQ_GIT_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: >
+          python benchmark.py --protocol benchmarks/protocol_e2b.json
+          --out artifacts/results_full.json --best-out artifacts/benchmark_results.json
+
+      - name: Run exploratory sensitivity protocol (post-hoc, labeled)
+        env:
+          HLQ_GIT_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: >
+          python benchmark.py --protocol benchmarks/protocol_e2b_sensitivity.json
+          --out artifacts/sensitivity_full.json --best-out artifacts/sensitivity_results.json
+
+      - name: Run exploratory no-capacity-term protocol (post-hoc, labeled)
+        env:
+          HLQ_GIT_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: >
+          python benchmark.py --protocol benchmarks/protocol_e2b_nocap.json
+          --out artifacts/nocap_full.json --best-out artifacts/nocap_results.json
+
+      - name: Summarize
+        if: always()
+        run: |
+          for f in artifacts/results_full.json artifacts/sensitivity_full.json artifacts/nocap_full.json; do
+            if [ -f "$f" ]; then python tools/e2b_summary.py "$f" | tee -a "$GITHUB_STEP_SUMMARY"; fi
+          done
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2b-benchmark-results
+          path: artifacts/
+          if-no-files-found: warn
+          retention-days: 30

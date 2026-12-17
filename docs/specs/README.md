@@ -11,11 +11,11 @@ S04 precede S03 para provar a correção do núcleo em instâncias pequenas e ma
 | Ordem | Sprint | Escopo | Estado |
 |---:|---|---|---|
 | 1 | S01 | Integridade documental e saneamento | Concluído (merge #5) |
-| 2 | S02 | Dados e proveniência | Entregue na Etapa 1 (PR A) |
-| 3 | S04 | Validação matemática QUBO | Em revisão (Etapa 1, PR B) |
+| 2 | S02 | Dados e proveniência | Concluído (Etapa 1 #6; dados oficiais E2-A #8) |
+| 3 | S04 | Validação matemática QUBO | Concluído na Etapa 1 (merge #7) |
 | 4 | S03 | Matriz viária OSRM | HOLD |
-| 5 | S05 | Benchmark multissolver | HOLD |
-| 6 | S06 | Decomposição e escalabilidade | HOLD |
+| 5 | S05 | Benchmark multissolver | Em revisão (Etapa 2, PR E2-B; Trilha A) |
+| 6 | S06 | Decomposição e escalabilidade | Em revisão (Etapa 2, PR E2-B; ablação mínima) |
 | 7 | S07 | Modelagem ambiental | HOLD |
 | 8 | S08 | Computação quântica real | HOLD, condicionada |
 | 8 | S09 | Criptografia pós-quântica | HOLD, condicionada |
@@ -30,6 +30,7 @@ A versão mínima deve ser revista antes do fim do suporte oficial do Python 3.1
 
 ### Pendências registradas
 
-- **S02:** rotular a proveniência em `iot_layer/iot_bridge.py` e `config/settings.py`.
-- **S04:** corrigir a formulação matemática QUBO e a atualização de estado do simulated annealing.
-- **S05:** definir contrato canônico de resultados, unificar os dois JSONs e integrar corretamente a reexecução do dashboard.
+- ~~S02: rótulos de proveniência~~ feito na Etapa 1.
+- ~~S04: formulação QUBO e atualização de estado do SA~~ feito na Etapa 1.
+- ~~S05: contrato canônico, unificação dos JSONs, dashboard~~ feito no E2-B (`hlq_bench/`, `docs/legacy/`).
+- Pendente (E2-C): matriz viária OSRM, emissões estimadas parametrizadas (o relatório do MVP ainda imprime o KPI legado de “redução” sobre linha de base sintética) e Trilha B.

@@ -39,3 +39,4 @@ mvp_results.json
 
 # Cache de dados publicos baixados (nunca versionar) / downloaded data cache
 data/cache/
+legacy/benchmark_results.legacy-run.json

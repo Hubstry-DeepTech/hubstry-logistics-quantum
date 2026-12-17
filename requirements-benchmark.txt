@@ -1,10 +1,13 @@
-# Hubstry Quantum Logistics — Benchmark dependencies (optional)
-# Install with: python -m pip install -r requirements-benchmark.txt
+# Hubstry Quantum Logistics — dependencias do benchmark (E2-B)
+# Instalar: python -m pip install -r requirements-benchmark.txt
+# Rodado no GitHub Actions (workflow "E2-B Benchmark"); versoes efetivas ficam
+# registradas no JSON de resultados (secao run.versions).
 #
-# Required for: python benchmark.py
-# Not required for: python run_mvp.py --builtin
+# Nao necessario para `python run_mvp.py` (caminho stdlib).
 
+vrplib>=2.0
+numpy>=1.21
 ortools>=9.0
+pyvrp>=0.9
+dimod>=0.12
 dwave-neal>=0.6.0
-dimod>=0.12.0
-numpy>=1.21.0
