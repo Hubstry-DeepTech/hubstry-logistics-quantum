@@ -134,3 +134,12 @@ def test_contrato_nao_mistura_trilhas_nem_aceita_bks_na_trilha_b():
            "aggregates": [], "limitations": []}
     errs = " ".join(contract.validate(doc))
     assert "nao se misturam" in errs and "Trilha B nao tem BKS" in errs
+
+
+def test_resultados_versionados_de_ambas_as_trilhas_validam_no_contrato():
+    from hlq_bench import dashboard_view as dv
+    names = {p.name for p in dv.available_results()}
+    assert {"benchmark_results.json", "trackb_results.json"} <= names
+    doc, errs = dv.load_results(dv.RESULTS_DIR / "trackb_results.json")
+    assert errs == [] and dv.track_of(doc) == "B"
+    assert dv.emission_rows(doc, doc["instances"][0]["instance_id"])

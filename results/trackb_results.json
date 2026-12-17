@@ -1,0 +1,1298 @@
+{
+ "schema": "hlq.benchmark-results/1",
+ "run": {
+  "run_id": "50121528631",
+  "created_at": "2026-12-17T18:21:08.433177+00:00",
+  "command": "python benchmark.py --protocol benchmarks/protocol_e2c_trackb.json --out artifacts/trackb_full.json",
+  "git_commit": "c0d9a7688281db86cb0e4ab51dd57f53bfb00516",
+  "protocol_id": "e2c-trackB-v1",
+  "protocol_sha256": "a31c2fab44297a929296377e6312917e1c197b3f0beff709c09e8d961403522a",
+  "total_seconds": 92.97,
+  "environment": {
+   "python": "3.11.18",
+   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+   "machine": "x86_64",
+   "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+   "cpu_count": 4,
+   "mem_total_gb": 15.61,
+   "runner": "GitHub Actions 1000000407",
+   "github_run_id": "50121528631"
+  },
+  "versions": {
+   "numpy": "2.4.6",
+   "vrplib": "2.2.0",
+   "ortools": "9.15.6755",
+   "pyvrp": "0.14.1",
+   "dimod": "0.12.24",
+   "dwave-neal": "0.6.0"
+  }
+ },
+ "protocol": {
+  "protocol_id": "e2c-trackB-v1",
+  "track": "B",
+  "description": "Trilha B (matriz viaria OSRM, sem BKS) sobre instancia DERIVADA do OpenStreetMap com demandas SINTETICAS; NAO e LoggiBUD (dados inacessiveis). Referencia: melhor solucao experimental entre os solvers deste protocolo. Pre-registrado; a configuracao do QUBO (modo sem termo de capacidade, clusters de 4) vem das evidencias do E2-B e NAO foi ajustada aqui.",
+  "feasibility": "verificador independente (core_layer/verifier.py); CVRP; frota ilimitada",
+  "metrics": [
+   "feasible (verificador)",
+   "cost (metros, OSRM)",
+   "gap_vs_reference_pct (so viavel)",
+   "time_s",
+   "emissoes ESTIMADAS (nao medidas)"
+  ],
+  "prepared_instance": "data/cache/trackb/osrm_rio_prepared.json",
+  "emissions_profile": "van_diesel",
+  "generator": {
+   "name": "osm-rj-centro-zona-sul-n40",
+   "region_label": "rj",
+   "seed": 20261217,
+   "n_deliveries": 40,
+   "size_min": 1,
+   "size_max": 10,
+   "capacity": 28,
+   "capacity_note": "capacidade escolhida (sem olhar resultados) para ~5 entregas por rota, como nas instancias CVRPLIB usadas no E2-B",
+   "sample_bbox": [
+    -43.26,
+    -22.98,
+    -43.15,
+    -22.89
+   ],
+   "extract_bbox": [
+    -43.3,
+    -23.02,
+    -43.1,
+    -22.85
+   ],
+   "depot_hint": [
+    -43.1743,
+    -22.9028
+   ],
+   "osrm_image": "osrm/osrm-backend:v5.25.0",
+   "osrm_algorithm": "mld"
+  },
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "solvers": [
+   {
+    "id": "greedy_nn",
+    "group": "baseline",
+    "kind": "greedy_nn",
+    "seeds": "single"
+   },
+   {
+    "id": "ortools_gls_10s",
+    "group": "baseline",
+    "kind": "ortools",
+    "time_limit_s": 10,
+    "seeds": "single"
+   },
+   {
+    "id": "pyvrp_hgs_10s",
+    "group": "baseline",
+    "kind": "pyvrp",
+    "time_limit_s": 10,
+    "seeds": "all"
+   },
+   {
+    "id": "cpsat_30s",
+    "group": "exact",
+    "kind": "cpsat",
+    "time_limit_s": 30,
+    "seeds": "single"
+   },
+   {
+    "id": "qubo_exp_nocap_s4",
+    "group": "qubo_experimental",
+    "kind": "decomposed",
+    "cluster_method": "seeded_growth",
+    "max_cluster_size": 4,
+    "sequencer": "qubo_sa",
+    "sampler": "neal",
+    "num_reads": 200,
+    "num_sweeps": 1000,
+    "capacity_in_qubo": false,
+    "seeds": "all"
+   },
+   {
+    "id": "exact_seq_s4",
+    "group": "qubo_experimental",
+    "kind": "decomposed",
+    "cluster_method": "seeded_growth",
+    "max_cluster_size": 4,
+    "sequencer": "exact",
+    "seeds": "single"
+   }
+  ]
+ },
+ "instances": [
+  {
+   "instance_id": "osm-rj-centro-zona-sul-n40",
+   "track": "B",
+   "n_customers": 40,
+   "capacity": 28,
+   "matrix_origin": "osrm",
+   "rounding": "nint (metros inteiros)",
+   "source": {
+    "url": "https://download.geofabrik.de/south-america/brazil/sudeste/sudeste-261216.osm.pbf",
+    "sha256": "64ef8e087cf26e3ff459867ee5e84fd661ac51eb4ad3189ef5b1f381030037cc",
+    "license": "ODbL 1.0 (c) OpenStreetMap contributors",
+    "nature": "derivada",
+    "version": "sudeste-261216.osm.pbf"
+   },
+   "best_known": null,
+   "reference": {
+    "kind": "best_experimental",
+    "cost": 227108,
+    "solver_id": "pyvrp_hgs_10s",
+    "seed": 1,
+    "note": "melhor custo viavel entre todos os solvers/sementes deste protocolo; nao e otimo"
+   },
+   "prepared_content_sha256": "0012bbb2af28be674e082621b38078e222691baee721ccf352448de94f7b1bb0",
+   "synthetic_demands": true,
+   "not_loggibud": "dados do LoggiBUD nao estavam acessiveis; esta instancia NAO e LoggiBUD"
+  }
+ ],
+ "runs": [
+  {
+   "instance_id": "osm-rj-centro-zona-sul-n40",
+   "solver_id": "greedy_nn",
+   "group": "baseline",
+   "seed": 1,
+   "status": "ok",
+   "time_s": 0.0002,
+   "feasible": true,
+   "violations": [],
+   "cost": 323890,
+   "n_routes": 9,
+   "gap_vs_bks_pct": null,
+   "meta": {
+    "pipeline_violations": [],
+    "emissions_estimate": {
+     "kind": "ESTIMADO (nao medido)",
+     "profile": "van_diesel",
+     "distance_km": 323.89,
+     "fuel_l_estimated": {
+      "low": 29.1501,
+      "central": 38.8668,
+      "high": 48.583499999999994
+     },
+     "co2_fossil_kg_estimated": {
+      "low": 78.0200094492,
+      "central": 104.0266792656,
+      "high": 130.033349082
+     }
+    }
+   },
+   "gap_vs_reference_pct": 42.614967328319565,
+   "routes": [
+    [
+     34,
+     16,
+     10,
+     20,
+     14
+    ],
+    [
+     32,
+     4,
+     9,
+     37
+    ],
+    [
+     19,
+     38,
+     36,
+     40,
+     12,
+     7
+    ],
+    [
+     31,
+     1,
+     21,
+     33
+    ],
+    [
+     24,
+     3,
+     22,
+     26,
+     30
+    ],
+    [
+     39,
+     6,
+     8,
+     23,
+     35
+    ],
+    [
+     27,
+     11,
+     15,
+     2,
+     25
+    ],
+    [
+     17,
+     18,
+     5
+    ],
+    [
+     29,
+     28,
+     13
+    ]
+   ]
+  },
+  {
+   "instance_id": "osm-rj-centro-zona-sul-n40",
+   "solver_id": "ortools_gls_10s",
+   "group": "baseline",
+   "seed": 1,
+   "status": "ok",
+   "time_s": 10.0045,
+   "feasible": true,
+   "violations": [],
+   "cost": 231101,
+   "n_routes": 9,
+   "gap_vs_bks_pct": null,
+   "meta": {
+    "vehicles": 17,
+    "objective": 231101,
+    "seed_note": "GLS e deterministico; seed nao usada",
+    "pipeline_violations": [],
+    "emissions_estimate": {
+     "kind": "ESTIMADO (nao medido)",
+     "profile": "van_diesel",
+     "distance_km": 231.101,
+     "fuel_l_estimated": {
+      "low": 20.79909,
+      "central": 27.73212,
+      "high": 34.66515
+     },
+     "co2_fossil_kg_estimated": {
+      "low": 55.66859799228,
+      "central": 74.22479732304,
+      "high": 92.78099665379999
+     }
+    }
+   },
+   "gap_vs_reference_pct": 1.7581943392570936,
+   "routes": [
+    [
+     19,
+     29,
+     7,
+     38
+    ],
+    [
+     27,
+     15,
+     11,
+     26,
+     22
+    ],
+    [
+     25,
+     5,
+     13,
+     28,
+     37
+    ],
+    [
+     39,
+     23,
+     8,
+     6
+    ],
+    [
+     34,
+     14,
+     3,
+     24
+    ],
+    [
+     16,
+     20,
+     31,
+     1
+    ],
+    [
+     30,
+     2,
+     35,
+     40,
+     12,
+     36,
+     17
+    ],
+    [
+     10,
+     18,
+     33,
+     21
+    ],
+    [
+     32,
+     9,
+     4
+    ]
+   ]
+  },
+  {
+   "instance_id": "osm-rj-centro-zona-sul-n40",
+   "solver_id": "pyvrp_hgs_10s",
+   "group": "baseline",
+   "seed": 1,
+   "status": "ok",
+   "time_s": 10.0057,
+   "feasible": true,
+   "violations": [],
+   "cost": 227108,
+   "n_routes": 9,
+   "gap_vs_bks_pct": null,
+   "meta": {
+    "pyvrp_cost": 227108,
+    "pyvrp_feasible": true,
+    "pipeline_violations": [],
+    "emissions_estimate": {
+     "kind": "ESTIMADO (nao medido)",
+     "profile": "van_diesel",
+     "distance_km": 227.108,
+     "fuel_l_estimated": {
+      "low": 20.43972,
+      "central": 27.25296,
+      "high": 34.0662
+     },
+     "co2_fossil_kg_estimated": {
+      "low": 54.706747062240005,
+      "central": 72.94232941632,
+      "high": 91.17791177040002
+     }
+    }
+   },
+   "gap_vs_reference_pct": 0.0,
+   "routes": [
+    [
+     23,
+     8,
+     15,
+     11,
+     27
+    ],
+    [
+     19,
+     7,
+     40,
+     12,
+     17
+    ],
+    [
+     34,
+     26,
+     3
+    ],
+    [
+     36,
+     30,
+     2,
+     35,
+     29,
+     38
+    ],
+    [
+     16,
+     20,
+     31,
+     1
+    ],
+    [
+     10,
+     18,
+     33,
+     21
+    ],
+    [
+     25,
+     5,
+     13,
+     28,
+     37
+    ],
+    [
+     32,
+     9,
+     4
+    ],
+    [
+     39,
+     6,
+     22,
+     14,
+     24
+    ]
+   ]
+  },
+  {
+   "instance_id": "osm-rj-centro-zona-sul-n40",
+   "solver_id": "pyvrp_hgs_10s",
+   "group": "baseline",
+   "seed": 2,
+   "status": "ok",
+   "time_s": 10.0041,
+   "feasible": true,
+   "violations": [],
+   "cost": 227108,
+   "n_routes": 9,
+   "gap_vs_bks_pct": null,
+   "meta": {
+    "pyvrp_cost": 227108,
+    "pyvrp_feasible": true,
+    "pipeline_violations": [],
+    "emissions_estimate": {
+     "kind": "ESTIMADO (nao medido)",
+     "profile": "van_diesel",
+     "distance_km": 227.108,
+     "fuel_l_estimated": {
+      "low": 20.43972,
+      "central": 27.25296,
+      "high": 34.0662
+     },
+     "co2_fossil_kg_estimated": {
+      "low": 54.706747062240005,
+      "central": 72.94232941632,
+      "high": 91.17791177040002
+     }
+    }
+   },
+   "gap_vs_reference_pct": 0.0
+  },
+  {
+   "instance_id": "osm-rj-centro-zona-sul-n40",
+   "solver_id": "pyvrp_hgs_10s",
+   "group": "baseline",
+   "seed": 3,
+   "status": "ok",
+   "time_s": 10.0042,
+   "feasible": true,
+   "violations": [],
+   "cost": 227108,
+   "n_routes": 9,
+   "gap_vs_bks_pct": null,
+   "meta": {
+    "pyvrp_cost": 227108,
+    "pyvrp_feasible": true,
+    "pipeline_violations": [],
+    "emissions_estimate": {
+     "kind": "ESTIMADO (nao medido)",
+     "profile": "van_diesel",
+     "distance_km": 227.108,
+     "fuel_l_estimated": {
+      "low": 20.43972,
+      "central": 27.25296,
+      "high": 34.0662
+     },
+     "co2_fossil_kg_estimated": {
+      "low": 54.706747062240005,
+      "central": 72.94232941632,
+      "high": 91.17791177040002
+     }
+    }
+   },
+   "gap_vs_reference_pct": 0.0
+  },
+  {
+   "instance_id": "osm-rj-centro-zona-sul-n40",
+   "solver_id": "pyvrp_hgs_10s",
+   "group": "baseline",
+   "seed": 4,
+   "status": "ok",
+   "time_s": 10.004,
+   "feasible": true,
+   "violations": [],
+   "cost": 227108,
+   "n_routes": 9,
+   "gap_vs_bks_pct": null,
+   "meta": {
+    "pyvrp_cost": 227108,
+    "pyvrp_feasible": true,
+    "pipeline_violations": [],
+    "emissions_estimate": {
+     "kind": "ESTIMADO (nao medido)",
+     "profile": "van_diesel",
+     "distance_km": 227.108,
+     "fuel_l_estimated": {
+      "low": 20.43972,
+      "central": 27.25296,
+      "high": 34.0662
+     },
+     "co2_fossil_kg_estimated": {
+      "low": 54.706747062240005,
+      "central": 72.94232941632,
+      "high": 91.17791177040002
+     }
+    }
+   },
+   "gap_vs_reference_pct": 0.0
+  },
+  {
+   "instance_id": "osm-rj-centro-zona-sul-n40",
+   "solver_id": "pyvrp_hgs_10s",
+   "group": "baseline",
+   "seed": 5,
+   "status": "ok",
+   "time_s": 10.004,
+   "feasible": true,
+   "violations": [],
+   "cost": 227108,
+   "n_routes": 9,
+   "gap_vs_bks_pct": null,
+   "meta": {
+    "pyvrp_cost": 227108,
+    "pyvrp_feasible": true,
+    "pipeline_violations": [],
+    "emissions_estimate": {
+     "kind": "ESTIMADO (nao medido)",
+     "profile": "van_diesel",
+     "distance_km": 227.108,
+     "fuel_l_estimated": {
+      "low": 20.43972,
+      "central": 27.25296,
+      "high": 34.0662
+     },
+     "co2_fossil_kg_estimated": {
+      "low": 54.706747062240005,
+      "central": 72.94232941632,
+      "high": 91.17791177040002
+     }
+    }
+   },
+   "gap_vs_reference_pct": 0.0
+  },
+  {
+   "instance_id": "osm-rj-centro-zona-sul-n40",
+   "solver_id": "cpsat_30s",
+   "group": "exact",
+   "seed": 1,
+   "status": "timeout_feasible",
+   "time_s": 30.0183,
+   "feasible": true,
+   "violations": [],
+   "cost": 259244,
+   "n_routes": 10,
+   "gap_vs_bks_pct": null,
+   "meta": {
+    "cpsat_status": "FEASIBLE",
+    "vehicles_cap": 17,
+    "objective": 259244.0,
+    "best_bound": 104618.0,
+    "pipeline_violations": [],
+    "emissions_estimate": {
+     "kind": "ESTIMADO (nao medido)",
+     "profile": "van_diesel",
+     "distance_km": 259.244,
+     "fuel_l_estimated": {
+      "low": 23.331960000000002,
+      "central": 31.109280000000002,
+      "high": 38.8866
+     },
+     "co2_fossil_kg_estimated": {
+      "low": 62.44780428432001,
+      "central": 83.26373904576,
+      "high": 104.07967380720001
+     }
+    }
+   },
+   "gap_vs_reference_pct": 14.150095989573243,
+   "routes": [
+    [
+     1,
+     6,
+     39
+    ],
+    [
+     7,
+     40,
+     12,
+     36,
+     17
+    ],
+    [
+     9,
+     32
+    ],
+    [
+     13,
+     28,
+     25,
+     5
+    ],
+    [
+     14,
+     22,
+     26,
+     16,
+     10
+    ],
+    [
+     19,
+     30,
+     2,
+     35,
+     29,
+     24,
+     37
+    ],
+    [
+     21,
+     18,
+     23
+    ],
+    [
+     31,
+     20,
+     3
+    ],
+    [
+     33,
+     8,
+     15,
+     11,
+     27
+    ],
+    [
+     38,
+     4,
+     34
+    ]
+   ]
+  },
+  {
+   "instance_id": "osm-rj-centro-zona-sul-n40",
+   "solver_id": "qubo_exp_nocap_s4",
+   "group": "qubo_experimental",
+   "seed": 1,
+   "status": "ok",
+   "time_s": 0.5966,
+   "feasible": true,
+   "violations": [],
+   "cost": 271031,
+   "n_routes": 11,
+   "gap_vs_bks_pct": null,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 4,
+     "sequencer": "qubo_sa",
+     "sampler": "neal",
+     "num_reads": 200,
+     "num_sweeps": 1000,
+     "seed": 1,
+     "capacity_in_qubo": false
+    },
+    "n_clusters": 11,
+    "cluster_sizes": [
+     1,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ],
+    "pipeline_violations": [],
+    "max_cluster_variables": 20,
+    "clusters_without_feasible_read": 0,
+    "feasible_read_fraction_mean": 0.9604545454545454,
+    "emissions_estimate": {
+     "kind": "ESTIMADO (nao medido)",
+     "profile": "van_diesel",
+     "distance_km": 271.031,
+     "fuel_l_estimated": {
+      "low": 24.39279,
+      "central": 32.523720000000004,
+      "high": 40.654650000000004
+     },
+     "co2_fossil_kg_estimated": {
+      "low": 65.28710729268,
+      "central": 87.04947639024002,
+      "high": 108.81184548780001
+     }
+    }
+   },
+   "gap_vs_reference_pct": 19.34013773182803
+  },
+  {
+   "instance_id": "osm-rj-centro-zona-sul-n40",
+   "solver_id": "qubo_exp_nocap_s4",
+   "group": "qubo_experimental",
+   "seed": 2,
+   "status": "ok",
+   "time_s": 0.4903,
+   "feasible": true,
+   "violations": [],
+   "cost": 275496,
+   "n_routes": 11,
+   "gap_vs_bks_pct": null,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 4,
+     "sequencer": "qubo_sa",
+     "sampler": "neal",
+     "num_reads": 200,
+     "num_sweeps": 1000,
+     "seed": 2,
+     "capacity_in_qubo": false
+    },
+    "n_clusters": 11,
+    "cluster_sizes": [
+     1,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ],
+    "pipeline_violations": [],
+    "max_cluster_variables": 20,
+    "clusters_without_feasible_read": 0,
+    "feasible_read_fraction_mean": 0.9604545454545454,
+    "emissions_estimate": {
+     "kind": "ESTIMADO (nao medido)",
+     "profile": "van_diesel",
+     "distance_km": 275.496,
+     "fuel_l_estimated": {
+      "low": 24.79464,
+      "central": 33.05952,
+      "high": 41.3244
+     },
+     "co2_fossil_kg_estimated": {
+      "low": 66.36265560288001,
+      "central": 88.48354080384,
+      "high": 110.60442600479999
+     }
+    }
+   },
+   "gap_vs_reference_pct": 21.306162706729836
+  },
+  {
+   "instance_id": "osm-rj-centro-zona-sul-n40",
+   "solver_id": "qubo_exp_nocap_s4",
+   "group": "qubo_experimental",
+   "seed": 3,
+   "status": "ok",
+   "time_s": 0.4927,
+   "feasible": true,
+   "violations": [],
+   "cost": 272040,
+   "n_routes": 11,
+   "gap_vs_bks_pct": null,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 4,
+     "sequencer": "qubo_sa",
+     "sampler": "neal",
+     "num_reads": 200,
+     "num_sweeps": 1000,
+     "seed": 3,
+     "capacity_in_qubo": false
+    },
+    "n_clusters": 11,
+    "cluster_sizes": [
+     1,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ],
+    "pipeline_violations": [],
+    "max_cluster_variables": 20,
+    "clusters_without_feasible_read": 0,
+    "feasible_read_fraction_mean": 0.9577272727272728,
+    "emissions_estimate": {
+     "kind": "ESTIMADO (nao medido)",
+     "profile": "van_diesel",
+     "distance_km": 272.04,
+     "fuel_l_estimated": {
+      "low": 24.483600000000003,
+      "central": 32.644800000000004,
+      "high": 40.806000000000004
+     },
+     "co2_fossil_kg_estimated": {
+      "low": 65.53015953120001,
+      "central": 87.37354604160001,
+      "high": 109.21693255200002
+     }
+    }
+   },
+   "gap_vs_reference_pct": 19.78441974743294
+  },
+  {
+   "instance_id": "osm-rj-centro-zona-sul-n40",
+   "solver_id": "qubo_exp_nocap_s4",
+   "group": "qubo_experimental",
+   "seed": 4,
+   "status": "ok",
+   "time_s": 0.4909,
+   "feasible": true,
+   "violations": [],
+   "cost": 270772,
+   "n_routes": 11,
+   "gap_vs_bks_pct": null,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 4,
+     "sequencer": "qubo_sa",
+     "sampler": "neal",
+     "num_reads": 200,
+     "num_sweeps": 1000,
+     "seed": 4,
+     "capacity_in_qubo": false
+    },
+    "n_clusters": 11,
+    "cluster_sizes": [
+     1,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ],
+    "pipeline_violations": [],
+    "max_cluster_variables": 20,
+    "clusters_without_feasible_read": 0,
+    "feasible_read_fraction_mean": 0.9522727272727273,
+    "emissions_estimate": {
+     "kind": "ESTIMADO (nao medido)",
+     "profile": "van_diesel",
+     "distance_km": 270.772,
+     "fuel_l_estimated": {
+      "low": 24.36948,
+      "central": 32.49264,
+      "high": 40.6158
+     },
+     "co2_fossil_kg_estimated": {
+      "low": 65.22471826416,
+      "central": 86.96629101888001,
+      "high": 108.70786377360001
+     }
+    }
+   },
+   "gap_vs_reference_pct": 19.226095073709423
+  },
+  {
+   "instance_id": "osm-rj-centro-zona-sul-n40",
+   "solver_id": "qubo_exp_nocap_s4",
+   "group": "qubo_experimental",
+   "seed": 5,
+   "status": "ok",
+   "time_s": 0.4915,
+   "feasible": true,
+   "violations": [],
+   "cost": 268601,
+   "n_routes": 11,
+   "gap_vs_bks_pct": null,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 4,
+     "sequencer": "qubo_sa",
+     "sampler": "neal",
+     "num_reads": 200,
+     "num_sweeps": 1000,
+     "seed": 5,
+     "capacity_in_qubo": false
+    },
+    "n_clusters": 11,
+    "cluster_sizes": [
+     1,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ],
+    "pipeline_violations": [],
+    "max_cluster_variables": 20,
+    "clusters_without_feasible_read": 0,
+    "feasible_read_fraction_mean": 0.9568181818181819,
+    "emissions_estimate": {
+     "kind": "ESTIMADO (nao medido)",
+     "profile": "van_diesel",
+     "distance_km": 268.601,
+     "fuel_l_estimated": {
+      "low": 24.17409,
+      "central": 32.23212,
+      "high": 40.29015
+     },
+     "co2_fossil_kg_estimated": {
+      "low": 64.70175849228,
+      "central": 86.26901132304,
+      "high": 107.8362641538
+     }
+    }
+   },
+   "gap_vs_reference_pct": 18.270162213572398,
+   "routes": [
+    [
+     25,
+     5,
+     28,
+     13
+    ],
+    [
+     7,
+     11,
+     15,
+     27
+    ],
+    [
+     30,
+     2,
+     35,
+     29
+    ],
+    [
+     19,
+     12,
+     36,
+     38
+    ],
+    [
+     40,
+     26,
+     14,
+     3
+    ],
+    [
+     23,
+     33,
+     18,
+     6
+    ],
+    [
+     39,
+     8,
+     22,
+     37
+    ],
+    [
+     10,
+     20,
+     1,
+     21
+    ],
+    [
+     17,
+     32,
+     4
+    ],
+    [
+     16,
+     31,
+     24,
+     34
+    ],
+    [
+     9
+    ]
+   ]
+  },
+  {
+   "instance_id": "osm-rj-centro-zona-sul-n40",
+   "solver_id": "exact_seq_s4",
+   "group": "qubo_experimental",
+   "seed": 1,
+   "status": "ok",
+   "time_s": 0.0008,
+   "feasible": true,
+   "violations": [],
+   "cost": 266605,
+   "n_routes": 11,
+   "gap_vs_bks_pct": null,
+   "meta": {
+    "config": {
+     "cluster_method": "seeded_growth",
+     "max_cluster_size": 4,
+     "sequencer": "exact",
+     "sampler": null,
+     "num_reads": null,
+     "num_sweeps": null,
+     "seed": 1,
+     "capacity_in_qubo": null
+    },
+    "n_clusters": 11,
+    "cluster_sizes": [
+     1,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ],
+    "pipeline_violations": [],
+    "emissions_estimate": {
+     "kind": "ESTIMADO (nao medido)",
+     "profile": "van_diesel",
+     "distance_km": 266.605,
+     "fuel_l_estimated": {
+      "low": 23.99445,
+      "central": 31.992600000000003,
+      "high": 39.990750000000006
+     },
+     "co2_fossil_kg_estimated": {
+      "low": 64.2209534694,
+      "central": 85.62793795920001,
+      "high": 107.03492244900002
+     }
+    }
+   },
+   "gap_vs_reference_pct": 17.39128520351551,
+   "routes": [
+    [
+     25,
+     5,
+     13,
+     28
+    ],
+    [
+     27,
+     7,
+     15,
+     11
+    ],
+    [
+     30,
+     2,
+     35,
+     29
+    ],
+    [
+     19,
+     12,
+     36,
+     38
+    ],
+    [
+     40,
+     26,
+     3,
+     14
+    ],
+    [
+     23,
+     33,
+     18,
+     6
+    ],
+    [
+     39,
+     8,
+     22,
+     37
+    ],
+    [
+     10,
+     20,
+     21,
+     1
+    ],
+    [
+     17,
+     32,
+     4
+    ],
+    [
+     16,
+     31,
+     24,
+     34
+    ],
+    [
+     9
+    ]
+   ]
+  }
+ ],
+ "aggregates": [
+  {
+   "best_gap_ref_pct": 42.614967328319565,
+   "mean_gap_ref_pct": 42.614967328319565,
+   "instance_id": "osm-rj-centro-zona-sul-n40",
+   "solver_id": "greedy_nn",
+   "group": "baseline",
+   "n_runs": 1,
+   "n_feasible": 1,
+   "feasible_rate": 1.0,
+   "n_timeouts": 0,
+   "n_errors": 0,
+   "best_cost": 323890,
+   "mean_cost": 323890.0,
+   "std_cost": 0.0,
+   "best_gap_pct": null,
+   "mean_gap_pct": null,
+   "mean_time_s": 0.0002
+  },
+  {
+   "best_gap_ref_pct": 1.7581943392570936,
+   "mean_gap_ref_pct": 1.7581943392570936,
+   "instance_id": "osm-rj-centro-zona-sul-n40",
+   "solver_id": "ortools_gls_10s",
+   "group": "baseline",
+   "n_runs": 1,
+   "n_feasible": 1,
+   "feasible_rate": 1.0,
+   "n_timeouts": 0,
+   "n_errors": 0,
+   "best_cost": 231101,
+   "mean_cost": 231101.0,
+   "std_cost": 0.0,
+   "best_gap_pct": null,
+   "mean_gap_pct": null,
+   "mean_time_s": 10.0045
+  },
+  {
+   "best_gap_ref_pct": 0.0,
+   "mean_gap_ref_pct": 0.0,
+   "instance_id": "osm-rj-centro-zona-sul-n40",
+   "solver_id": "pyvrp_hgs_10s",
+   "group": "baseline",
+   "n_runs": 5,
+   "n_feasible": 5,
+   "feasible_rate": 1.0,
+   "n_timeouts": 0,
+   "n_errors": 0,
+   "best_cost": 227108,
+   "mean_cost": 227108.0,
+   "std_cost": 0.0,
+   "best_gap_pct": null,
+   "mean_gap_pct": null,
+   "mean_time_s": 10.0044
+  },
+  {
+   "best_gap_ref_pct": 14.150095989573243,
+   "mean_gap_ref_pct": 14.150095989573243,
+   "instance_id": "osm-rj-centro-zona-sul-n40",
+   "solver_id": "cpsat_30s",
+   "group": "exact",
+   "n_runs": 1,
+   "n_feasible": 1,
+   "feasible_rate": 1.0,
+   "n_timeouts": 1,
+   "n_errors": 0,
+   "best_cost": 259244,
+   "mean_cost": 259244.0,
+   "std_cost": 0.0,
+   "best_gap_pct": null,
+   "mean_gap_pct": null,
+   "mean_time_s": 30.0183
+  },
+  {
+   "best_gap_ref_pct": 18.270162213572398,
+   "mean_gap_ref_pct": 19.585395494654527,
+   "instance_id": "osm-rj-centro-zona-sul-n40",
+   "solver_id": "qubo_exp_nocap_s4",
+   "group": "qubo_experimental",
+   "n_runs": 5,
+   "n_feasible": 5,
+   "feasible_rate": 1.0,
+   "n_timeouts": 0,
+   "n_errors": 0,
+   "best_cost": 268601,
+   "mean_cost": 271588.0,
+   "std_cost": 2252.7779295793894,
+   "best_gap_pct": null,
+   "mean_gap_pct": null,
+   "mean_time_s": 0.5124000000000001
+  },
+  {
+   "best_gap_ref_pct": 17.39128520351551,
+   "mean_gap_ref_pct": 17.39128520351551,
+   "instance_id": "osm-rj-centro-zona-sul-n40",
+   "solver_id": "exact_seq_s4",
+   "group": "qubo_experimental",
+   "n_runs": 1,
+   "n_feasible": 1,
+   "feasible_rate": 1.0,
+   "n_timeouts": 0,
+   "n_errors": 0,
+   "best_cost": 266605,
+   "mean_cost": 266605.0,
+   "std_cost": 0.0,
+   "best_gap_pct": null,
+   "mean_gap_pct": null,
+   "mean_time_s": 0.0008
+  }
+ ],
+ "limitations": [
+  "Trilha B: instancia DERIVADA do OpenStreetMap (ODbL) com demandas SINTETICAS; NAO e LoggiBUD (dados do LoggiBUD inacessiveis; ver PROVENANCE).",
+  "Matriz de distancia viaria do OSRM local (Docker, so no GitHub Actions); sem BKS: a referencia e a melhor solucao experimental entre os solvers deste protocolo (nao e otimo).",
+  "Uma execucao em runner compartilhado; tempos variam. Uma instancia, cinco sementes; sem intervalo de confianca.",
+  "QUBO e modalidade EXPERIMENTAL com SA classico (dwave-neal); nenhum solver quantico foi executado; a configuracao vem do E2-B, sem nova campanha de ajuste.",
+  "Emissoes: ESTIMATIVAS (CO2 fossil no veiculo, consumo = hipotese de cenario, CH4/N2O fora); distancia menor nao e reducao medida de emissao; sem linha de base.",
+  "Trilha A (CVRPLIB/BKS) e Trilha B nao se misturam."
+ ],
+ "emission_model": {
+  "kind": "ESTIMADO (nao medido)",
+  "factors_version": "2026-12-17",
+  "profile": "van_diesel",
+  "kg_co2_per_l": 2.676492,
+  "assumptions": {
+   "consumption_l_per_100km": {
+    "low": 9.0,
+    "central": 12.0,
+    "high": 15.0
+   },
+   "consumption_kind": "HIPOTESE de cenario (nao medida, sem modelo de veiculo)",
+   "density_kg_per_l": 0.84,
+   "density_kind": "HIPOTESE do projeto (valor tipico)",
+   "load_uplift_applied": 0.0
+  },
+  "limitations": [
+   "Estimativa, nao medicao: consumo por perfil e HIPOTESE de cenario (sem modelo de veiculo).",
+   "Somente CO2 fossil no veiculo; CH4 e N2O nao incluidos (nao e CO2e completo); sem ciclo de vida.",
+   "Combustiveis tratados como 100% fosseis (sem biodiesel/etanol); densidade e hipotese do projeto.",
+   "Fatores IPCC 2006 (Tier 1) sao padroes globais, nao fatores nacionais medidos.",
+   "Distancia menor nao e emissao menor medida: este modulo nao calcula reducao nem linha de base."
+  ],
+  "factors_file": "config/emission_factors.json"
+ }
+}
