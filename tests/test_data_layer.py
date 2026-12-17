@@ -216,8 +216,17 @@ def test_loggibud_recusa_licenca_diferente_de_mit_e_esquema_invalido(tmp_path):
         read_loggibud_cvrp(str(dup), _prov(license_="MIT"))
 
 
+def test_loggibud_esquema_documentado_sem_region_deriva_regiao_do_nome():
+    inst = read_loggibud_cvrp(
+        os.path.join(FIX, "loggibud_documented_schema.json"), _prov(license_="MIT")
+    )
+    assert inst.instance_id == "rj-0-cvrp-0" and inst.region == "rj"
+    assert inst.capacity == 120 and inst.demands == (0, 2, 8) and inst.matrix is None
+
+
 def test_registro_de_fontes_nao_inventa_hash():
-    assert SOURCES["loggibud"].license == "MIT"
+    assert "NAO VERIFICADA" in SOURCES["loggibud"].license     # sem LICENSE verificavel
+    assert "404" in SOURCES["loggibud"].note and "NAO e LoggiBUD" in SOURCES["loggibud"].note
     assert SOURCES["loggibud"].nature is Nature.DERIVED
     assert SOURCES["cvrplib_x"].nature is Nature.SYNTHETIC
     assert all(s.expected_sha256 is None for s in SOURCES.values())

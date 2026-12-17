@@ -1,0 +1,42 @@
+name: E2-C Source Discovery
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/e2c-discover.yml'
+      - 'tools/e2c_discover.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Discover official LoggiBUD and OSM sources
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python tools/e2c_discover.py artifacts/e2c-discovery.json
+      - name: Publish
+        if: always()
+        run: |
+          echo '## E2-C source discovery' >> "$GITHUB_STEP_SUMMARY"
+          echo '```json' >> "$GITHUB_STEP_SUMMARY"
+          head -c 60000 artifacts/e2c-discovery.json >> "$GITHUB_STEP_SUMMARY" || true
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2c-discovery
+          path: artifacts/e2c-discovery.json
+          if-no-files-found: warn
+          retention-days: 30

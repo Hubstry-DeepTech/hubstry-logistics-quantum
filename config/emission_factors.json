@@ -1,0 +1,84 @@
+{
+  "schema": "hlq.emission-factors/1",
+  "version": "2026-12-17",
+  "scope": "CO2 FOSSIL de combustao no veiculo (tank-to-wheel), estimado. CH4 e N2O NAO estao incluidos (portanto nao e CO2e completo). Sem ciclo de vida, sem biocombustivel (diesel e gasolina tratados como 100% fosseis), sem medicao.",
+  "units": {
+    "ef_kg_co2_per_tj": "kg CO2 por TJ de energia (base poder calorifico inferior)",
+    "ncv_tj_per_gg": "TJ por Gg de combustivel (equivale a MJ/kg)",
+    "density_kg_per_l": "kg por litro",
+    "consumption_l_per_100km": "litros por 100 km",
+    "kg_co2_per_l": "derivado: ef_kg_co2_per_tj * ncv_tj_per_gg * density_kg_per_l / 1e6  (kg CO2 por litro)"
+  },
+  "fuels": {
+    "diesel": {
+      "ipcc_category": "Gas/Diesel Oil",
+      "ef_kg_co2_per_tj": {
+        "value": 74100,
+        "kind": "fator publicado (padrao IPCC, Tier 1)",
+        "source": "IPCC 2006 Guidelines, Vol. 2, Cap. 3, Tabela 3.2.1 (road transport, padrao CO2); valor reproduzido no Regulamento (UE) 601/2012, Anexo VI, Tabela 1",
+        "url": "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf",
+        "verification": "valor conferido no trecho publico do Regulamento (UE) 601/2012 Anexo VI; o PDF primario do IPCC nao pode ser aberto neste ambiente"
+      },
+      "ncv_tj_per_gg": {
+        "value": 43.0,
+        "kind": "fator publicado (padrao IPCC)",
+        "source": "IPCC 2006 Guidelines, Vol. 2, Cap. 1, Tabela 1.2; reproduzido no Regulamento (UE) 601/2012, Anexo VI, Tabela 1",
+        "url": "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_1_Ch1_Introduction.pdf",
+        "verification": "idem"
+      },
+      "density_kg_per_l": {
+        "value": 0.84,
+        "range": [0.815, 0.850],
+        "kind": "HIPOTESE do projeto (valor tipico)",
+        "source": "nao ha fonte verificada neste relatorio; deve ser substituida por valor da especificacao do combustivel usado",
+        "note": "A hipotese resulta em ~2,676 kg CO2/L, coerente com o fator 2,68 que o codigo legado usava sem fonte."
+      }
+    },
+    "gasoline": {
+      "ipcc_category": "Motor Gasoline",
+      "ef_kg_co2_per_tj": {
+        "value": 69300,
+        "kind": "fator publicado (padrao IPCC, Tier 1)",
+        "source": "IPCC 2006 Guidelines, Vol. 2, Cap. 3, Tabela 3.2.1; reproduzido no Regulamento (UE) 601/2012, Anexo VI, Tabela 1",
+        "url": "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf",
+        "verification": "valor conferido no trecho publico do Regulamento (UE) 601/2012 Anexo VI; o PDF primario do IPCC nao pode ser aberto neste ambiente"
+      },
+      "ncv_tj_per_gg": {
+        "value": 44.3,
+        "kind": "fator publicado (padrao IPCC)",
+        "source": "IPCC 2006 Guidelines, Vol. 2, Cap. 1, Tabela 1.2; reproduzido no Regulamento (UE) 601/2012, Anexo VI, Tabela 1",
+        "url": "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_1_Ch1_Introduction.pdf",
+        "verification": "idem"
+      },
+      "density_kg_per_l": {
+        "value": 0.74,
+        "range": [0.715, 0.770],
+        "kind": "HIPOTESE do projeto (valor tipico)",
+        "source": "nao ha fonte verificada neste relatorio",
+        "note": "A gasolina brasileira contem etanol anidro; tratada aqui como 100% fossil (limite superior de CO2 fossil)."
+      }
+    }
+  },
+  "vehicle_profiles": {
+    "van_diesel": {
+      "description": "Veiculo comercial leve a diesel (perfil de cenario do MVP)",
+      "fuel": "diesel",
+      "consumption_l_per_100km": {
+        "low": 9.0, "central": 12.0, "high": 15.0,
+        "kind": "HIPOTESE de cenario (nao medida, sem modelo de veiculo)",
+        "source": "valor central herdado do codigo legado (0,12 L/km) sem fonte; faixa low/high e uma banda de sensibilidade do projeto"
+      },
+      "load_uplift_at_full_load": {"value": 0.0, "kind": "desativado", "note": "Sem fonte para dependencia da carga; mantido em 0 ate haver dado."}
+    },
+    "motorcycle_gasoline": {
+      "description": "Motocicleta a gasolina (perfil de cenario)",
+      "fuel": "gasoline",
+      "consumption_l_per_100km": {
+        "low": 2.0, "central": 2.5, "high": 3.5,
+        "kind": "HIPOTESE de cenario (nao medida)",
+        "source": "sem fonte verificada neste relatorio"
+      },
+      "load_uplift_at_full_load": {"value": 0.0, "kind": "desativado", "note": "Sem fonte."}
+    }
+  }
+}

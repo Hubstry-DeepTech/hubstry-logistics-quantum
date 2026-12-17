@@ -97,7 +97,7 @@ class SecurityBridge:
         Sign a sustainability report for GDPR / EU ETS compliance.
 
         Args:
-            report: KPI dictionary from SustainabilityCalculator.
+            report: Emission estimate dictionary (core_layer.emissions.estimate).
 
         Returns:
             Report with attached signature.

@@ -1,4 +1,8 @@
 """
+LEGACY (E2-C): KPI de \"reducao\" sobre linha de base sintetica (viagem individual por
+entrega), sem fonte para os fatores e sem validade como evidencia. Nao e mais usado
+pelo MVP; o caminho vigente e core_layer/emissions.py (estimativas declaradas).
+
 Hubstry Quantum-Ready Sustainable Logistics Platform
 ====================================================
 Sustainability Calculator — CO2 emission modelling and reporting.

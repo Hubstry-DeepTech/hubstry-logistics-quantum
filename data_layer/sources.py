@@ -80,12 +80,44 @@ CVRPLIB_SOLOMON = DatasetSource(
 )
 
 LOGGIBUD = DatasetSource(
-    name="LoggiBUD (Loggi Benchmark for Urban Deliveries)",
-    homepage="https://github.com/thnery/loggibud",
-    url_template="nenhum JSON RJ <=30MiB descoberto no commit cda04c23750e20d9eae781e53753e345fae9b6d2",
-    license="MIT",
+    name="LoggiBUD (Loggi Benchmark for Urban Deliveries) - INACESSIVEL em 2026-12-17",
+    homepage="https://github.com/loggi/loggibud (inexistente para a API do GitHub)",
+    url_template="nenhum arquivo adquirido: ver nota",
+    license="NAO VERIFICADA: sem arquivo LICENSE em nenhuma copia encontrada; o README da copia thnery/loggibud declara MIT",
     nature=Nature.DERIVED,
-    note="Dados sintetizados de fontes públicas; amostra RJ oficial não adquirida em E2-A.",
+    note=(
+        "Evidencia (Actions 50115088605, tools/e2c_discover.py): (1) loggi/loggibud -> HTTP 404 na API e ausente da "
+        "lista de repositorios da organizacao loggi; (2) a unica copia encontrada, thnery/loggibud (commit "
+        "cda04c23750e20d9eae781e53753e345fae9b6d2, nao marcada como fork pela API), nao contem dados nem LICENSE; "
+        "(3) o link do dataset citado em docs/quickstart.md (https://loggibud.s3.amazonaws.com/dataset.zip) "
+        "retorna HTTP 404. Sem dados do Rio acessiveis, nenhum SHA-256 do LoggiBUD existe. A Trilha B usa instancia "
+        "derivada do OpenStreetMap (OSM_RIO_SOURCE) e NAO e LoggiBUD."
+    ),
+)
+
+@dataclass(frozen=True)
+class OsmExtractSource:
+    """Extrato do OpenStreetMap (ODbL) usado para o OSRM; hash fixado apos a 1a obtencao."""
+
+    name: str
+    url: str                       # URL datada (conteudo imutavel enquanto o Geofabrik a mantiver)
+    version: str
+    license: str
+    homepage: str
+    expected_sha256: Optional[str]  # None = bootstrap; fixado apos medicao no Actions (run 50119074546)
+    retrieved_at: str
+    note: str
+
+
+OSM_RIO_SOURCE = OsmExtractSource(
+    name="OpenStreetMap - Geofabrik, Brasil/Sudeste",
+    url="https://download.geofabrik.de/south-america/brazil/sudeste/sudeste-261216.osm.pbf",
+    version="sudeste-261216.osm.pbf",
+    license="ODbL 1.0 (c) OpenStreetMap contributors",
+    homepage="https://download.geofabrik.de/south-america/brazil/sudeste.html",
+    expected_sha256="64ef8e087cf26e3ff459867ee5e84fd661ac51eb4ad3189ef5b1f381030037cc",
+    retrieved_at="2026-12-17",
+    note="Arquivo datado; o Geofabrik nao garante retencao longa de arquivos datados (limite de reprodutibilidade).",
 )
 
 SOURCES = {"cvrplib_x": CVRPLIB_X, "cvrplib_solomon": CVRPLIB_SOLOMON, "loggibud": LOGGIBUD}

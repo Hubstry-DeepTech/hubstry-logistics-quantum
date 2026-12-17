@@ -13,13 +13,13 @@ S04 precede S03 para provar a correção do núcleo em instâncias pequenas e ma
 | 1 | S01 | Integridade documental e saneamento | Concluído (merge #5) |
 | 2 | S02 | Dados e proveniência | Concluído (Etapa 1 #6; dados oficiais E2-A #8) |
 | 3 | S04 | Validação matemática QUBO | Concluído na Etapa 1 (merge #7) |
-| 4 | S03 | Matriz viária OSRM | HOLD |
+| 4 | S03 | Matriz viária OSRM | Em revisão (PR #10; Trilha B, OSRM local no Actions)|
 | 5 | S05 | Benchmark multissolver | Em revisão (Etapa 2, PR E2-B; Trilha A) |
 | 6 | S06 | Decomposição e escalabilidade | Em revisão (Etapa 2, PR E2-B; ablação mínima) |
-| 7 | S07 | Modelagem ambiental | HOLD |
+| 7 | S07 | Modelagem ambiental | Em revisão (PR #10; emissões ESTIMADAS, sem KPI de redução) |
 | 8 | S08 | Computação quântica real | HOLD, condicionada |
 | 8 | S09 | Criptografia pós-quântica | HOLD, condicionada |
-| 9 | S10 | Integração e validação TRL 4 | HOLD |
+| 9 | S10 | Integração e validação TRL 4 | Em revisão (PR #10; `docs/validation/VALIDATION_REPORT.md`) |
 
 Cada diretório contém `requirements.md`, `design.md` e `tasks.md`.
 ## Compatibilidade Python e ciclo de vida
@@ -33,4 +33,4 @@ A versão mínima deve ser revista antes do fim do suporte oficial do Python 3.1
 - ~~S02: rótulos de proveniência~~ feito na Etapa 1.
 - ~~S04: formulação QUBO e atualização de estado do SA~~ feito na Etapa 1.
 - ~~S05: contrato canônico, unificação dos JSONs, dashboard~~ feito no E2-B (`hlq_bench/`, `docs/legacy/`).
-- Pendente (E2-C): matriz viária OSRM, emissões estimadas parametrizadas (o relatório do MVP ainda imprime o KPI legado de “redução” sobre linha de base sintética) e Trilha B.
+- ~~E2-C: matriz viária OSRM, emissões estimadas, Trilha B~~ feito no PR #10 (instância derivada de OSM; LoggiBUD inacessível, limitação registrada).
