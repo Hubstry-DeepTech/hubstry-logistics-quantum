@@ -20,7 +20,7 @@ from hlq_bench import contract, runner, trackb  # noqa: E402
 
 CFG = {"name": "teste-rj", "region_label": "rj", "seed": 7, "n_deliveries": 12, "size_min": 1, "size_max": 10,
        "capacity": 28, "sample_bbox": [-43.26, -22.98, -43.15, -22.89], "depot_hint": [-43.1743, -22.9028],
-       "osrm_image": "osrm/osrm-backend:v5.27.1", "osrm_algorithm": "mld"}
+       "osrm_image": "osrm/osrm-backend:v5.25.0", "osrm_algorithm": "mld"}
 OSM = {"url": "https://download.geofabrik.de/south-america/brazil/sudeste/sudeste-261216.osm.pbf",
        "version": "sudeste-261216.osm.pbf", "pbf_sha256": "a" * 64, "extract_sha256": "b" * 64,
        "extract_bbox": [-43.30, -23.02, -43.10, -22.85], "retrieved_at": "2026-12-17"}

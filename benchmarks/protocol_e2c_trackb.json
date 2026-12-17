@@ -37,7 +37,7 @@
       -43.1743,
       -22.9028
     ],
-    "osrm_image": "osrm/osrm-backend:v5.27.1",
+    "osrm_image": "osrm/osrm-backend:v5.25.0",
     "osrm_algorithm": "mld"
   },
   "seeds": [

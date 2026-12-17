@@ -22,7 +22,7 @@ jobs:
       contents: read
     env:
       PBF_URL: https://download.geofabrik.de/south-america/brazil/sudeste/sudeste-261216.osm.pbf
-      OSRM_IMAGE: osrm/osrm-backend:v5.27.1
+      OSRM_IMAGE: osrm/osrm-backend:v5.25.0
       EXTRACT_BBOX: '-43.30,-23.02,-43.10,-22.85'
     steps:
       - uses: actions/checkout@v4

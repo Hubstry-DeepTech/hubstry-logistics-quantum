@@ -104,7 +104,7 @@ class OsmExtractSource:
     version: str
     license: str
     homepage: str
-    expected_sha256: Optional[str]  # None = bootstrap (medido na 1a execucao do Actions)
+    expected_sha256: Optional[str]  # None = bootstrap; fixado apos medicao no Actions (run 50119074546)
     retrieved_at: str
     note: str
 
@@ -115,7 +115,7 @@ OSM_RIO_SOURCE = OsmExtractSource(
     version="sudeste-261216.osm.pbf",
     license="ODbL 1.0 (c) OpenStreetMap contributors",
     homepage="https://download.geofabrik.de/south-america/brazil/sudeste.html",
-    expected_sha256=None,
+    expected_sha256="64ef8e087cf26e3ff459867ee5e84fd661ac51eb4ad3189ef5b1f381030037cc",
     retrieved_at="2026-12-17",
     note="Arquivo datado; o Geofabrik nao garante retencao longa de arquivos datados (limite de reprodutibilidade).",
 )
