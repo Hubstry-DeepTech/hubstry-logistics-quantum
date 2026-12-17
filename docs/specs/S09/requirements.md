@@ -16,7 +16,7 @@ Definir finalidade e modelo de ameaças para experimento de PQC, ou retirar a ca
 5. README/pitch reflete a decisão e não confunde placeholder com PQC.
 
 ## Dependências, riscos e proprietário
-- **Dependências:** decisão de finalidade e consulta de compatibilidade/licença.
+- **Dependências:** S07; decisão de finalidade e consulta de compatibilidade/licença. S09 é independente de S08, mas só inicia após S07.
 - **Riscos:** biblioteca experimental, interoperabilidade, cadeia de suprimentos e alegação de certificação.
 - **Estimativa:** 3–5 dias após aprovação, ou 1 dia para retirada do pitch.
 - **Ação do proprietário:** escolher finalidade e autorizar experimento; nenhum dado sensível/segredo.

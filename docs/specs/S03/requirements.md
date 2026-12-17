@@ -17,7 +17,7 @@ Construir matriz viária local reprodutível para a Trilha B, deixando Haversine
 5. Não se usa BKS CVRPLIB após substituir a matriz original por OSRM.
 
 ## Dependências, riscos e proprietário
-- **Dependência:** S02 e ambiente autorizado para processamento.
+- **Dependências:** S02 e S04, nesta ordem operacional; S04 valida o núcleo em instâncias pequenas antes de introduzir matriz viária na Trilha B.
 - **Riscos:** tamanho do extrato, tempo de pré-processamento, cobertura/roteabilidade e crédito de CI/nuvem.
 - **Estimativa:** 4–6 dias.
 - **Ação do proprietário:** autorizar ambiente/limites de crédito e região de dados. Nenhuma conta ou serviço pago novo.

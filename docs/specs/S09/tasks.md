@@ -1,4 +1,4 @@
-# S09 — Tasks (CONDICIONADO; HOLD até merge manual de S08/S07)
+# S09 — Tasks (CONDICIONADO; HOLD até merge manual de S07)
 
 - [ ] Proprietário escolhe finalidade ou aprova retirada da camada do pitch.
 - [ ] Elaborar e aprovar modelo de ameaças antes da biblioteca.

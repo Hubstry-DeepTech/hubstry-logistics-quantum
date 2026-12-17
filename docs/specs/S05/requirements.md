@@ -16,7 +16,7 @@ Executar comparação científica e logística com solvers equivalentes e protoc
 5. Trilha B usa melhor solução experimental/baselines, não BKS da instância alterada.
 
 ## Dependências, riscos e proprietário
-- **Dependências:** S02, S04; S03 para Trilha B; decisão de licença PyVRP.
+- **Dependências:** S02 → S04 → S03; decisão de licença PyVRP. S03 é necessário para a Trilha B e preserva a ordem operacional autorizada.
 - **Riscos:** custo/tempo, heterogeneidade de solvers, comparação indevida.
 - **Estimativa:** 5–8 dias.
 - **Ação do proprietário:** aprovar orçamento computacional e licença PyVRP antes do uso; infraestrutura pesada autorizada somente fora do notebook.

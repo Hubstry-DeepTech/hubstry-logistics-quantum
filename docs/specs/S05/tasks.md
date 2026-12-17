@@ -1,4 +1,4 @@
-# S05 — Tasks (HOLD até merge manual de S04)
+# S05 — Tasks (HOLD até merge manual de S03)
 
 - [ ] Validar licença/compatibilidade de PyVRP antes de adicionar dependência.
 - [ ] Pré-registrar catálogo, seeds, orçamento, ambiente e métricas.

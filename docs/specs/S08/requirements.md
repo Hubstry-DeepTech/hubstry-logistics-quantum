@@ -16,7 +16,7 @@ Distinguir de modo auditável SA clássico, solver híbrido gerenciado e QPU dir
 5. Relatório nunca conclui vantagem quântica apenas por resultado híbrido/QPU.
 
 ## Dependências, riscos e proprietário
-- **Dependências:** S04 e S05; autorização expressa para serviço externo/custo.
+- **Dependências:** S04, S05 e S07; autorização expressa para serviço externo/custo. S08 só inicia após S07 na sequência operacional.
 - **Riscos:** crédito, filas, variabilidade, limites de conectividade/embedding e interpretação enganosa.
 - **Estimativa:** 2–4 dias após autorização; caso contrário, apenas documentação.
 - **Ação do proprietário:** criar/usar credenciais localmente e executar; não compartilhar segredo.

@@ -1,4 +1,4 @@
-# S03 — Tasks (HOLD até merge manual de S02)
+# S03 — Tasks (HOLD até merge manual de S04)
 
 - [ ] Confirmar região, fonte OSM, licença e ambiente de processamento autorizado.
 - [ ] Criar imagem/configuração OSRM reproduzível e manifesto de extrato/perfil.
@@ -8,4 +8,4 @@
 - [ ] Testar invalidação de cache, falha de serviço e proibir servidor OSRM público em volume.
 - [ ] Documentar custo/limites reais como “não medido” se não houver execução.
 
-**Portão:** não iniciar sem autorização de infraestrutura/créditos.
+**Portão:** não iniciar antes de S04 e sem autorização de infraestrutura/créditos.
