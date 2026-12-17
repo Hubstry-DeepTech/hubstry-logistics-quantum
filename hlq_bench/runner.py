@@ -86,7 +86,34 @@ def _mem_gb() -> Optional[float]:
     return None
 
 
+def _gpu_info() -> Optional[Dict[str, Any]]:
+    """GPU e driver via nvidia-smi, se existir (protocolos GPU); None caso contrario."""
+    try:
+        out = subprocess.check_output(
+            ["nvidia-smi", "--query-gpu=name,driver_version,memory.total", "--format=csv,noheader"],
+            text=True, timeout=20).strip().splitlines()
+    except Exception:  # noqa: BLE001
+        return None
+    gpus = []
+    for line in out:
+        name, drv, mem = [x.strip() for x in line.split(",")]
+        gpus.append({"name": name, "driver": drv, "memory": mem})
+    return {"gpus": gpus}
+
+
 def environment() -> Dict[str, Any]:
+    env = _environment_base()
+    gpu = _gpu_info()
+    if gpu:
+        env["gpu"] = gpu
+    if os.environ.get("HLQ_CONTAINER_IMAGE"):
+        env["container_image"] = os.environ["HLQ_CONTAINER_IMAGE"]
+    if os.environ.get("HLQ_CLOUD_MACHINE"):
+        env["cloud_machine"] = os.environ["HLQ_CLOUD_MACHINE"]
+    return env
+
+
+def _environment_base() -> Dict[str, Any]:
     return {
         "python": platform.python_version(),
         "platform": platform.platform(),
@@ -99,9 +126,9 @@ def environment() -> Dict[str, Any]:
     }
 
 
-def versions() -> Dict[str, Optional[str]]:
+def versions(extra: Tuple[str, ...] = ()) -> Dict[str, Optional[str]]:
     out: Dict[str, Optional[str]] = {}
-    for p in PACKAGES:
+    for p in PACKAGES + tuple(extra):
         try:
             out[p] = importlib.metadata.version(p)
         except importlib.metadata.PackageNotFoundError:
@@ -205,6 +232,10 @@ def _run_solver(inst: ProblemInstance, spec: Dict[str, Any], seed: int, k_bks: i
         return baselines.pyvrp_solve(inst, spec["time_limit_s"], seed)
     if kind == "cpsat":
         return baselines.cpsat_solve(inst, spec["time_limit_s"], seed)
+    if kind == "cuopt":
+        from core_layer import cuopt_solver
+
+        return cuopt_solver.solve(inst, spec["time_limit_s"], seed)
     if kind == "global_qubo":
         return _global_qubo(inst, k_bks, spec, seed)
     if kind == "decomposed":
@@ -359,13 +390,13 @@ def run_protocol(protocol: Dict[str, Any], protocol_path: Path, out_path: Path, 
             "protocol_sha256": hashlib.sha256(protocol_path.read_bytes()).hexdigest(),
             "total_seconds": round(time.perf_counter() - t0, 2),
             "environment": environment(),
-            "versions": versions(),
+            "versions": versions(tuple(protocol.get("extra_packages", ()))),
         },
         "protocol": protocol,
         "instances": inst_records,
         "runs": runs,
         "aggregates": contract.aggregate(runs),
-        "limitations": LIMITATIONS if protocol.get("track") != "B" else LIMITATIONS_B,
+        "limitations": protocol.get("limitations") or (LIMITATIONS if protocol.get("track") != "B" else LIMITATIONS_B),
     }
     if emission_model is not None:
         doc["emission_model"] = emission_model
