@@ -76,3 +76,5 @@ Os sprints S02–S10 permanecem em HOLD. A sequência e os portões de autoriza�
 ## Licença
 
 [CC BY-NC-SA 4.0](LICENSE). A licença do repositório não substitui os direitos e licenças específicos de dados e dependências de terceiros.
+
+- Relatório offline IQM-01: [experiments/iqm/IQM-01/REPORT.md](experiments/iqm/IQM-01/REPORT.md)
