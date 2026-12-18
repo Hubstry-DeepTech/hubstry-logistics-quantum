@@ -318,13 +318,15 @@ def main() -> None:
     from iqm.qiskit_iqm import IQMFakeGarnet
 
     backend = IQMFakeGarnet()
+    head_sha = os.environ.get("GITHUB_HEAD_SHA") or git_value("rev-parse", "HEAD")
+    executed_sha = git_value("rev-parse", "HEAD")
     manifest: dict[str, Any] = {
         "experiment_id": "IQM-01",
         "preregistration_creation_commit": preregistration_commit(),
-        "generator_commit": git_value("rev-parse", "HEAD"),
+        "generator_commit": head_sha,
         "run_id": os.environ.get("GITHUB_RUN_ID"),
-        "head_sha": os.environ.get("GITHUB_HEAD_SHA", os.environ.get("GITHUB_SHA")),
-        "executed_sha": git_value("rev-parse", "HEAD"),
+        "head_sha": head_sha,
+        "executed_sha": executed_sha,
         "executed_sha_is_synthetic_merge": bool(os.environ.get("GITHUB_EVENT_NAME") == "pull_request"),
         "python": platform.python_version(),
         "dependencies": package_versions(),
