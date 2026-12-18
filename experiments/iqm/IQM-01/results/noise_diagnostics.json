@@ -1,0 +1,1042 @@
+{
+  "F0": {
+    "physical_layout": [
+      3,
+      4,
+      0,
+      2,
+      8,
+      1
+    ],
+    "shots": 12000,
+    "p0": 0.015625,
+    "D1_measure_only": {
+      "metrics": {
+        "exact_optimal_count": 0,
+        "p_exact_opt": 0.0,
+        "p_exact_opt_wilson_95": [
+          0.0,
+          0.0003200191233674895
+        ],
+        "shots": 12000,
+        "optimal_count": 10,
+        "p_opt": 0.0008333333333333334,
+        "p_opt_wilson_95": [
+          0.00045272618259936583,
+          0.0015334262422291782
+        ],
+        "feasible_count": 19,
+        "feasible_rate": 0.0015833333333333333,
+        "mean_qubo_energy": 40.14658333333333,
+        "mean_optimality_gap_feasible": 1.894736842105263
+      },
+      "top5": [
+        {
+          "bitstring": "000000",
+          "count": 10283,
+          "frequency": 0.8569166666666667,
+          "is_optimum": false
+        },
+        {
+          "bitstring": "001000",
+          "count": 287,
+          "frequency": 0.023916666666666666,
+          "is_optimum": false
+        },
+        {
+          "bitstring": "000010",
+          "count": 283,
+          "frequency": 0.023583333333333335,
+          "is_optimum": false
+        },
+        {
+          "bitstring": "100000",
+          "count": 266,
+          "frequency": 0.022166666666666668,
+          "is_optimum": false
+        },
+        {
+          "bitstring": "010000",
+          "count": 264,
+          "frequency": 0.022,
+          "is_optimum": false
+        }
+      ],
+      "p1_per_variable": [
+        0.023833333333333335,
+        0.02675,
+        0.024916666666666667,
+        0.027583333333333335,
+        0.0245,
+        0.025333333333333333
+      ],
+      "cz": 0
+    },
+    "D2_hadamard_uniform": {
+      "metrics": {
+        "exact_optimal_count": 219,
+        "p_exact_opt": 0.01825,
+        "p_exact_opt_wilson_95": [
+          0.016004683689008682,
+          0.020803654736355884
+        ],
+        "shots": 12000,
+        "optimal_count": 760,
+        "p_opt": 0.06333333333333334,
+        "p_opt_wilson_95": [
+          0.059113743269105484,
+          0.06783240676530211
+        ],
+        "feasible_count": 1491,
+        "feasible_rate": 0.12425,
+        "mean_qubo_energy": 74.36433333333333,
+        "mean_optimality_gap_feasible": 1.9610999329309189
+      },
+      "top5": [
+        {
+          "bitstring": "000011",
+          "count": 229,
+          "frequency": 0.019083333333333334,
+          "is_optimum": false
+        },
+        {
+          "bitstring": "111001",
+          "count": 219,
+          "frequency": 0.01825,
+          "is_optimum": true
+        },
+        {
+          "bitstring": "100010",
+          "count": 215,
+          "frequency": 0.017916666666666668,
+          "is_optimum": false
+        },
+        {
+          "bitstring": "001010",
+          "count": 210,
+          "frequency": 0.0175,
+          "is_optimum": false
+        },
+        {
+          "bitstring": "011010",
+          "count": 209,
+          "frequency": 0.017416666666666667,
+          "is_optimum": false
+        }
+      ],
+      "p1_per_variable": [
+        0.4995,
+        0.5035,
+        0.49416666666666664,
+        0.4970833333333333,
+        0.49433333333333335,
+        0.49733333333333335
+      ],
+      "cz": 0,
+      "tv_distance_to_uniform": 0.0325,
+      "tv_sampling_baseline_ideal_uniform": 0.03129166666666666
+    },
+    "D3_qaoa_then_inverse": {
+      "metrics": {
+        "exact_optimal_count": 12,
+        "p_exact_opt": 0.001,
+        "p_exact_opt_wilson_95": [
+          0.0005721524337346754,
+          0.0017472266513860791
+        ],
+        "shots": 12000,
+        "optimal_count": 268,
+        "p_opt": 0.022333333333333334,
+        "p_opt_wilson_95": [
+          0.019838396288060608,
+          0.025133995314463132
+        ],
+        "feasible_count": 670,
+        "feasible_rate": 0.05583333333333333,
+        "mean_qubo_energy": 54.94166666666667,
+        "mean_optimality_gap_feasible": 2.4
+      },
+      "top5": [
+        {
+          "bitstring": "000000",
+          "count": 4660,
+          "frequency": 0.3883333333333333,
+          "is_optimum": false
+        },
+        {
+          "bitstring": "000010",
+          "count": 774,
+          "frequency": 0.0645,
+          "is_optimum": false
+        },
+        {
+          "bitstring": "000001",
+          "count": 662,
+          "frequency": 0.05516666666666667,
+          "is_optimum": false
+        },
+        {
+          "bitstring": "000100",
+          "count": 537,
+          "frequency": 0.04475,
+          "is_optimum": false
+        },
+        {
+          "bitstring": "100000",
+          "count": 455,
+          "frequency": 0.03791666666666667,
+          "is_optimum": false
+        }
+      ],
+      "p1_per_variable": [
+        0.23266666666666666,
+        0.248,
+        0.20691666666666667,
+        0.164,
+        0.14216666666666666,
+        0.15825
+      ],
+      "cz_forward": 34,
+      "cz_composite": 68,
+      "oracle_selected_cz": 34,
+      "forward_cz_equals_oracle_cz": true,
+      "forward_source": "circuito oracle transpilado, sem medi\u00e7\u00f5es finais",
+      "cross_check_retranspile_with_fixed_layout_cz": 36,
+      "ideal_return_probability": 0.9999999999999987,
+      "noisy_probability_of_initial_state": 0.3883333333333333,
+      "transpile": {
+        "optimization_level_forward": 3,
+        "seed": 23,
+        "composite_transpiled_again": false
+      }
+    },
+    "controls": {
+      "rows": [
+        {
+          "name": "controle confirmat\u00f3rio",
+          "key": "control",
+          "gamma": 2.034701269983068,
+          "beta": 0.4739066566013042,
+          "p_opt_noiseless": 0.018524416163640235,
+          "p_opt_noisy": 0.10833333333333334,
+          "p_exact_opt_noisy": 0.019416666666666665,
+          "noisy_wilson_95": [
+            0.10289731922306995,
+            0.11402002909023458
+          ]
+        },
+        {
+          "name": "explorat\u00f3rio 1",
+          "key": "control_exploratory_1",
+          "gamma": 4.089941916940695,
+          "beta": 0.22756530604807662,
+          "p_opt_noiseless": 0.013593898845008905,
+          "p_opt_noisy": 0.07866666666666666,
+          "p_exact_opt_noisy": 0.013916666666666667,
+          "noisy_wilson_95": [
+            0.07398355602549449,
+            0.08361944675579651
+          ]
+        },
+        {
+          "name": "explorat\u00f3rio 2",
+          "key": "control_exploratory_2",
+          "gamma": 3.3670459358417375,
+          "beta": 1.148845614871787,
+          "p_opt_noiseless": 0.026389290487962683,
+          "p_opt_noisy": 0.05508333333333333,
+          "p_exact_opt_noisy": 0.02225,
+          "noisy_wilson_95": [
+            0.0511419670124194,
+            0.05930946333752376
+          ]
+        },
+        {
+          "name": "explorat\u00f3rio 3",
+          "key": "control_exploratory_3",
+          "gamma": 0.3644179919766519,
+          "beta": 1.594156371556833,
+          "p_opt_noiseless": 0.015059771335502006,
+          "p_opt_noisy": 0.05625,
+          "p_exact_opt_noisy": 0.014416666666666666,
+          "noisy_wilson_95": [
+            0.05226785019708424,
+            0.0605161667749044
+          ]
+        },
+        {
+          "name": "explorat\u00f3rio 4",
+          "key": "control_exploratory_4",
+          "gamma": 0.2355921702057036,
+          "beta": 1.3623380940546748,
+          "p_opt_noiseless": 0.018160817676778622,
+          "p_opt_noisy": 0.09425,
+          "p_exact_opt_noisy": 0.016833333333333332,
+          "noisy_wilson_95": [
+            0.0891514720130622,
+            0.09960822350555051
+          ]
+        },
+        {
+          "name": "explorat\u00f3rio 5",
+          "key": "control_exploratory_5",
+          "gamma": 0.4389145710308522,
+          "beta": 0.28498333630607936,
+          "p_opt_noiseless": 0.00027186762818039113,
+          "p_opt_noisy": 0.022833333333333334,
+          "p_exact_opt_noisy": 0.0023333333333333335,
+          "noisy_wilson_95": [
+            0.020309550067481464,
+            0.02566252151591891
+          ]
+        },
+        {
+          "name": "explorat\u00f3rio 6",
+          "key": "control_exploratory_6",
+          "gamma": 2.6673327318360354,
+          "beta": 2.5976325604747865,
+          "p_opt_noiseless": 0.004356710304992156,
+          "p_opt_noisy": 0.021916666666666668,
+          "p_exact_opt_noisy": 0.007833333333333333,
+          "noisy_wilson_95": [
+            0.01944603100466565,
+            0.024693293947127565
+          ]
+        },
+        {
+          "name": "explorat\u00f3rio 7",
+          "key": "control_exploratory_7",
+          "gamma": 0.7778706632954712,
+          "beta": 0.7013258912043887,
+          "p_opt_noiseless": 0.0024493796822271214,
+          "p_opt_noisy": 0.06283333333333334,
+          "p_exact_opt_noisy": 0.006083333333333333,
+          "noisy_wilson_95": [
+            0.058629964790303,
+            0.06731650526322797
+          ]
+        },
+        {
+          "name": "explorat\u00f3rio 8",
+          "key": "control_exploratory_8",
+          "gamma": 3.9422792042551404,
+          "beta": 2.977315451364281,
+          "p_opt_noiseless": 0.01166285843404581,
+          "p_opt_noisy": 0.050666666666666665,
+          "p_exact_opt_noisy": 0.014083333333333333,
+          "noisy_wilson_95": [
+            0.046884464641346504,
+            0.05473645921085307
+          ]
+        },
+        {
+          "name": "explorat\u00f3rio 9",
+          "key": "control_exploratory_9",
+          "gamma": 3.6260447674834833,
+          "beta": 1.246208464985403,
+          "p_opt_noiseless": 0.017869776865899027,
+          "p_opt_noisy": 0.06308333333333334,
+          "p_exact_opt_noisy": 0.016416666666666666,
+          "noisy_wilson_95": [
+            0.05887184432137341,
+            0.06757446572259587
+          ]
+        },
+        {
+          "name": "explorat\u00f3rio 10",
+          "key": "control_exploratory_10",
+          "gamma": 6.133991735520491,
+          "beta": 0.14634380721326276,
+          "p_opt_noiseless": 0.015435107401980824,
+          "p_opt_noisy": 0.06291666666666666,
+          "p_exact_opt_noisy": 0.015,
+          "noisy_wilson_95": [
+            0.05871058913660592,
+            0.06740249424707113
+          ]
+        },
+        {
+          "name": "explorat\u00f3rio 11",
+          "key": "control_exploratory_11",
+          "gamma": 5.393916408571764,
+          "beta": 0.909834406350977,
+          "p_opt_noiseless": 0.006542832194480501,
+          "p_opt_noisy": 0.04825,
+          "p_exact_opt_noisy": 0.007666666666666666,
+          "noisy_wilson_95": [
+            0.04455832069685558,
+            0.05223081658110695
+          ]
+        },
+        {
+          "name": "explorat\u00f3rio 12",
+          "key": "control_exploratory_12",
+          "gamma": 0.906381420237418,
+          "beta": 0.3700552297969019,
+          "p_opt_noiseless": 0.010053538668307169,
+          "p_opt_noisy": 0.07825,
+          "p_exact_opt_noisy": 0.010416666666666666,
+          "noisy_wilson_95": [
+            0.07357869969069095,
+            0.08319123643986953
+          ]
+        },
+        {
+          "name": "explorat\u00f3rio 13",
+          "key": "control_exploratory_13",
+          "gamma": 1.9382484647292315,
+          "beta": 2.563936574212476,
+          "p_opt_noiseless": 0.0010563656414550628,
+          "p_opt_noisy": 0.03891666666666667,
+          "p_exact_opt_noisy": 0.004666666666666667,
+          "noisy_wilson_95": [
+            0.035601393973246506,
+            0.04252705032835222
+          ]
+        },
+        {
+          "name": "explorat\u00f3rio 14",
+          "key": "control_exploratory_14",
+          "gamma": 1.1355373349578397,
+          "beta": 1.8271508014886253,
+          "p_opt_noiseless": 0.04434738509760787,
+          "p_opt_noisy": 0.07291666666666667,
+          "p_exact_opt_noisy": 0.03183333333333333,
+          "noisy_wilson_95": [
+            0.06840017943691111,
+            0.07770650356429863
+          ]
+        },
+        {
+          "name": "explorat\u00f3rio 15",
+          "key": "control_exploratory_15",
+          "gamma": 4.014411720516141,
+          "beta": 1.1699213844420484,
+          "p_opt_noiseless": 0.00325122375268653,
+          "p_opt_noisy": 0.04958333333333333,
+          "p_exact_opt_noisy": 0.00625,
+          "noisy_wilson_95": [
+            0.045841394667161035,
+            0.053613555893139174
+          ]
+        },
+        {
+          "name": "explorat\u00f3rio 16",
+          "key": "control_exploratory_16",
+          "gamma": 3.441579979035226,
+          "beta": 0.19725738250262537,
+          "p_opt_noiseless": 0.018100758019340985,
+          "p_opt_noisy": 0.06575,
+          "p_exact_opt_noisy": 0.0175,
+          "noisy_wilson_95": [
+            0.06145307979360592,
+            0.07032485681503872
+          ]
+        },
+        {
+          "name": "explorat\u00f3rio 17",
+          "key": "control_exploratory_17",
+          "gamma": 0.37448519542254627,
+          "beta": 0.6470383791360063,
+          "p_opt_noiseless": 0.0010021343746347642,
+          "p_opt_noisy": 0.030833333333333334,
+          "p_exact_opt_noisy": 0.00375,
+          "noisy_wilson_95": [
+            0.027887420307651754,
+            0.034079530969774736
+          ]
+        },
+        {
+          "name": "explorat\u00f3rio 18",
+          "key": "control_exploratory_18",
+          "gamma": 4.275079114501182,
+          "beta": 1.3433208462225172,
+          "p_opt_noiseless": 0.00726108132581146,
+          "p_opt_noisy": 0.056666666666666664,
+          "p_exact_opt_noisy": 0.01,
+          "noisy_wilson_95": [
+            0.05267007245848373,
+            0.06094701116423543
+          ]
+        },
+        {
+          "name": "explorat\u00f3rio 19",
+          "key": "control_exploratory_19",
+          "gamma": 1.9738448852034987,
+          "beta": 1.839596848617947,
+          "p_opt_noiseless": 0.06128605295805336,
+          "p_opt_noisy": 0.12666666666666668,
+          "p_exact_opt_noisy": 0.04566666666666667,
+          "noisy_wilson_95": [
+            0.1208350480880559,
+            0.1327372328573918
+          ]
+        },
+        {
+          "name": "oracle_P_opt",
+          "key": "oracle",
+          "gamma": 0.4908738521234052,
+          "beta": 2.748893571891069,
+          "p_opt_noiseless": 0.0907360630605316,
+          "p_opt_noisy": 0.09575,
+          "p_exact_opt_noisy": 0.06375,
+          "noisy_wilson_95": [
+            0.09061395115185616,
+            0.10114478430938645
+          ]
+        },
+        {
+          "name": "energy",
+          "key": "energy",
+          "gamma": 0.2945243112740431,
+          "beta": 2.748893571891069,
+          "p_opt_noiseless": 0.07651467190683695,
+          "p_opt_noisy": 0.10475,
+          "p_exact_opt_noisy": 0.054,
+          "noisy_wilson_95": [
+            0.09939683679930583,
+            0.11035613831771615
+          ]
+        }
+      ],
+      "mean_noiseless": 0.014833763342929773,
+      "mean_noisy": 0.06223333333333333,
+      "mean_noisy_exact": 0.014316666666666667,
+      "n_noisy_greater": 20,
+      "n_noisy_exact_greater": 12,
+      "n_pass_noisy_ratio": 17
+    }
+  },
+  "F1": {
+    "physical_layout": [
+      10,
+      9,
+      5,
+      11,
+      15,
+      4,
+      14,
+      8,
+      6,
+      16,
+      19,
+      1
+    ],
+    "shots": 12000,
+    "p0": 0.000244140625,
+    "D1_measure_only": {
+      "metrics": {
+        "exact_optimal_count": 0,
+        "p_exact_opt": 0.0,
+        "p_exact_opt_wilson_95": [
+          0.0,
+          0.0003200191233674895
+        ],
+        "shots": 12000,
+        "optimal_count": 0,
+        "p_opt": 0.0,
+        "p_opt_wilson_95": [
+          0.0,
+          0.0003200191233674895
+        ],
+        "feasible_count": 0,
+        "feasible_rate": 0.0,
+        "mean_qubo_energy": 92.3,
+        "mean_optimality_gap_feasible": null
+      },
+      "top5": [
+        {
+          "bitstring": "000000000000",
+          "count": 8844,
+          "frequency": 0.737,
+          "is_optimum": false
+        },
+        {
+          "bitstring": "010000000000",
+          "count": 278,
+          "frequency": 0.023166666666666665,
+          "is_optimum": false
+        },
+        {
+          "bitstring": "000000001000",
+          "count": 277,
+          "frequency": 0.023083333333333334,
+          "is_optimum": false
+        },
+        {
+          "bitstring": "000000000100",
+          "count": 270,
+          "frequency": 0.0225,
+          "is_optimum": false
+        },
+        {
+          "bitstring": "100000000000",
+          "count": 239,
+          "frequency": 0.019916666666666666,
+          "is_optimum": false
+        }
+      ],
+      "p1_per_variable": [
+        0.026166666666666668,
+        0.019916666666666666,
+        0.02725,
+        0.03233333333333333,
+        0.021583333333333333,
+        0.025833333333333333,
+        0.024833333333333332,
+        0.023166666666666665,
+        0.023916666666666666,
+        0.02025,
+        0.028666666666666667,
+        0.02725
+      ],
+      "cz": 0
+    },
+    "D2_hadamard_uniform": {
+      "metrics": {
+        "exact_optimal_count": 1,
+        "p_exact_opt": 8.333333333333333e-05,
+        "p_exact_opt_wilson_95": [
+          1.4710531040911548e-05,
+          0.00047192192247268335
+        ],
+        "shots": 12000,
+        "optimal_count": 37,
+        "p_opt": 0.0030833333333333333,
+        "p_opt_wilson_95": [
+          0.0022378804410873336,
+          0.004246831897686056
+        ],
+        "feasible_count": 165,
+        "feasible_rate": 0.01375,
+        "mean_qubo_energy": 307.66025,
+        "mean_optimality_gap_feasible": 4.5636363636363635
+      },
+      "top5": [
+        {
+          "bitstring": "011001001001",
+          "count": 20,
+          "frequency": 0.0016666666666666668,
+          "is_optimum": false
+        },
+        {
+          "bitstring": "100010100011",
+          "count": 18,
+          "frequency": 0.0015,
+          "is_optimum": false
+        },
+        {
+          "bitstring": "000101100001",
+          "count": 15,
+          "frequency": 0.00125,
+          "is_optimum": false
+        },
+        {
+          "bitstring": "000110011000",
+          "count": 15,
+          "frequency": 0.00125,
+          "is_optimum": false
+        },
+        {
+          "bitstring": "010001011000",
+          "count": 15,
+          "frequency": 0.00125,
+          "is_optimum": false
+        }
+      ],
+      "p1_per_variable": [
+        0.5014166666666666,
+        0.497,
+        0.50125,
+        0.501,
+        0.4940833333333333,
+        0.5053333333333333,
+        0.5013333333333333,
+        0.4866666666666667,
+        0.5089166666666667,
+        0.49525,
+        0.4990833333333333,
+        0.5035
+      ],
+      "cz": 0,
+      "tv_distance_to_uniform": 0.36893945312499166,
+      "tv_sampling_baseline_ideal_uniform": 0.22684505208333616
+    },
+    "D3_qaoa_then_inverse": {
+      "metrics": {
+        "exact_optimal_count": 0,
+        "p_exact_opt": 0.0,
+        "p_exact_opt_wilson_95": [
+          0.0,
+          0.0003200191233674895
+        ],
+        "shots": 12000,
+        "optimal_count": 18,
+        "p_opt": 0.0015,
+        "p_opt_wilson_95": [
+          0.000949066082902604,
+          0.002369992983094783
+        ],
+        "feasible_count": 144,
+        "feasible_rate": 0.012,
+        "mean_qubo_energy": 238.08783333333332,
+        "mean_optimality_gap_feasible": 5.111111111111111
+      },
+      "top5": [
+        {
+          "bitstring": "000000000000",
+          "count": 209,
+          "frequency": 0.017416666666666667,
+          "is_optimum": false
+        },
+        {
+          "bitstring": "000000000100",
+          "count": 90,
+          "frequency": 0.0075,
+          "is_optimum": false
+        },
+        {
+          "bitstring": "000000000010",
+          "count": 85,
+          "frequency": 0.007083333333333333,
+          "is_optimum": false
+        },
+        {
+          "bitstring": "000000000001",
+          "count": 82,
+          "frequency": 0.006833333333333334,
+          "is_optimum": false
+        },
+        {
+          "bitstring": "000000001000",
+          "count": 75,
+          "frequency": 0.00625,
+          "is_optimum": false
+        }
+      ],
+      "p1_per_variable": [
+        0.39841666666666664,
+        0.3948333333333333,
+        0.3586666666666667,
+        0.42,
+        0.38025,
+        0.32858333333333334,
+        0.31,
+        0.31966666666666665,
+        0.3243333333333333,
+        0.14066666666666666,
+        0.3278333333333333,
+        0.20016666666666666
+      ],
+      "cz_forward": 145,
+      "cz_composite": 290,
+      "oracle_selected_cz": 145,
+      "forward_cz_equals_oracle_cz": true,
+      "forward_source": "circuito oracle transpilado, sem medi\u00e7\u00f5es finais",
+      "cross_check_retranspile_with_fixed_layout_cz": 145,
+      "ideal_return_probability": 0.9999999999999967,
+      "noisy_probability_of_initial_state": 0.017416666666666667,
+      "transpile": {
+        "optimization_level_forward": 3,
+        "seed": 11,
+        "composite_transpiled_again": false
+      }
+    },
+    "controls": {
+      "rows": [
+        {
+          "name": "controle confirmat\u00f3rio",
+          "key": "control",
+          "gamma": 2.034701269983068,
+          "beta": 0.4739066566013042,
+          "p_opt_noiseless": 0.0012829876105750117,
+          "p_opt_noisy": 0.0015,
+          "p_exact_opt_noisy": 0.0,
+          "noisy_wilson_95": [
+            0.000949066082902604,
+            0.002369992983094783
+          ]
+        },
+        {
+          "name": "explorat\u00f3rio 1",
+          "key": "control_exploratory_1",
+          "gamma": 4.089941916940695,
+          "beta": 0.22756530604807662,
+          "p_opt_noiseless": 0.0028893653310935203,
+          "p_opt_noisy": 0.006083333333333333,
+          "p_exact_opt_noisy": 0.00025,
+          "noisy_wilson_95": [
+            0.004841423286362103,
+            0.0076413689376710805
+          ]
+        },
+        {
+          "name": "explorat\u00f3rio 2",
+          "key": "control_exploratory_2",
+          "gamma": 3.3670459358417375,
+          "beta": 1.148845614871787,
+          "p_opt_noiseless": 0.0005632079357465428,
+          "p_opt_noisy": 0.0020833333333333333,
+          "p_exact_opt_noisy": 0.0,
+          "noisy_wilson_95": [
+            0.0014115879377076224,
+            0.0030737644393125027
+          ]
+        },
+        {
+          "name": "explorat\u00f3rio 3",
+          "key": "control_exploratory_3",
+          "gamma": 0.3644179919766519,
+          "beta": 1.594156371556833,
+          "p_opt_noiseless": 0.0002822363345646382,
+          "p_opt_noisy": 0.004,
+          "p_exact_opt_noisy": 0.00025,
+          "noisy_wilson_95": [
+            0.0030184877402235125,
+            0.005298971230157037
+          ]
+        },
+        {
+          "name": "explorat\u00f3rio 4",
+          "key": "control_exploratory_4",
+          "gamma": 0.2355921702057036,
+          "beta": 1.3623380940546748,
+          "p_opt_noiseless": 5.026389930013802e-05,
+          "p_opt_noisy": 0.001,
+          "p_exact_opt_noisy": 0.00025,
+          "noisy_wilson_95": [
+            0.0005721524337346754,
+            0.0017472266513860791
+          ]
+        },
+        {
+          "name": "explorat\u00f3rio 5",
+          "key": "control_exploratory_5",
+          "gamma": 0.4389145710308522,
+          "beta": 0.28498333630607936,
+          "p_opt_noiseless": 1.1690963117076192e-05,
+          "p_opt_noisy": 0.00025,
+          "p_exact_opt_noisy": 0.0,
+          "noisy_wilson_95": [
+            8.502612075945309e-05,
+            0.0007348329930463527
+          ]
+        },
+        {
+          "name": "explorat\u00f3rio 6",
+          "key": "control_exploratory_6",
+          "gamma": 2.6673327318360354,
+          "beta": 2.5976325604747865,
+          "p_opt_noiseless": 0.001886956527848352,
+          "p_opt_noisy": 0.0033333333333333335,
+          "p_exact_opt_noisy": 0.00075,
+          "noisy_wilson_95": [
+            0.0024489940997736845,
+            0.004535558229438022
+          ]
+        },
+        {
+          "name": "explorat\u00f3rio 7",
+          "key": "control_exploratory_7",
+          "gamma": 0.7778706632954712,
+          "beta": 0.7013258912043887,
+          "p_opt_noiseless": 1.2413049318807718e-05,
+          "p_opt_noisy": 0.0,
+          "p_exact_opt_noisy": 0.0,
+          "noisy_wilson_95": [
+            0.0,
+            0.0003200191233674895
+          ]
+        },
+        {
+          "name": "explorat\u00f3rio 8",
+          "key": "control_exploratory_8",
+          "gamma": 3.9422792042551404,
+          "beta": 2.977315451364281,
+          "p_opt_noiseless": 2.0211048904980038e-07,
+          "p_opt_noisy": 0.0005,
+          "p_exact_opt_noisy": 0.0,
+          "noisy_wilson_95": [
+            0.00022917399417092017,
+            0.0010905251100732018
+          ]
+        },
+        {
+          "name": "explorat\u00f3rio 9",
+          "key": "control_exploratory_9",
+          "gamma": 3.6260447674834833,
+          "beta": 1.246208464985403,
+          "p_opt_noiseless": 0.000931531596658019,
+          "p_opt_noisy": 0.004083333333333333,
+          "p_exact_opt_noisy": 0.00025,
+          "noisy_wilson_95": [
+            0.0030902568904044997,
+            0.005393815410122155
+          ]
+        },
+        {
+          "name": "explorat\u00f3rio 10",
+          "key": "control_exploratory_10",
+          "gamma": 6.133991735520491,
+          "beta": 0.14634380721326276,
+          "p_opt_noiseless": 8.652379556606755e-06,
+          "p_opt_noisy": 0.00125,
+          "p_exact_opt_noisy": 0.0,
+          "noisy_wilson_95": [
+            0.0007576900037269829,
+            0.002061529071832088
+          ]
+        },
+        {
+          "name": "explorat\u00f3rio 11",
+          "key": "control_exploratory_11",
+          "gamma": 5.393916408571764,
+          "beta": 0.909834406350977,
+          "p_opt_noiseless": 1.5311298747304155e-07,
+          "p_opt_noisy": 0.00025,
+          "p_exact_opt_noisy": 0.0,
+          "noisy_wilson_95": [
+            8.502612075945309e-05,
+            0.0007348329930463527
+          ]
+        },
+        {
+          "name": "explorat\u00f3rio 12",
+          "key": "control_exploratory_12",
+          "gamma": 0.906381420237418,
+          "beta": 0.3700552297969019,
+          "p_opt_noiseless": 1.3648519003692968e-07,
+          "p_opt_noisy": 0.00025,
+          "p_exact_opt_noisy": 0.0,
+          "noisy_wilson_95": [
+            8.502612075945309e-05,
+            0.0007348329930463527
+          ]
+        },
+        {
+          "name": "explorat\u00f3rio 13",
+          "key": "control_exploratory_13",
+          "gamma": 1.9382484647292315,
+          "beta": 2.563936574212476,
+          "p_opt_noiseless": 0.0009751380548042686,
+          "p_opt_noisy": 0.002,
+          "p_exact_opt_noisy": 0.0,
+          "noisy_wilson_95": [
+            0.0013444113556504364,
+            0.0029743276912235833
+          ]
+        },
+        {
+          "name": "explorat\u00f3rio 14",
+          "key": "control_exploratory_14",
+          "gamma": 1.1355373349578397,
+          "beta": 1.8271508014886253,
+          "p_opt_noiseless": 0.003555234854832073,
+          "p_opt_noisy": 0.009,
+          "p_exact_opt_noisy": 0.00075,
+          "noisy_wilson_95": [
+            0.0074603853881453006,
+            0.010853873391001571
+          ]
+        },
+        {
+          "name": "explorat\u00f3rio 15",
+          "key": "control_exploratory_15",
+          "gamma": 4.014411720516141,
+          "beta": 1.1699213844420484,
+          "p_opt_noiseless": 0.003179210687385049,
+          "p_opt_noisy": 0.006416666666666667,
+          "p_exact_opt_noisy": 0.00075,
+          "noisy_wilson_95": [
+            0.005137532020134802,
+            0.008011713524482805
+          ]
+        },
+        {
+          "name": "explorat\u00f3rio 16",
+          "key": "control_exploratory_16",
+          "gamma": 3.441579979035226,
+          "beta": 0.19725738250262537,
+          "p_opt_noiseless": 0.0016444706515683616,
+          "p_opt_noisy": 0.004333333333333333,
+          "p_exact_opt_noisy": 0.001,
+          "noisy_wilson_95": [
+            0.003306248979634473,
+            0.005677663311330498
+          ]
+        },
+        {
+          "name": "explorat\u00f3rio 17",
+          "key": "control_exploratory_17",
+          "gamma": 0.37448519542254627,
+          "beta": 0.6470383791360063,
+          "p_opt_noiseless": 1.6565540493976322e-05,
+          "p_opt_noisy": 0.0,
+          "p_exact_opt_noisy": 0.0,
+          "noisy_wilson_95": [
+            0.0,
+            0.0003200191233674895
+          ]
+        },
+        {
+          "name": "explorat\u00f3rio 18",
+          "key": "control_exploratory_18",
+          "gamma": 4.275079114501182,
+          "beta": 1.3433208462225172,
+          "p_opt_noiseless": 0.0015929212516718261,
+          "p_opt_noisy": 0.0028333333333333335,
+          "p_exact_opt_noisy": 0.00075,
+          "noisy_wilson_95": [
+            0.0020283482522974925,
+            0.003956524096037581
+          ]
+        },
+        {
+          "name": "explorat\u00f3rio 19",
+          "key": "control_exploratory_19",
+          "gamma": 1.9738448852034987,
+          "beta": 1.839596848617947,
+          "p_opt_noiseless": 0.00012361326193554442,
+          "p_opt_noisy": 0.0014166666666666668,
+          "p_exact_opt_noisy": 0.0,
+          "noisy_wilson_95": [
+            0.0008847199065949998,
+            0.0022677258292562816
+          ]
+        },
+        {
+          "name": "oracle_P_opt",
+          "key": "oracle",
+          "gamma": 0.9817477042468103,
+          "beta": 2.012582793705961,
+          "p_opt_noiseless": 0.011232049557799696,
+          "p_opt_noisy": 0.0095,
+          "p_exact_opt_noisy": 0.00425,
+          "noisy_wilson_95": [
+            0.007914574668022386,
+            0.011399364092001119
+          ]
+        },
+        {
+          "name": "energy",
+          "key": "energy",
+          "gamma": 0.4908738521234052,
+          "beta": 2.6998061866787286,
+          "p_opt_noiseless": 0.006197669812033498,
+          "p_opt_noisy": 0.0075,
+          "p_exact_opt_noisy": 0.00125,
+          "noisy_wilson_95": [
+            0.006106163937975494,
+            0.009209054898541482
+          ]
+        }
+      ],
+      "mean_noiseless": 0.0009503475819568185,
+      "mean_noisy": 0.002529166666666667,
+      "mean_noisy_exact": 0.00025,
+      "n_noisy_greater": 18,
+      "n_noisy_exact_greater": 1,
+      "n_pass_noisy_ratio": 15
+    }
+  }
+}

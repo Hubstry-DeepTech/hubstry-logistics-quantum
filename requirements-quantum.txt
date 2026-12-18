@@ -1,0 +1,7 @@
+# Pilha offline IQM-01. As versões diretas são fixadas para reprodução.
+# iqm-station-control-client 15.0.0 evita a incompatibilidade de API da 15.1.x
+# com IQMFakeGarnet exposto por iqm-client 37.0.0.
+iqm-client[qiskit]==37.0.0
+qiskit==1.4.6
+qiskit-aer==0.15.1
+iqm-station-control-client==15.0.0

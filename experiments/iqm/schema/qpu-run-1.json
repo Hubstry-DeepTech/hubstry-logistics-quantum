@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "hubstry.qpu-run/1",
+  "type": "object",
+  "required": ["experiment_id", "preregistration_creation_commit", "generator_commit", "backend", "instances", "credits_consumed", "hardware_access", "python_socket_guard_active"],
+  "properties": {
+    "experiment_id": {"type": "string"},
+    "preregistration_creation_commit": {"type": "string"},
+    "generator_commit": {"type": "string"},
+    "run_id": {"type": ["string", "null"]},
+    "head_sha": {"type": ["string", "null"]},
+    "executed_sha": {"type": "string"},
+    "backend": {"type": "object"},
+    "instances": {"type": "object"},
+    "credits_consumed": {"const": 0},
+    "hardware_access": {"const": false},
+    "python_socket_guard_active": {"const": true}
+  }
+}
