@@ -1,0 +1,928 @@
+{
+  "F0": {
+    "oracle": {
+      "exact_optimal_count": 765,
+      "p_exact_opt": 0.06375,
+      "p_exact_opt_wilson_95": [
+        0.059516951040031886,
+        0.06826226564510623
+      ],
+      "shots": 12000,
+      "optimal_count": 1149,
+      "p_opt": 0.09575,
+      "p_opt_wilson_95": [
+        0.09061395115185616,
+        0.10114478430938645
+      ],
+      "feasible_count": 2198,
+      "feasible_rate": 0.18316666666666667,
+      "mean_qubo_energy": 51.28008333333333,
+      "mean_optimality_gap_feasible": 1.9090081892629662
+    },
+    "energy": {
+      "exact_optimal_count": 648,
+      "p_exact_opt": 0.054,
+      "p_exact_opt_wilson_95": [
+        0.05009696181168616,
+        0.058188495246357635
+      ],
+      "shots": 12000,
+      "optimal_count": 1257,
+      "p_opt": 0.10475,
+      "p_opt_wilson_95": [
+        0.09939683679930583,
+        0.11035613831771615
+      ],
+      "feasible_count": 2442,
+      "feasible_rate": 0.2035,
+      "mean_qubo_energy": 48.45433333333333,
+      "mean_optimality_gap_feasible": 1.941031941031941
+    },
+    "control_confirmatory": {
+      "exact_optimal_count": 233,
+      "p_exact_opt": 0.019416666666666665,
+      "p_exact_opt_wilson_95": [
+        0.01709726451724395,
+        0.02204366053016609
+      ],
+      "shots": 12000,
+      "optimal_count": 1300,
+      "p_opt": 0.10833333333333334,
+      "p_opt_wilson_95": [
+        0.10289731922306995,
+        0.11402002909023458
+      ],
+      "feasible_count": 2732,
+      "feasible_rate": 0.22766666666666666,
+      "mean_qubo_energy": 80.12783333333333,
+      "mean_optimality_gap_feasible": 2.096632503660322
+    },
+    "controls_exploratory": {
+      "control_exploratory_1": {
+        "exact_optimal_count": 167,
+        "p_exact_opt": 0.013916666666666667,
+        "p_exact_opt_wilson_95": [
+          0.011970837879486558,
+          0.01617360737828054
+        ],
+        "shots": 12000,
+        "optimal_count": 944,
+        "p_opt": 0.07866666666666666,
+        "p_opt_wilson_95": [
+          0.07398355602549449,
+          0.08361944675579651
+        ],
+        "feasible_count": 1809,
+        "feasible_rate": 0.15075,
+        "mean_qubo_energy": 71.56091666666667,
+        "mean_optimality_gap_feasible": 1.9126589275843007
+      },
+      "control_exploratory_2": {
+        "exact_optimal_count": 267,
+        "p_exact_opt": 0.02225,
+        "p_exact_opt_wilson_95": [
+          0.019759903870314434,
+          0.025045874402063198
+        ],
+        "shots": 12000,
+        "optimal_count": 661,
+        "p_opt": 0.05508333333333333,
+        "p_opt_wilson_95": [
+          0.0511419670124194,
+          0.05930946333752376
+        ],
+        "feasible_count": 1484,
+        "feasible_rate": 0.12366666666666666,
+        "mean_qubo_energy": 76.99225,
+        "mean_optimality_gap_feasible": 2.2183288409703503
+      },
+      "control_exploratory_3": {
+        "exact_optimal_count": 173,
+        "p_exact_opt": 0.014416666666666666,
+        "p_exact_opt_wilson_95": [
+          0.012434015831444038,
+          0.016710109407199688
+        ],
+        "shots": 12000,
+        "optimal_count": 675,
+        "p_opt": 0.05625,
+        "p_opt_wilson_95": [
+          0.05226785019708424,
+          0.0605161667749044
+        ],
+        "feasible_count": 1342,
+        "feasible_rate": 0.11183333333333334,
+        "mean_qubo_energy": 75.87933333333334,
+        "mean_optimality_gap_feasible": 1.9880774962742176
+      },
+      "control_exploratory_4": {
+        "exact_optimal_count": 202,
+        "p_exact_opt": 0.016833333333333332,
+        "p_exact_opt_wilson_95": [
+          0.014681396619878235,
+          0.01929451519300254
+        ],
+        "shots": 12000,
+        "optimal_count": 1131,
+        "p_opt": 0.09425,
+        "p_opt_wilson_95": [
+          0.0891514720130622,
+          0.09960822350555051
+        ],
+        "feasible_count": 2249,
+        "feasible_rate": 0.18741666666666668,
+        "mean_qubo_energy": 74.03575,
+        "mean_optimality_gap_feasible": 1.9884393063583814
+      },
+      "control_exploratory_5": {
+        "exact_optimal_count": 28,
+        "p_exact_opt": 0.0023333333333333335,
+        "p_exact_opt_wilson_95": [
+          0.0016149096696278793,
+          0.003370282697830562
+        ],
+        "shots": 12000,
+        "optimal_count": 274,
+        "p_opt": 0.022833333333333334,
+        "p_opt_wilson_95": [
+          0.020309550067481464,
+          0.02566252151591891
+        ],
+        "feasible_count": 555,
+        "feasible_rate": 0.04625,
+        "mean_qubo_energy": 107.86591666666666,
+        "mean_optimality_gap_feasible": 2.0252252252252254
+      },
+      "control_exploratory_6": {
+        "exact_optimal_count": 94,
+        "p_exact_opt": 0.007833333333333333,
+        "p_exact_opt_wilson_95": [
+          0.006405911205838101,
+          0.009575760951263295
+        ],
+        "shots": 12000,
+        "optimal_count": 263,
+        "p_opt": 0.021916666666666668,
+        "p_opt_wilson_95": [
+          0.01944603100466565,
+          0.024693293947127565
+        ],
+        "feasible_count": 666,
+        "feasible_rate": 0.0555,
+        "mean_qubo_energy": 64.22725,
+        "mean_optimality_gap_feasible": 2.4204204204204203
+      },
+      "control_exploratory_7": {
+        "exact_optimal_count": 73,
+        "p_exact_opt": 0.006083333333333333,
+        "p_exact_opt_wilson_95": [
+          0.004841423286362103,
+          0.0076413689376710805
+        ],
+        "shots": 12000,
+        "optimal_count": 754,
+        "p_opt": 0.06283333333333334,
+        "p_opt_wilson_95": [
+          0.058629964790303,
+          0.06731650526322797
+        ],
+        "feasible_count": 1506,
+        "feasible_rate": 0.1255,
+        "mean_qubo_energy": 89.79866666666666,
+        "mean_optimality_gap_feasible": 1.99734395750332
+      },
+      "control_exploratory_8": {
+        "exact_optimal_count": 169,
+        "p_exact_opt": 0.014083333333333333,
+        "p_exact_opt_wilson_95": [
+          0.012125155668115008,
+          0.0163525162499443
+        ],
+        "shots": 12000,
+        "optimal_count": 608,
+        "p_opt": 0.050666666666666665,
+        "p_opt_wilson_95": [
+          0.046884464641346504,
+          0.05473645921085307
+        ],
+        "feasible_count": 1266,
+        "feasible_rate": 0.1055,
+        "mean_qubo_energy": 77.42475,
+        "mean_optimality_gap_feasible": 2.0789889415481833
+      },
+      "control_exploratory_9": {
+        "exact_optimal_count": 197,
+        "p_exact_opt": 0.016416666666666666,
+        "p_exact_opt_wilson_95": [
+          0.014292969313565608,
+          0.018849875848584642
+        ],
+        "shots": 12000,
+        "optimal_count": 757,
+        "p_opt": 0.06308333333333334,
+        "p_opt_wilson_95": [
+          0.05887184432137341,
+          0.06757446572259587
+        ],
+        "feasible_count": 1506,
+        "feasible_rate": 0.1255,
+        "mean_qubo_energy": 75.273,
+        "mean_optimality_gap_feasible": 1.9893758300132802
+      },
+      "control_exploratory_10": {
+        "exact_optimal_count": 180,
+        "p_exact_opt": 0.015,
+        "p_exact_opt_wilson_95": [
+          0.012975215589808225,
+          0.01733520295985824
+        ],
+        "shots": 12000,
+        "optimal_count": 755,
+        "p_opt": 0.06291666666666666,
+        "p_opt_wilson_95": [
+          0.05871058913660592,
+          0.06740249424707113
+        ],
+        "feasible_count": 1515,
+        "feasible_rate": 0.12625,
+        "mean_qubo_energy": 75.50316666666667,
+        "mean_optimality_gap_feasible": 2.0066006600660065
+      },
+      "control_exploratory_11": {
+        "exact_optimal_count": 92,
+        "p_exact_opt": 0.007666666666666666,
+        "p_exact_opt_wilson_95": [
+          0.006255945396724701,
+          0.009392500100084484
+        ],
+        "shots": 12000,
+        "optimal_count": 579,
+        "p_opt": 0.04825,
+        "p_opt_wilson_95": [
+          0.04455832069685558,
+          0.05223081658110695
+        ],
+        "feasible_count": 990,
+        "feasible_rate": 0.0825,
+        "mean_qubo_energy": 86.39641666666667,
+        "mean_optimality_gap_feasible": 1.6606060606060606
+      },
+      "control_exploratory_12": {
+        "exact_optimal_count": 125,
+        "p_exact_opt": 0.010416666666666666,
+        "p_exact_opt_wilson_95": [
+          0.008750335395789517,
+          0.012396349995841147
+        ],
+        "shots": 12000,
+        "optimal_count": 939,
+        "p_opt": 0.07825,
+        "p_opt_wilson_95": [
+          0.07357869969069095,
+          0.08319123643986953
+        ],
+        "feasible_count": 1846,
+        "feasible_rate": 0.15383333333333332,
+        "mean_qubo_energy": 78.82716666666667,
+        "mean_optimality_gap_feasible": 1.9653304442036836
+      },
+      "control_exploratory_13": {
+        "exact_optimal_count": 56,
+        "p_exact_opt": 0.004666666666666667,
+        "p_exact_opt_wilson_95": [
+          0.0035957192492918986,
+          0.006054646362257495
+        ],
+        "shots": 12000,
+        "optimal_count": 467,
+        "p_opt": 0.03891666666666667,
+        "p_opt_wilson_95": [
+          0.035601393973246506,
+          0.04252705032835222
+        ],
+        "feasible_count": 868,
+        "feasible_rate": 0.07233333333333333,
+        "mean_qubo_energy": 78.74416666666667,
+        "mean_optimality_gap_feasible": 1.847926267281106
+      },
+      "control_exploratory_14": {
+        "exact_optimal_count": 382,
+        "p_exact_opt": 0.03183333333333333,
+        "p_exact_opt_wilson_95": [
+          0.028839045696221245,
+          0.035127265542958495
+        ],
+        "shots": 12000,
+        "optimal_count": 875,
+        "p_opt": 0.07291666666666667,
+        "p_opt_wilson_95": [
+          0.06840017943691111,
+          0.07770650356429863
+        ],
+        "feasible_count": 1723,
+        "feasible_rate": 0.14358333333333334,
+        "mean_qubo_energy": 74.95916666666666,
+        "mean_optimality_gap_feasible": 1.9686593151479976
+      },
+      "control_exploratory_15": {
+        "exact_optimal_count": 75,
+        "p_exact_opt": 0.00625,
+        "p_exact_opt_wilson_95": [
+          0.004989353120902036,
+          0.00782666576342336
+        ],
+        "shots": 12000,
+        "optimal_count": 595,
+        "p_opt": 0.04958333333333333,
+        "p_opt_wilson_95": [
+          0.045841394667161035,
+          0.053613555893139174
+        ],
+        "feasible_count": 1049,
+        "feasible_rate": 0.08741666666666667,
+        "mean_qubo_energy": 84.0075,
+        "mean_optimality_gap_feasible": 1.73117254528122
+      },
+      "control_exploratory_16": {
+        "exact_optimal_count": 210,
+        "p_exact_opt": 0.0175,
+        "p_exact_opt_wilson_95": [
+          0.015303628290444337,
+          0.020005190163605288
+        ],
+        "shots": 12000,
+        "optimal_count": 789,
+        "p_opt": 0.06575,
+        "p_opt_wilson_95": [
+          0.06145307979360592,
+          0.07032485681503872
+        ],
+        "feasible_count": 1550,
+        "feasible_rate": 0.12916666666666668,
+        "mean_qubo_energy": 74.42516666666667,
+        "mean_optimality_gap_feasible": 1.9638709677419355
+      },
+      "control_exploratory_17": {
+        "exact_optimal_count": 45,
+        "p_exact_opt": 0.00375,
+        "p_exact_opt_wilson_95": [
+          0.002803914971109422,
+          0.005013704008832812
+        ],
+        "shots": 12000,
+        "optimal_count": 370,
+        "p_opt": 0.030833333333333334,
+        "p_opt_wilson_95": [
+          0.027887420307651754,
+          0.034079530969774736
+        ],
+        "feasible_count": 774,
+        "feasible_rate": 0.0645,
+        "mean_qubo_energy": 123.36191666666667,
+        "mean_optimality_gap_feasible": 2.0878552971576227
+      },
+      "control_exploratory_18": {
+        "exact_optimal_count": 120,
+        "p_exact_opt": 0.01,
+        "p_exact_opt_wilson_95": [
+          0.008369974599129817,
+          0.011943644141770321
+        ],
+        "shots": 12000,
+        "optimal_count": 680,
+        "p_opt": 0.056666666666666664,
+        "p_opt_wilson_95": [
+          0.05267007245848373,
+          0.06094701116423543
+        ],
+        "feasible_count": 1236,
+        "feasible_rate": 0.103,
+        "mean_qubo_energy": 86.20258333333334,
+        "mean_optimality_gap_feasible": 1.7993527508090614
+      },
+      "control_exploratory_19": {
+        "exact_optimal_count": 548,
+        "p_exact_opt": 0.04566666666666667,
+        "p_exact_opt_wilson_95": [
+          0.04207468803185297,
+          0.04954943601158029
+        ],
+        "shots": 12000,
+        "optimal_count": 1520,
+        "p_opt": 0.12666666666666668,
+        "p_opt_wilson_95": [
+          0.1208350480880559,
+          0.1327372328573918
+        ],
+        "feasible_count": 2891,
+        "feasible_rate": 0.24091666666666667,
+        "mean_qubo_energy": 59.056583333333336,
+        "mean_optimality_gap_feasible": 1.8969214804565895
+      }
+    },
+    "statistics": {
+      "alpha_per_test": 0.0025,
+      "H1_p_value": 0.0,
+      "H1_pass": true,
+      "H2_p_value": 0.9994068667427781,
+      "H2_pass": false
+    },
+    "gate": {
+      "cz_screening": true,
+      "noisy_ratio": true,
+      "eligible_local": true
+    },
+    "exploratory_post_hoc_exact_configuration": {
+      "note": "p\u00f3s-hoc, explorat\u00f3rio, N\u00c3O confirmat\u00f3rio; n\u00e3o altera H1, H2 nem o port\u00e3o",
+      "p0_exact": 0.015625,
+      "p_uniform_decoded_reference": 0.0625,
+      "uniform_decoded_over_p0": 4.0,
+      "oracle_p_exact_opt": 0.06375,
+      "control_p_exact_opt": 0.019416666666666665,
+      "binomial_vs_p0_p_value": 5.072250352338552e-225,
+      "fisher_oracle_vs_control_p_value": 1.1750043466276946e-69
+    },
+    "pipeline_comparison": {
+      "oracle": {
+        "cz": 34,
+        "two_qubit_depth": 30,
+        "depth": 55
+      },
+      "energy": {
+        "cz": 34,
+        "two_qubit_depth": 30,
+        "depth": 54
+      },
+      "control": {
+        "cz": 34,
+        "two_qubit_depth": 30,
+        "depth": 55
+      }
+    }
+  },
+  "F1": {
+    "oracle": {
+      "exact_optimal_count": 51,
+      "p_exact_opt": 0.00425,
+      "p_exact_opt_wilson_95": [
+        0.0032341408229146543,
+        0.005583158137904212
+      ],
+      "shots": 12000,
+      "optimal_count": 114,
+      "p_opt": 0.0095,
+      "p_opt_wilson_95": [
+        0.007914574668022386,
+        0.011399364092001119
+      ],
+      "feasible_count": 489,
+      "feasible_rate": 0.04075,
+      "mean_qubo_energy": 216.6355,
+      "mean_optimality_gap_feasible": 4.717791411042945
+    },
+    "energy": {
+      "exact_optimal_count": 15,
+      "p_exact_opt": 0.00125,
+      "p_exact_opt_wilson_95": [
+        0.0007576900037269829,
+        0.002061529071832088
+      ],
+      "shots": 12000,
+      "optimal_count": 90,
+      "p_opt": 0.0075,
+      "p_opt_wilson_95": [
+        0.006106163937975494,
+        0.009209054898541482
+      ],
+      "feasible_count": 484,
+      "feasible_rate": 0.04033333333333333,
+      "mean_qubo_energy": 151.86266666666666,
+      "mean_optimality_gap_feasible": 4.762396694214876
+    },
+    "control_confirmatory": {
+      "exact_optimal_count": 0,
+      "p_exact_opt": 0.0,
+      "p_exact_opt_wilson_95": [
+        0.0,
+        0.0003200191233674895
+      ],
+      "shots": 12000,
+      "optimal_count": 18,
+      "p_opt": 0.0015,
+      "p_opt_wilson_95": [
+        0.000949066082902604,
+        0.002369992983094783
+      ],
+      "feasible_count": 150,
+      "feasible_rate": 0.0125,
+      "mean_qubo_energy": 295.18375,
+      "mean_optimality_gap_feasible": 6.166666666666667
+    },
+    "controls_exploratory": {
+      "control_exploratory_1": {
+        "exact_optimal_count": 3,
+        "p_exact_opt": 0.00025,
+        "p_exact_opt_wilson_95": [
+          8.502612075945309e-05,
+          0.0007348329930463527
+        ],
+        "shots": 12000,
+        "optimal_count": 73,
+        "p_opt": 0.006083333333333333,
+        "p_opt_wilson_95": [
+          0.004841423286362103,
+          0.0076413689376710805
+        ],
+        "feasible_count": 399,
+        "feasible_rate": 0.03325,
+        "mean_qubo_energy": 272.7440833333333,
+        "mean_optimality_gap_feasible": 4.716791979949875
+      },
+      "control_exploratory_2": {
+        "exact_optimal_count": 0,
+        "p_exact_opt": 0.0,
+        "p_exact_opt_wilson_95": [
+          0.0,
+          0.0003200191233674895
+        ],
+        "shots": 12000,
+        "optimal_count": 25,
+        "p_opt": 0.0020833333333333333,
+        "p_opt_wilson_95": [
+          0.0014115879377076224,
+          0.0030737644393125027
+        ],
+        "feasible_count": 155,
+        "feasible_rate": 0.012916666666666667,
+        "mean_qubo_energy": 305.24041666666665,
+        "mean_optimality_gap_feasible": 5.180645161290323
+      },
+      "control_exploratory_3": {
+        "exact_optimal_count": 3,
+        "p_exact_opt": 0.00025,
+        "p_exact_opt_wilson_95": [
+          8.502612075945309e-05,
+          0.0007348329930463527
+        ],
+        "shots": 12000,
+        "optimal_count": 48,
+        "p_opt": 0.004,
+        "p_opt_wilson_95": [
+          0.0030184877402235125,
+          0.005298971230157037
+        ],
+        "feasible_count": 193,
+        "feasible_rate": 0.016083333333333335,
+        "mean_qubo_energy": 302.78833333333336,
+        "mean_optimality_gap_feasible": 4.3782383419689115
+      },
+      "control_exploratory_4": {
+        "exact_optimal_count": 3,
+        "p_exact_opt": 0.00025,
+        "p_exact_opt_wilson_95": [
+          8.502612075945309e-05,
+          0.0007348329930463527
+        ],
+        "shots": 12000,
+        "optimal_count": 12,
+        "p_opt": 0.001,
+        "p_opt_wilson_95": [
+          0.0005721524337346754,
+          0.0017472266513860791
+        ],
+        "feasible_count": 89,
+        "feasible_rate": 0.007416666666666667,
+        "mean_qubo_energy": 350.66833333333335,
+        "mean_optimality_gap_feasible": 5.831460674157303
+      },
+      "control_exploratory_5": {
+        "exact_optimal_count": 0,
+        "p_exact_opt": 0.0,
+        "p_exact_opt_wilson_95": [
+          0.0,
+          0.0003200191233674895
+        ],
+        "shots": 12000,
+        "optimal_count": 3,
+        "p_opt": 0.00025,
+        "p_opt_wilson_95": [
+          8.502612075945309e-05,
+          0.0007348329930463527
+        ],
+        "feasible_count": 39,
+        "feasible_rate": 0.00325,
+        "mean_qubo_energy": 466.4820833333333,
+        "mean_optimality_gap_feasible": 5.769230769230769
+      },
+      "control_exploratory_6": {
+        "exact_optimal_count": 9,
+        "p_exact_opt": 0.00075,
+        "p_exact_opt_wilson_95": [
+          0.00039463787482792753,
+          0.0014249012198545106
+        ],
+        "shots": 12000,
+        "optimal_count": 40,
+        "p_opt": 0.0033333333333333335,
+        "p_opt_wilson_95": [
+          0.0024489940997736845,
+          0.004535558229438022
+        ],
+        "feasible_count": 156,
+        "feasible_rate": 0.013,
+        "mean_qubo_energy": 303.8521666666667,
+        "mean_optimality_gap_feasible": 4.538461538461538
+      },
+      "control_exploratory_7": {
+        "exact_optimal_count": 0,
+        "p_exact_opt": 0.0,
+        "p_exact_opt_wilson_95": [
+          0.0,
+          0.0003200191233674895
+        ],
+        "shots": 12000,
+        "optimal_count": 0,
+        "p_opt": 0.0,
+        "p_opt_wilson_95": [
+          0.0,
+          0.0003200191233674895
+        ],
+        "feasible_count": 16,
+        "feasible_rate": 0.0013333333333333333,
+        "mean_qubo_energy": 574.89275,
+        "mean_optimality_gap_feasible": 6.25
+      },
+      "control_exploratory_8": {
+        "exact_optimal_count": 0,
+        "p_exact_opt": 0.0,
+        "p_exact_opt_wilson_95": [
+          0.0,
+          0.0003200191233674895
+        ],
+        "shots": 12000,
+        "optimal_count": 6,
+        "p_opt": 0.0005,
+        "p_opt_wilson_95": [
+          0.00022917399417092017,
+          0.0010905251100732018
+        ],
+        "feasible_count": 76,
+        "feasible_rate": 0.006333333333333333,
+        "mean_qubo_energy": 307.25925,
+        "mean_optimality_gap_feasible": 5.342105263157895
+      },
+      "control_exploratory_9": {
+        "exact_optimal_count": 3,
+        "p_exact_opt": 0.00025,
+        "p_exact_opt_wilson_95": [
+          8.502612075945309e-05,
+          0.0007348329930463527
+        ],
+        "shots": 12000,
+        "optimal_count": 49,
+        "p_opt": 0.004083333333333333,
+        "p_opt_wilson_95": [
+          0.0030902568904044997,
+          0.005393815410122155
+        ],
+        "feasible_count": 227,
+        "feasible_rate": 0.018916666666666665,
+        "mean_qubo_energy": 299.05608333333333,
+        "mean_optimality_gap_feasible": 4.788546255506608
+      },
+      "control_exploratory_10": {
+        "exact_optimal_count": 0,
+        "p_exact_opt": 0.0,
+        "p_exact_opt_wilson_95": [
+          0.0,
+          0.0003200191233674895
+        ],
+        "shots": 12000,
+        "optimal_count": 15,
+        "p_opt": 0.00125,
+        "p_opt_wilson_95": [
+          0.0007576900037269829,
+          0.002061529071832088
+        ],
+        "feasible_count": 103,
+        "feasible_rate": 0.008583333333333333,
+        "mean_qubo_energy": 303.6546666666667,
+        "mean_optimality_gap_feasible": 5.29126213592233
+      },
+      "control_exploratory_11": {
+        "exact_optimal_count": 0,
+        "p_exact_opt": 0.0,
+        "p_exact_opt_wilson_95": [
+          0.0,
+          0.0003200191233674895
+        ],
+        "shots": 12000,
+        "optimal_count": 3,
+        "p_opt": 0.00025,
+        "p_opt_wilson_95": [
+          8.502612075945309e-05,
+          0.0007348329930463527
+        ],
+        "feasible_count": 7,
+        "feasible_rate": 0.0005833333333333334,
+        "mean_qubo_energy": 590.47825,
+        "mean_optimality_gap_feasible": 4.714285714285714
+      },
+      "control_exploratory_12": {
+        "exact_optimal_count": 0,
+        "p_exact_opt": 0.0,
+        "p_exact_opt_wilson_95": [
+          0.0,
+          0.0003200191233674895
+        ],
+        "shots": 12000,
+        "optimal_count": 3,
+        "p_opt": 0.00025,
+        "p_opt_wilson_95": [
+          8.502612075945309e-05,
+          0.0007348329930463527
+        ],
+        "feasible_count": 33,
+        "feasible_rate": 0.00275,
+        "mean_qubo_energy": 439.1345,
+        "mean_optimality_gap_feasible": 5.545454545454546
+      },
+      "control_exploratory_13": {
+        "exact_optimal_count": 0,
+        "p_exact_opt": 0.0,
+        "p_exact_opt_wilson_95": [
+          0.0,
+          0.0003200191233674895
+        ],
+        "shots": 12000,
+        "optimal_count": 24,
+        "p_opt": 0.002,
+        "p_opt_wilson_95": [
+          0.0013444113556504364,
+          0.0029743276912235833
+        ],
+        "feasible_count": 135,
+        "feasible_rate": 0.01125,
+        "mean_qubo_energy": 307.8858333333333,
+        "mean_optimality_gap_feasible": 5.288888888888889
+      },
+      "control_exploratory_14": {
+        "exact_optimal_count": 9,
+        "p_exact_opt": 0.00075,
+        "p_exact_opt_wilson_95": [
+          0.00039463787482792753,
+          0.0014249012198545106
+        ],
+        "shots": 12000,
+        "optimal_count": 108,
+        "p_opt": 0.009,
+        "p_opt_wilson_95": [
+          0.0074603853881453006,
+          0.010853873391001571
+        ],
+        "feasible_count": 457,
+        "feasible_rate": 0.03808333333333333,
+        "mean_qubo_energy": 249.7065,
+        "mean_optimality_gap_feasible": 4.8512035010940915
+      },
+      "control_exploratory_15": {
+        "exact_optimal_count": 9,
+        "p_exact_opt": 0.00075,
+        "p_exact_opt_wilson_95": [
+          0.00039463787482792753,
+          0.0014249012198545106
+        ],
+        "shots": 12000,
+        "optimal_count": 77,
+        "p_opt": 0.006416666666666667,
+        "p_opt_wilson_95": [
+          0.005137532020134802,
+          0.008011713524482805
+        ],
+        "feasible_count": 352,
+        "feasible_rate": 0.029333333333333333,
+        "mean_qubo_energy": 278.21233333333333,
+        "mean_optimality_gap_feasible": 4.542613636363637
+      },
+      "control_exploratory_16": {
+        "exact_optimal_count": 12,
+        "p_exact_opt": 0.001,
+        "p_exact_opt_wilson_95": [
+          0.0005721524337346754,
+          0.0017472266513860791
+        ],
+        "shots": 12000,
+        "optimal_count": 52,
+        "p_opt": 0.004333333333333333,
+        "p_opt_wilson_95": [
+          0.003306248979634473,
+          0.005677663311330498
+        ],
+        "feasible_count": 249,
+        "feasible_rate": 0.02075,
+        "mean_qubo_energy": 301.1546666666667,
+        "mean_optimality_gap_feasible": 4.815261044176707
+      },
+      "control_exploratory_17": {
+        "exact_optimal_count": 0,
+        "p_exact_opt": 0.0,
+        "p_exact_opt_wilson_95": [
+          0.0,
+          0.0003200191233674895
+        ],
+        "shots": 12000,
+        "optimal_count": 0,
+        "p_opt": 0.0,
+        "p_opt_wilson_95": [
+          0.0,
+          0.0003200191233674895
+        ],
+        "feasible_count": 6,
+        "feasible_rate": 0.0005,
+        "mean_qubo_energy": 561.6119166666666,
+        "mean_optimality_gap_feasible": 6.0
+      },
+      "control_exploratory_18": {
+        "exact_optimal_count": 9,
+        "p_exact_opt": 0.00075,
+        "p_exact_opt_wilson_95": [
+          0.00039463787482792753,
+          0.0014249012198545106
+        ],
+        "shots": 12000,
+        "optimal_count": 34,
+        "p_opt": 0.0028333333333333335,
+        "p_opt_wilson_95": [
+          0.0020283482522974925,
+          0.003956524096037581
+        ],
+        "feasible_count": 201,
+        "feasible_rate": 0.01675,
+        "mean_qubo_energy": 292.72833333333335,
+        "mean_optimality_gap_feasible": 4.9502487562189055
+      },
+      "control_exploratory_19": {
+        "exact_optimal_count": 0,
+        "p_exact_opt": 0.0,
+        "p_exact_opt_wilson_95": [
+          0.0,
+          0.0003200191233674895
+        ],
+        "shots": 12000,
+        "optimal_count": 17,
+        "p_opt": 0.0014166666666666668,
+        "p_opt_wilson_95": [
+          0.0008847199065949998,
+          0.0022677258292562816
+        ],
+        "feasible_count": 122,
+        "feasible_rate": 0.010166666666666666,
+        "mean_qubo_energy": 301.9415,
+        "mean_optimality_gap_feasible": 5.254098360655738
+      }
+    },
+    "statistics": {
+      "alpha_per_test": 0.0025,
+      "H1_p_value": 2.133172576234693e-135,
+      "H1_pass": true,
+      "H2_p_value": 1.231734235049178e-18,
+      "H2_pass": true
+    },
+    "gate": {
+      "cz_screening": true,
+      "noisy_ratio": true,
+      "eligible_local": true
+    },
+    "exploratory_post_hoc_exact_configuration": {
+      "note": "p\u00f3s-hoc, explorat\u00f3rio, N\u00c3O confirmat\u00f3rio; n\u00e3o altera H1, H2 nem o port\u00e3o",
+      "p0_exact": 0.000244140625,
+      "p_uniform_decoded_reference": 0.001953125,
+      "uniform_decoded_over_p0": 8.0,
+      "oracle_p_exact_opt": 0.00425,
+      "control_p_exact_opt": 0.0,
+      "binomial_vs_p0_p_value": 2.1329951193698093e-44,
+      "fisher_oracle_vs_control_p_value": 4.210655011894149e-16
+    },
+    "pipeline_comparison": {
+      "oracle": {
+        "cz": 145,
+        "two_qubit_depth": 100,
+        "depth": 181
+      },
+      "energy": {
+        "cz": 145,
+        "two_qubit_depth": 100,
+        "depth": 181
+      },
+      "control": {
+        "cz": 145,
+        "two_qubit_depth": 100,
+        "depth": 181
+      }
+    }
+  },
+  "gate_to_IQM02": {
+    "F0": true,
+    "F1": true
+  }
+}
