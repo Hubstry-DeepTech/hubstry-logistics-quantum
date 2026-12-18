@@ -1,0 +1,60 @@
+{
+  "experiment_id": "IQM-01",
+  "instances": ["F0-n2-K1-asym", "F1-n3-K1-asym"],
+  "capacity_mode": "none",
+  "qaoa_depth": 1,
+  "ising_convention": "x_i = (1 - z_i)/2; z_i=+1 corresponde ao bit 0",
+  "ising_normalization": "dividir h e J por max(|h|, |J|)",
+  "angle_grid": {"gamma_points": 64, "beta_points": 64,
+                 "gamma_range": "[0, 2*pi)", "beta_range": "[0, pi)"},
+  "parameter_selection": {
+    "confirmatory": "oracle_P_opt: par (gamma, beta) da grade que maximiza P(ótimo) no vetor de estado sem ruído",
+    "reported_alongside": "energy: par que minimiza a energia esperada no vetor de estado sem ruído",
+    "tie_break": "menor gamma, depois menor beta"
+  },
+  "transpiler": {
+    "target": "IQMFakeGarnet",
+    "optimization_level": 3,
+    "seeds": [11, 23, 37, 41, 53],
+    "layout_rule": "escolher a semente com menor número de CZ; empate: menor profundidade de duas portas; empate: menor profundidade total; empate: menor semente",
+    "apply_rule_to": "cada circuito de forma independente (oracle_P_opt, energy, controle)"
+  },
+  "noisy_simulation": {
+    "backend": "IQMFakeGarnet (perfil de ruído da versão fixada)",
+    "seeds": [101, 202, 303],
+    "shots_per_seed": 4000,
+    "aggregation": "somar contagens das 3 sementes; 12000 medições por circuito; sementes não são hipóteses separadas"
+  },
+  "random_angle_control": {
+    "rng_seed": 7,
+    "distribution": "gamma ~ U[0, 2*pi), beta ~ U[0, pi)",
+    "confirmatory_pair": "primeiro par sorteado",
+    "exploratory_pairs": "os 19 pares seguintes, análise de sensibilidade, sem teste confirmatório"
+  },
+  "uniform_reference": "p0 = m / 2^N, m por enumeração",
+  "statistics": {
+    "family": "2 instâncias x 2 hipóteses = 4 testes confirmatórios",
+    "alpha_family": 0.01,
+    "alpha_per_test": 0.0025,
+    "H1": "P(ótimo) do circuito oracle_P_opt > p0; binomial exato unilateral sobre 12000 medições",
+    "H2": "P(ótimo) do circuito oracle_P_opt > P(ótimo) do controle confirmatório; Fisher exato unilateral sobre 12000 + 12000 medições",
+    "intervals": "Wilson 95%"
+  },
+  "reference_thresholds_H1_unique_optimum": {
+    "F0": {"shots_1000": 29, "shots_4000": 87, "shots_12000": 228},
+    "F1": {"shots_1000": 3, "shots_4000": 6, "shots_12000": 10},
+    "note": "recalcular se m != 1"
+  },
+  "gate_to_IQM02": {
+    "type": "heurística conservadora de triagem, não estimativa de fidelidade",
+    "cz_screening": "0.994 ** n_cz >= 0.30 no layout selecionado do circuito oracle_P_opt",
+    "noisy_ratio": "P_ruído(ótimo) do circuito oracle_P_opt >= 2 * p0",
+    "rule": "F0 elegível se as duas condições valem; F1 elegível somente se F0 elegível e as duas valem para F1"
+  },
+  "classical_baseline": {
+    "solver": "core_layer.qubo_sa.sample_qubo, sampler='internal'",
+    "num_reads": 12000,
+    "num_sweeps": "padrão do módulo (300)",
+    "seed": 0
+  }
+}
