@@ -16,15 +16,25 @@
 - [x] Adicionar workflow isolado, manifesto `hubstry.qpu-run/1`, relatório, circuitos e `SHA256SUMS`.
 - [x] Baixar o artefato de um run bem-sucedido, verificar as somas SHA-256 e registrá-lo em commit separado.
 
-## Evidência registrada
+## Rodada 2 (correção após revisão independente do PR #12)
 
-- [x] E1–E7 aprovados no workflow offline.
-- [x] H1 aprovado em F0 e F1 no artefato versionado.
-- [x] H2 não aprovado em F0 nem F1 no artefato versionado; registrado como resultado científico negativo válido.
-- [x] Portão mecânico IQM-02 marcou F0 e F1 elegíveis sob a heurística pré-registrada; isso não autoriza hardware, gasto ou alteração de TRL.
+- [x] Corrigir `noiseless_probabilities` para `np.int64` (o `uint32` fazia `1 - 2*bit` valer 4294967295).
+- [x] Teste E8 (NumPy contra Qiskit `Statevector`): casos aleatórios, caso analítico e instâncias reais; falhou no código antigo (run 50310050854) e passa no corrigido.
+- [x] Tornar efetivas as sementes de ruído pré-registradas (`IQMFakeBackend.run` descarta `seed_simulator`) e testar (E9).
+- [x] Preservar a execução invalidada em `experiments/iqm/IQM-01/invalidated-run-50294090960/`, com README.
+- [x] Diagnósticos exploratórios D1 (só medição), D2 (Hadamard) e D3 (QAOA seguido do inverso), e tabela de controles sem e com ruído.
+- [x] Registrar a limitação da métrica decodificada contra `p0` (E3b e relatório), sem alterar H1, H2 nem o portão.
+- [x] Nova execução por `workflow_dispatch` na branch (run 50315261845), artefatos em commit separado.
+
+## Evidência registrada (rodada 2)
+
+- [x] E1–E9 aprovados no workflow offline.
+- [x] Resultados pré-registrados e leitura completa estão em `experiments/iqm/IQM-01/REPORT.md` e `results/metrics.json`. A evidência da execução invalidada não deve ser citada.
+- [x] O veredito mecânico do portão é registrado separadamente da interpretação científica e da recomendação sobre hardware. Hardware permanece bloqueado até nova deliberação do fundador, independentemente do veredito mecânico.
 
 ## Ações humanas pendentes
 
+- [ ] Revisor independente decide se a métrica decodificada de `P(ótimo)` deve ser mantida ou substituída por novo pré-registro (ver limitação no relatório).
 - [ ] Revisor independente confere o SHA do pré-registro, histórico unitário, manifesto, `SHA256SUMS`, commit gerador e commit de artefatos.
 - [ ] Revisor avalia separadamente o aceite de engenharia e o registro científico, sem usar H1, H2 ou o portão como critério de merge.
 - [ ] Fundador decide manualmente sobre o merge do PR. Nenhuma chamada a QPU, IQM-01b ou IQM-02 é autorizada por esta tarefa.

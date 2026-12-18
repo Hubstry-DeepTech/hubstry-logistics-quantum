@@ -47,3 +47,10 @@ O primeiro commit contém apenas `experiments/iqm/IQM-01/preregistration.json`. 
 `.github/workflows/iqm01-offline.yml` usa Python 3.11, checkout completo, permissões `contents: read` e timeout de 30 minutos. Ele instala a pilha quantum isolada, executa E1–E7 com a guarda, gera o experimento e publica `experiments/iqm/IQM-01/` como artefato. O CI padrão não instala dependências quânticas.
 
 O artefato versionado vem de um run bem-sucedido e é incorporado em commit distinto do código gerador. Ele inclui QPY, OpenQASM quando suportado, contagens, grade, baseline, métricas, manifesto, relatório e somas SHA-256. A alteração direta `iqm-station-control-client==15.0.0` é fixada porque a linha 15.1.x não importa `IQMFakeGarnet` com `iqm-client==37.0.0`; essa escolha é técnica, não altera sementes, grade, critérios estatísticos ou regras de seleção.
+
+## Revisão da rodada 2
+
+- **Simulador de vetor de estado.** `noiseless_probabilities` usa `np.int64` com verificação de tipo e é validado contra o `Statevector` do Qiskit (E8). A seleção dos ângulos foi refeita sobre o simulador corrigido, com as mesmas regras e a mesma grade.
+- **Sementes de ruído.** `IQMFakeBackend.run` repassa só `shots` ao `AerSimulator`. A função `run_noisy` usa o mesmo `AerSimulator` com o modelo de ruído do `IQMFakeGarnet` e passa `seed_simulator`; o teste E9 verifica a reprodutibilidade.
+- **Diagnósticos.** D1, D2 e D3 usam o mesmo layout físico do circuito oracle. D3 anexa o inverso do circuito oracle já transpilado (sem as medições finais), após uma barreira, e não retranspila o composto.
+- **Limitação da métrica.** `decode_strict` ignora as variáveis `u`, então várias configurações decodificam para a rota ótima, e uma distribuição uniforme já tem `P(ótimo)` decodificado igual a 4×`p0` em F0 e 8×`p0` em F1. H1 e o critério `noisy_ratio` seguem a regra pré-registrada e são marcados como não discriminantes; as métricas por configuração exata são exploratórias e pós-hoc.
