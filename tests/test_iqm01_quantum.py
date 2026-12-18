@@ -25,6 +25,7 @@ from tools.iqm01_qaoa_offline import (
     enumerate_optima,
     noiseless_probabilities,
     normalize_ising,
+    run_noisy,
     select_grid_parameters,
     x_from_qiskit_bitstring,
 )
@@ -167,3 +168,20 @@ def test_e8c_real_instances_distribution_energy_and_selected_pairs(instance):
         assert reported["oracle_P_opt"]["beta_index"] == oracle["beta_index"]
         assert reported["energy"]["gamma_index"] == energy_pair["gamma_index"]
         assert reported["energy"]["beta_index"] == energy_pair["beta_index"]
+
+
+def test_e9_noisy_simulation_seeds_are_effective():
+    """O IQMFakeBackend.run descarta seed_simulator; run_noisy deve torná-la efetiva."""
+    backend = IQMFakeGarnet()
+    circuit = QuantumCircuit(4, 4)
+    circuit.h(range(4))
+    circuit.rzz(0.7, 0, 1)
+    circuit.rx(0.5, range(4))
+    circuit.measure(range(4), range(4))
+    transpiled = transpile(circuit, backend, optimization_level=3, seed_transpiler=11)
+    first = run_noisy(backend, transpiled, 2000, 101)
+    again = run_noisy(backend, transpiled, 2000, 101)
+    other = run_noisy(backend, transpiled, 2000, 202)
+    assert first == again
+    assert first != other
+    assert sum(first.values()) == 2000

@@ -40,3 +40,25 @@ def test_iqm01_e1_e2_e3(instance, expected_cost):
         verified = verify_solution(instance, decoded.routes)
         assert verified.ok, verified.violations
         assert verified.cost == expected_cost
+
+
+@pytest.mark.parametrize("instance, expected_hits", [(F0, 4), (F1, 8)])
+def test_e3b_decoded_metric_overcounts_relative_to_exact_p0(instance, expected_hits):
+    """decode_strict ignora as variáveis u: várias configurações decodificam para o ótimo.
+
+    A fração uniforme sob a métrica decodificada excede p0 = m / 2^N. O experimento
+    registra isso como limitação; este teste fixa a propriedade.
+    """
+    q = build_cvrp_qubo(instance, capacity_mode=CAPACITY_NONE)
+    optimum = min(q.energy(x) for x in itertools.product((0, 1), repeat=q.n_variables))
+    hits = 0
+    for x in itertools.product((0, 1), repeat=q.n_variables):
+        decoded = decode_strict(q, x)
+        if decoded.routes is None:
+            continue
+        checked = verify_solution(instance, decoded.routes)
+        if checked.ok and abs(checked.cost - optimum) <= 1e-9:
+            hits += 1
+    n_u = sum(1 for variable in q.variables if variable[0] == "u")
+    assert hits == expected_hits == 2**n_u
+    assert hits / 2**q.n_variables > 1 / 2**q.n_variables
