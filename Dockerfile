@@ -4,4 +4,8 @@ RUN apt-get update && apt-get install -y build-essential && rm -rf /var/lib/apt/
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
+
+# Roda sem root; o app grava o resultado em /app
+RUN useradd --create-home --uid 10001 app && chown -R app:app /app
+USER app
 CMD ["python", "run_mvp.py"]
