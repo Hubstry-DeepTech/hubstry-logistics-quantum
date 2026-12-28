@@ -56,7 +56,7 @@ def _build_model(inst: ProblemInstance, cudf, routing, np):
     dm.set_order_locations(cudf.Series(np.asarray(customers, dtype=np.int32)))
     dm.add_capacity_dimension(
         "demand",
-        cudf.Series(np.asarray([int(inst.demands[i]) for i in range(n)], dtype=np.int32)),
+        cudf.Series(np.asarray([int(inst.demands[c]) for c in customers], dtype=np.int32)),
         cudf.Series(np.full(fleet, int(inst.capacity), dtype=np.int32)),
     )
     return dm, fleet

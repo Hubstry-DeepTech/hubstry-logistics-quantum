@@ -5,6 +5,7 @@ independente, contrato `hlq.benchmark-results/1` e protocolos GPU.
 Nao provam que o cuOpt real funciona: isso so a execucao em GPU mostra.
 """
 
+import dataclasses
 import json
 import sys
 import types
@@ -20,6 +21,7 @@ sys.path.insert(0, str(ROOT))
 
 from core_layer import cuopt_solver  # noqa: E402
 from hlq_bench import contract, runner  # noqa: E402
+from s04_fixtures import F1  # noqa: E402
 
 
 def test_tabela_de_rotas_descarta_deposito_e_preserva_ordem():
@@ -73,7 +75,12 @@ class _DataModel:
         self.orders = list(s.to_numpy())
 
     def add_capacity_dimension(self, name, demand, capacity):
-        self.demand, self.capacity = demand.to_numpy(), capacity.to_numpy()
+        # Mesma checagem do cuOpt 26.10.1: uma demanda por pedido e uma capacidade por veiculo.
+        if len(demand) != (self.n if self.n_orders == -1 else self.n_orders):
+            raise ValueError("demand size doesn't match number of orders")
+        if len(capacity) != self.fleet:
+            raise ValueError("capacity size doesn't match number of vehicles")
+        self.demand, self.capacity = dict(zip(self.orders, demand.to_numpy())), capacity.to_numpy()
 
 
 class _Settings:
@@ -134,6 +141,28 @@ def test_cuopt_falso_passa_pelo_verificador_e_pelo_contrato(monkeypatch, tmp_pat
     assert out["instances"][0]["track"] == "B" and out["instances"][0]["best_known"] is None
     assert out["limitations"] == proto["limitations"]
     assert "cuopt-cu12" in out["run"]["versions"]
+
+
+@pytest.mark.parametrize("depot, demands, orders, expected", [
+    (0, (0, 2, 3, 4), [1, 2, 3], [2, 3, 4]),
+    (2, (5, 2, 0, 3), [0, 1, 3], [5, 2, 3]),
+])
+def test_demandas_seguem_os_pedidos_sem_o_deposito(depot, demands, orders, expected):
+    """Quantidade, ordem e valores: o cuOpt exige uma demanda por pedido, na ordem dos pedidos."""
+    inst = dataclasses.replace(F1, depot=depot, demands=demands)
+    sent = {}
+
+    class Model(_DataModel):
+        def add_capacity_dimension(self, name, demand, capacity):
+            super().add_capacity_dimension(name, demand, capacity)
+            sent["demand"] = demand
+
+    cudf = types.SimpleNamespace(DataFrame=pd.DataFrame, Series=pd.Series)
+    dm, _ = cuopt_solver._build_model(inst, cudf, types.SimpleNamespace(DataModel=Model), np)
+    assert dm.n_orders == len(sent["demand"]) == 3
+    assert [int(x) for x in dm.orders] == orders
+    assert sent["demand"].tolist() == expected
+    assert sent["demand"].dtype == np.int32
 
 
 def test_status_de_falha_do_cuopt_vira_erro_registrado_e_nunca_viavel(monkeypatch, tmp_path):
